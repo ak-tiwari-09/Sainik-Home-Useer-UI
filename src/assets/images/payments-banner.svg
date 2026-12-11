@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 200" width="600" height="200">
+  <defs>
+    <linearGradient id="bgP" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0edff" />
+      <stop offset="100%" stop-color="#c7d8ef" />
+    </linearGradient>
+    <linearGradient id="deskP" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d4b99b" />
+      <stop offset="100%" stop-color="#b89672" />
+    </linearGradient>
+    <linearGradient id="glassCard" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#eff6ff" stop-opacity="0.88" />
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="200" fill="url(#bgP)" />
+  <!-- Desk -->
+  <polygon points="0,152 600,138 600,200 0,200" fill="url(#deskP)" />
+
+  <!-- Laptop -->
+  <polygon points="105,58 205,72 205,152 105,156" fill="#94a3b8" />
+  <polygon points="111,64 199,76 199,146 111,150" fill="#e2e8f0" />
+  <polygon points="105,156 205,152 292,168 184,174" fill="#cbd5e1" stroke="#64748b" stroke-width="1" />
+
+  <!-- Person Sleeve & Hands -->
+  <path d="M475 0 L600 0 L600 132 L468 118 Z" fill="#0f294a" />
+  <path d="M468 112 C440 118, 412 128, 396 144 C418 148, 442 146, 475 138 Z" fill="#e6b89c" />
+  <path d="M495 118 C462 126, 434 140, 420 156 C446 160, 476 154, 515 142 Z" fill="#dfa989" />
+  <!-- Smartphone on desk -->
+  <polygon points="338,164 446,154 470,174 358,184" fill="#1e293b" />
+  <polygon points="348,166 442,158 460,172 362,180" fill="#475569" />
+
+  <!-- Floating Payment Successful Card -->
+  <rect x="272" y="22" width="186" height="114" rx="14" fill="url(#glassCard)" stroke="#ffffff" stroke-width="2" />
+  <circle cx="365" cy="64" r="24" fill="#14b8a6" />
+  <polyline points="354,64 362,72 377,56" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="365" y="114" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#0f172a">Payment Successful</text>
+</svg>

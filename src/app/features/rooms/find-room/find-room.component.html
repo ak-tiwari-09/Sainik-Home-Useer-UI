@@ -1,0 +1,248 @@
+
+<div class="find-room-page">
+
+  <!-- Quick Search -->
+  <div class="top-search-row">
+    <div class="search-pill">
+     <mat-icon>search</mat-icon>
+      <input
+        type="text"
+        placeholder="Search..."
+        [value]="searchQuery"
+        #searchBox
+        (input)="onSearchInput(searchBox.value)"
+        aria-label="Search rooms">
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+
+    <div class="hero-left">
+      <div class="hero-icon-circle">
+       <mat-icon>hotel</mat-icon>
+      </div>
+
+      <div class="hero-text">
+        <h1>Find a Room</h1>
+        <p>Discover comfortable rooms across our locations</p>
+      </div>
+    </div>
+
+    <div class="hero-image-wrap">
+      <img src="assets/images/House-1.png" alt="">
+    </div>
+
+  </section>
+
+  <!-- Search and Filter Bar -->
+  <section class="search-bar-card">
+
+    <div class="filter-item">
+      <!-- <span class="field-icon">📍</span> -->
+      <mat-icon class="location-icon">location_on</mat-icon>
+      <div class="field-body">
+        <span class="field-label">Location</span>
+
+        <select #locSelect
+          [value]="selectedLocation"
+          (change)="onLocationChange(locSelect.value)">
+          <option *ngFor="let loc of locations" [value]="loc">
+            {{ loc }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <label class="filter-item date-item">
+      <!-- <span class="field-icon">📅</span> -->
+    <mat-icon class="field-icon">calendar_month</mat-icon>
+
+      <div class="field-body">
+        <span class="field-label">Check-in</span>
+
+        <div class="date-display">
+          <span>{{ formatDisplayDate(checkInDate) }}</span>
+          <span>⌄</span>
+        </div>
+
+        <input
+          type="date"
+          class="hidden-date-input"
+          #inInput
+          [value]="checkInDate"
+          (change)="onDateChange('checkIn', inInput.value)"
+          aria-label="Check-in date">
+      </div>
+    </label>
+
+    <div class="divider"></div>
+
+    <label class="filter-item date-item">
+      <!-- <span class="field-icon">📅</span> -->
+    <mat-icon class="field-icon">calendar_month</mat-icon>
+
+      <div class="field-body">
+        <span class="field-label">Check-out</span>
+
+        <div class="date-display">
+          <span>{{ formatDisplayDate(checkOutDate) }}</span>
+          <span>⌄</span>
+        </div>
+
+        <input
+          type="date"
+          class="hidden-date-input"
+          #outInput
+          [value]="checkOutDate"
+          (change)="onDateChange('checkOut', outInput.value)"
+          aria-label="Check-out date">
+      </div>
+    </label>
+
+    <div class="divider"></div>
+
+    <div class="filter-item">
+      <!-- <span class="field-icon">👤</span> -->
+     <mat-icon>person</mat-icon>
+
+      <div class="field-body">
+        <span class="field-label">Guests</span>
+
+        <select #guestSelect
+          [value]="selectedGuests"
+          (change)="onGuestsChange(guestSelect.value)">
+          <option *ngFor="let g of guestOptions" [value]="g">
+            {{ g }} {{ g === 1 ? 'Guest' : 'Guests' }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <!-- <button type="button" class="search-submit-btn" (click)="applySearch()">
+      🔍 Search
+    </button> -->
+
+  </section>
+
+  <!-- Booking Notice -->
+  <div class="booking-notice" *ngIf="bookingConfirmation">
+    <span>{{ bookingConfirmation }}</span>
+
+    <a routerLink="/my-reservations" class="notice-link">
+      View My Reservations →
+    </a>
+  </div>
+
+  <!-- Results Header -->
+  <div class="results-toolbar">
+
+    <h2>Available Rooms ({{ filteredRooms.length }})</h2>
+
+    <div class="sort-control">
+      <span>Sort By:</span>
+
+      <select #sortSelect
+        [value]="sortBy"
+        (change)="onSortChange(sortSelect.value)">
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="guests-desc">Guests: High to Low</option>
+      </select>
+    </div>
+
+  </div>
+
+<!-- Room Cards -->
+<section class="rooms-grid">
+
+  <!-- Standard Room -->
+  <article class="room-card">
+    <div class="room-image-box">
+      <img src="assets/images/Hotel-room.png" alt="Standard Room">
+      <span class="available-badge">
+        <span class="badge-check">✓</span>
+        Available
+      </span>
+    </div>
+
+    <div class="room-card-body">
+      <h3>Standard Room</h3>
+
+      <div class="amenities-row">
+        <span class="amenity">🛏 2 Guests</span>
+        <span class="amenity">📶 Free WiFi</span>
+        <span class="amenity">❄ AC</span>
+      </div>
+
+      <div class="card-footer">
+        <div class="price-text">
+          <span class="amount">₹ 2,000</span>
+          <span class="unit"> / night</span>
+        </div>
+        <button type="button" class="book-now-btn">Book Now →</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Deluxe Room -->
+  <article class="room-card">
+    <div class="room-image-box">
+      <img src="assets/images/room-3.png" alt="Deluxe Room">
+      <span class="available-badge">
+        <span class="badge-check">✓</span>
+        Available
+      </span>
+    </div>
+
+    <div class="room-card-body">
+      <h3>Deluxe Room</h3>
+
+      <div class="amenities-row">
+        <span class="amenity">🛏 2 Guests</span>
+        <span class="amenity">📶 Free WiFi</span>
+        <span class="amenity">❄ AC</span>
+      </div>
+
+      <div class="card-footer">
+        <div class="price-text">
+          <span class="amount">₹ 3,000</span>
+          <span class="unit"> / night</span>
+        </div>
+        <button type="button" class="book-now-btn">Book Now →</button>
+      </div>
+    </div>
+  </article>
+
+  <!-- Family Room -->
+  <article class="room-card">
+    <div class="room-image-box">
+      <img src="assets/images/room-1.png" alt="Family Room">
+      <span class="available-badge">
+        <span class="badge-check">✓</span>
+        Available
+      </span>
+    </div>
+
+    <div class="room-card-body">
+      <h3>Family Room</h3>
+
+      <div class="amenities-row">
+        <span class="amenity">🛏 4 Guests</span>
+        <span class="amenity">📶 Free WiFi</span>
+        <span class="amenity">❄ AC</span>
+      </div>
+
+      <div class="card-footer">
+        <div class="price-text">
+          <span class="amount">₹ 4,000</span>
+          <span class="unit"> / night</span>
+        </div>
+        <button type="button" class="book-now-btn">Book Now →</button>
+      </div>
+    </div>
+  </article>
+
+</section>

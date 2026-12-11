@@ -1,0 +1,278 @@
+
+<div class="dashboard-page">
+  <!-- Subtle Skyline Watermark -->
+  <div class="hero-skyline" aria-hidden="true">
+    <svg viewBox="0 0 600 120" preserveAspectRatio="xMaxYMax meet" width="600" height="120">
+      <path
+        d="M40 120V88h18V66h12V88h14V54l10-14 10 14v34h18V74h20v46h16V62c0-10 14-18 14-18s14 8 14 18v58h14V82h22v38h18V48h10V34h12v14h10v72h20V70h16V52c0-9 12-16 12-16s12 7 12 16v68h18V76h24v44h22V60l14-16 14 16v60h18V82h16v38h36v0H40z"
+        fill="#cbd9ee"
+        opacity="0.4"
+      />
+      <path
+        d="M525 120V78c-12-6-22-4-28 2 6-10 16-14 28-10-10-10-18-12-26-8 10-8 20-7 28 2 2-12 12-18 24-16-10 4-16 10-18 18 10-4 20-2 26 6-8-4-16-4-24 2v46h-10z"
+        fill="#cbd9ee"
+        opacity="0.45"
+      />
+    </svg>
+  </div>
+
+  <!-- Welcome Header -->
+  <section class="welcome-header">
+    <h1>Welcome back, {{ userName }}</h1>
+    <p>Book your stay comfortably across our locations</p>
+  </section>
+
+  <!-- Statistics Cards -->
+  <section class="stats-grid" aria-label="Booking statistics">
+    <article
+      class="stat-card"
+      *ngFor="let card of statCards"
+      [ngClass]="'theme-' + card.theme"
+    >
+      <div class="stat-icon" [ngSwitch]="card.theme">
+        <!-- Total Bookings -->
+        <svg *ngSwitchCase="'blue'" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2.5" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <rect x="7" y="13.5" width="2.4" height="2.4" rx="0.5" fill="currentColor" stroke="none" />
+          <rect x="10.8" y="13.5" width="2.4" height="2.4" rx="0.5" fill="currentColor" stroke="none" />
+          <rect x="14.6" y="13.5" width="2.4" height="2.4" rx="0.5" fill="currentColor" stroke="none" />
+        </svg>
+
+        <!-- Upcoming -->
+        <svg *ngSwitchCase="'green'" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2.5" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <polyline points="8.5 15.5 11 17.8 15.8 13.2" />
+        </svg>
+
+        <!-- Completed -->
+        <svg *ngSwitchCase="'indigo'" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M12 2l2.3 2 3-.3.8 2.9 2.7 1.4-.8 2.9.8 2.9-2.7 1.4-.8 2.9-3-.3-2.3 2-2.3-2-3 .3-.8-2.9L3.2 13.8 4 10.9 3.2 8l2.7-1.4.8-2.9 3 .3L12 2z"
+            fill="#2563eb"
+          />
+          <polyline
+            points="8.8 11.2 11 13.4 15.4 9"
+            stroke="#ffffff"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <!-- Reward Points -->
+        <svg *ngSwitchCase="'amber'" width="23" height="23" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.7l2.85 5.78 6.38.93-4.61 4.5 1.09 6.35L12 17.26l-5.71 3 1.09-6.35-4.61-4.5 6.38-.93L12 2.7z" />
+        </svg>
+      </div>
+
+      <div class="stat-content">
+        <div class="stat-value">{{ card.value }}</div>
+        <div class="stat-label">{{ card.label }}</div>
+      </div>
+
+      <svg class="stat-wave" viewBox="0 0 130 68" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 68 C26 68, 38 34, 68 38 C94 41, 102 10, 130 6 L130 68 Z" />
+      </svg>
+    </article>
+  </section>
+
+  <!-- Upcoming Reservation -->
+  <section class="upcoming-card">
+    <div class="upcoming-header">
+      <div class="upcoming-title">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <span>Upcoming Reservation</span>
+      </div>
+
+      <a routerLink="/my-reservations" class="view-all-white">
+        View All &rarr;
+      </a>
+    </div>
+
+    <div class="upcoming-body">
+      <div class="room-thumb">
+        <img src="../../../assets/images/Hotel-room.png" [alt]="upcomingReservation.roomType">
+      </div>
+
+      <div class="upcoming-details">
+        <div class="branch-row">
+          <svg class="pin-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+          </svg>
+          <span class="branch-name">{{ upcomingReservation.branch }}</span>
+        </div>
+
+        <div class="room-type-row">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7v11M21 11v7M3 15h18M3 11h14a4 4 0 0 1 4 4" />
+          </svg>
+          <span>{{ upcomingReservation.roomType }}</span>
+        </div>
+
+        <div class="dates-row">
+          <div class="date-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <div>
+              <div class="date-label">Check-in</div>
+              <div class="date-value">{{ upcomingReservation.checkIn }}</div>
+            </div>
+          </div>
+
+          <div class="date-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <div>
+              <div class="date-label">Check-out</div>
+              <div class="date-value">{{ upcomingReservation.checkOut }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-id-row">
+          Booking ID:
+          <a routerLink="/my-reservations" class="booking-id-link">
+            {{ upcomingReservation.bookingId }}
+          </a>
+        </div>
+      </div>
+
+      <div class="upcoming-actions">
+        <div class="confirmed-pill">
+          <span class="check-circle">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </span>
+          <span>{{ upcomingReservation.status }}</span>
+        </div>
+
+        <a routerLink="/my-reservations" class="details-btn">
+          View Details &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Reservations and Quick Actions -->
+  <section class="bottom-grid">
+    <!-- Recent Reservations -->
+    <div class="panel recent-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="8" y1="6" x2="21" y2="6" />
+            <line x1="8" y1="12" x2="21" y2="12" />
+            <line x1="8" y1="18" x2="21" y2="18" />
+            <circle cx="4" cy="6" r="1" fill="currentColor" />
+            <circle cx="4" cy="12" r="1" fill="currentColor" />
+            <circle cx="4" cy="18" r="1" fill="currentColor" />
+          </svg>
+          <h2>Recent Reservations</h2>
+        </div>
+
+        <a routerLink="/booking-history" class="view-all-blue">
+          View All &rarr;
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="reservations-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Location</th>
+              <th>Room Type</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th class="col-action"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of recentReservations">
+              <td class="id-cell">{{ row.bookingId }}</td>
+              <td>{{ row.location }}</td>
+              <td>{{ row.roomType }}</td>
+              <td>{{ row.dateRange }}</td>
+              <td class="amount-cell">{{ row.amount }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="'status-' + row.status.toLowerCase()">
+                  <span class="dot"></span>
+                  {{ row.status }}
+                </span>
+              </td>
+              <td class="col-action">
+                <a routerLink="/my-reservations" class="row-menu-btn">&#8942;</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <aside class="panel quick-actions-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <svg class="bolt-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" />
+          </svg>
+          <h2>Quick Actions</h2>
+        </div>
+      </div>
+
+      <div class="quick-actions-list">
+        <a routerLink="/find-room" class="quick-btn primary">
+          <span class="quick-btn-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7v11M21 11v7M3 15h18M3 11h14a4 4 0 0 1 4 4" />
+              <circle cx="7.5" cy="9" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Book a Room</span>
+          </span>
+          <span class="chevron">&rsaquo;</span>
+        </a>
+
+        <a routerLink="/payments-invoices" class="quick-btn secondary">
+          <span class="quick-btn-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-2 15l-4-4h2.5v-3h3v3H16l-4 4zm1-9V3.5L17.5 8H13z" />
+            </svg>
+            <span>Download Invoice</span>
+          </span>
+          <span class="chevron">&rsaquo;</span>
+        </a>
+
+        <a routerLink="/profile" class="quick-btn secondary">
+          <span class="quick-btn-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4 0-7.5 2-7.5 4.5V20h10.2l-.3-1.8 4.4-4.4C17.1 13.9 14.7 14 12 14zm8.5-.2l-1.3-1.3a.8.8 0 0 0-1.1 0l-4.6 4.6V19h1.9l4.6-4.6c.3-.3.3-.8 0-1.1z" />
+            </svg>
+            <span>Update Profile</span>
+          </span>
+          <span class="chevron">&rsaquo;</span>
+        </a>
+      </div>
+    </aside>
+  </section>
+</div>

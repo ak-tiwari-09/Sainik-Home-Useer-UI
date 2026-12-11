@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="bgA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+    <linearGradient id="skinA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eab694" />
+      <stop offset="100%" stop-color="#d79b76" />
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" fill="url(#bgA)" />
+  <!-- Hair back -->
+  <path d="M52 130 C48 80, 62 34, 100 34 C138 34, 152 80, 148 130 L142 156 L58 156 Z" fill="#1e1b18" />
+  <!-- Blazer & Shirt -->
+  <path d="M32 200 C36 162, 62 146, 100 146 C138 146, 164 162, 168 200 Z" fill="#1e293b" />
+  <polygon points="82,146 118,146 100,192" fill="#f8fafc" />
+  <!-- Neck -->
+  <rect x="86" y="122" width="28" height="30" rx="10" fill="url(#skinA)" />
+  <!-- Face -->
+  <ellipse cx="100" cy="94" rx="34" ry="42" fill="url(#skinA)" />
+  <!-- Hair front -->
+  <path d="M64 88 C66 50, 82 40, 100 40 C118 40, 134 50, 136 88 C126 68, 114 58, 100 56 C86 58, 74 68, 64 88 Z" fill="#1e1b18" />
+  <!-- Eyes & Brows -->
+  <path d="M78 82 Q85 78, 92 81" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M108 81 Q115 78, 122 82" fill="none" stroke="#1e1b18" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="85" cy="90" r="3.2" fill="#1e1b18" />
+  <circle cx="115" cy="90" r="3.2" fill="#1e1b18" />
+  <!-- Smile -->
+  <path d="M88 112 Q100 122, 112 112" fill="none" stroke="#8c4a32" stroke-width="2.8" stroke-linecap="round" />
+</svg>

@@ -1,0 +1,20 @@
+<div class="app-container">
+  <div
+    class="mobile-backdrop"
+    *ngIf="isMobileSidebarOpen"
+    (click)="closeMobileSidebar()"
+  ></div>
+
+  <app-sidebar
+    [collapsed]="isSidebarCollapsed"
+    [mobileOpen]="isMobileSidebarOpen"
+    (navigated)="closeMobileSidebar()"
+  ></app-sidebar>
+
+  <div class="main-content">
+    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <main class="page-content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

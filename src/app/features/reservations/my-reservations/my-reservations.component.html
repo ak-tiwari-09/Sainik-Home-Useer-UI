@@ -1,0 +1,317 @@
+
+<div class="reservations-page">
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+
+    <div class="hero-left">
+
+      <div class="hero-icon-circle">
+       <mat-icon>hotel</mat-icon>
+      </div>
+
+      <div class="hero-text">
+        <h1>My Reservations</h1>
+        <p>View and manage your room bookings</p>
+      </div>
+
+    </div>
+
+    <div class="hero-image-wrap">
+      <img src="assets/images/House-1.png" alt="Guest House">
+    </div>
+
+  </section>
+
+  <!-- Filter Tabs -->
+  <nav class="tabs-bar">
+
+    <button
+      type="button"
+      class="tab-pill"
+      [class.active]="activeTab === 'upcoming'"
+      (click)="selectTab('upcoming')">
+      <span>▦</span>
+      Upcoming ({{ upcomingCount }})
+    </button>
+
+    <button
+      type="button"
+      class="tab-pill"
+      [class.active]="activeTab === 'past'"
+      (click)="selectTab('past')">
+      <span>✓</span>
+      Past Bookings ({{ pastCount }})
+    </button>
+
+    <button
+      type="button"
+      class="tab-pill"
+      [class.active]="activeTab === 'cancelled'"
+      (click)="selectTab('cancelled')">
+      <span>✕</span>
+      Cancelled ({{ cancelledCount }})
+    </button>
+
+  </nav>
+
+  <!-- Toast Message -->
+  <div class="toast-banner" *ngIf="toastMessage">
+
+    <span>{{ toastMessage }}</span>
+
+    <button
+      type="button"
+      class="toast-close"
+      (click)="toastMessage = ''">
+      &times;
+    </button>
+
+  </div>
+
+  <!-- Reservations List -->
+  <section class="reservations-list" *ngIf="pagedReservations.length > 0; else emptyList">
+
+    <article
+      class="reservation-card"
+      *ngFor="let item of pagedReservations">
+
+      <!-- Room Image -->
+      <div class="card-thumb">
+        <img src="assets/images/Hotel-room.png" [alt]="item.roomTitle">
+      </div>
+
+      <!-- Reservation Details -->
+      <div class="card-info">
+
+        <h2>{{ item.roomTitle }}</h2>
+
+        <div class="info-line">
+          <span>●</span>
+          <span>{{ item.branch }}</span>
+        </div>
+
+        <div class="info-line">
+          <span>▦</span>
+          <span>{{ item.dateRange }} ({{ item.nights }} Nights)</span>
+        </div>
+
+        <div class="info-line">
+          <span>♟</span>
+          <span>
+            {{ item.guests }}
+            {{ item.guests === 1 ? 'Guest' : 'Guests' }}
+          </span>
+        </div>
+
+        <div class="booking-id-chip">
+          Booking ID:
+          <strong>{{ item.bookingId }}</strong>
+        </div>
+
+      </div>
+
+      <!-- Pricing Details -->
+      <div class="card-pricing">
+
+        <span
+          class="status-pill"
+          [ngClass]="'status-' + item.status.toLowerCase()">
+
+          <span class="status-dot" *ngIf="item.status !== 'Completed'"></span>
+
+          <span *ngIf="item.status === 'Completed'">✓</span>
+
+          {{ item.status }}
+
+        </span>
+
+        <div class="rate-line">
+          <span class="rate-amount">
+            ₹ {{ item.pricePerNight | number }}
+          </span>
+          <span class="rate-unit">/ night</span>
+        </div>
+
+        <div class="total-line">
+          Total:
+          <strong>₹ {{ item.totalAmount | number }}</strong>
+        </div>
+
+        <button
+          *ngIf="item.status === 'Upcoming'"
+          type="button"
+          class="secondary-outline-btn"
+          (click)="addToCalendar(item)">
+          <span>▦</span>
+          Add to Calendar
+        </button>
+
+        <button
+          *ngIf="item.status === 'Completed'"
+          type="button"
+          class="secondary-outline-btn"
+          (click)="viewInvoice()">
+          <span>▤</span>
+          View Invoice
+        </button>
+
+      </div>
+
+      <!-- Card Actions -->
+      <div class="card-actions">
+
+        <button
+          type="button"
+          class="primary-action-btn"
+          (click)="viewDetails(item)">
+          <span>◉</span>
+          View Details
+        </button>
+
+        <button
+          *ngIf="item.status === 'Upcoming'"
+          type="button"
+          class="cancel-action-btn"
+          (click)="cancelBooking(item)">
+          <span>&times;</span>
+          Cancel Booking
+        </button>
+
+      </div>
+
+    </article>
+
+  </section>
+
+  <!-- Empty Reservations -->
+  <ng-template #emptyList>
+
+    <div class="empty-card">
+      <p>No reservations found in this category.</p>
+
+      <a routerLink="/find-room" class="primary-action-btn">
+        Find a Room →
+      </a>
+    </div>
+
+  </ng-template>
+
+  <!-- Pagination -->
+  <footer class="pagination-footer" *ngIf="filteredReservations.length > 0">
+
+    <span class="showing-text">
+      Showing {{ showingFrom }} – {{ showingTo }}
+      of {{ filteredReservations.length }} reservations
+    </span>
+
+    <div class="pagination-controls">
+
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === 1"
+        (click)="goToPage(currentPage - 1)">
+        &lsaquo;
+      </button>
+
+      <button
+        type="button"
+        class="page-btn"
+        *ngFor="let p of pageNumbers"
+        [class.active]="p === currentPage"
+        (click)="goToPage(p)">
+        {{ p }}
+      </button>
+
+      <button
+        type="button"
+        class="page-btn"
+        [disabled]="currentPage === totalPages"
+        (click)="goToPage(currentPage + 1)">
+        &rsaquo;
+      </button>
+
+    </div>
+
+  </footer>
+
+  <!-- Reservation Details Modal -->
+  <div
+    class="modal-backdrop"
+    *ngIf="selectedReservation"
+    (click)="closeDetails()">
+
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <h3>Reservation Details</h3>
+
+        <button
+          type="button"
+          class="toast-close"
+          (click)="closeDetails()">
+          &times;
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="detail-row">
+          <span>Booking ID</span>
+          <strong>{{ selectedReservation.bookingId }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Room Type</span>
+          <strong>{{ selectedReservation.roomTitle }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Branch</span>
+          <strong>{{ selectedReservation.branch }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Stay Dates</span>
+          <strong>
+            {{ selectedReservation.dateRange }}
+            ({{ selectedReservation.nights }} Nights)
+          </strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Guests</span>
+          <strong>{{ selectedReservation.guests }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Total Amount</span>
+          <strong>₹ {{ selectedReservation.totalAmount | number }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Status</span>
+          <strong>{{ selectedReservation.status }}</strong>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="primary-action-btn"
+          (click)="closeDetails()">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

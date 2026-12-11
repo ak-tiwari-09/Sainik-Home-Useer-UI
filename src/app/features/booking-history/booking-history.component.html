@@ -1,0 +1,260 @@
+
+<div class="history-page">
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+
+    <div class="hero-left">
+
+      <div class="hero-icon-circle">
+    <mat-icon>history</mat-icon>
+      </div>
+
+      <div class="hero-text">
+        <h1>Booking History</h1>
+        <p>View your past room bookings</p>
+      </div>
+
+    </div>
+
+    <div class="hero-image-wrap">
+      <img src="assets/images/Hotel-room.png" alt="Room">
+    </div>
+
+  </section>
+
+  <!-- Bookings Panel -->
+  <section class="bookings-panel">
+
+    <!-- Panel Header -->
+    <div class="panel-header">
+
+      <div class="panel-title">
+        <mat-icon>calendar_month</mat-icon>
+        <h2>Your Bookings</h2>
+      </div>
+
+      <label class="range-select-wrap">
+
+        <mat-icon>calendar_today</mat-icon>
+
+        <select
+          #rangeSelect
+          [value]="selectedRange"
+          (change)="onRangeChange(rangeSelect.value)">
+
+          <option value="6">Last 6 Months</option>
+          <option value="3">Last 3 Months</option>
+          <option value="12">Last 12 Months</option>
+          <option value="all">All Bookings</option>
+
+        </select>
+
+      </label>
+
+    </div>
+
+    <!-- Bookings Table -->
+    <div class="table-container">
+
+      <table class="history-table">
+
+        <thead>
+          <tr>
+            <th>Booking ID</th>
+            <th>Room Details</th>
+            <th>Check-in</th>
+            <th>Check-out</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th class="col-action">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let row of pagedBookings">
+
+            <td class="col-id">
+              {{ row.bookingId }}
+            </td>
+
+            <td class="col-room">
+              {{ row.roomDetails }}
+            </td>
+
+            <td>
+              {{ row.checkIn }}
+            </td>
+
+            <td>
+              {{ row.checkOut }}
+            </td>
+
+            <td class="col-amount">
+              ₹ {{ row.amount | number }}
+            </td>
+
+            <td>
+
+              <span
+                class="status-pill"
+                [ngClass]="'status-' + row.status.toLowerCase()">
+
+                <span class="status-icon">
+                  <mat-icon>{{ row.status === 'Cancelled' ? 'close' : 'check' }}</mat-icon>
+                </span>
+
+                {{ row.status }}
+
+              </span>
+
+            </td>
+
+            <td class="col-action">
+
+              <button
+                type="button"
+                class="view-btn"
+                (click)="openViewModal(row)">
+
+                <mat-icon>visibility</mat-icon>
+                View
+
+              </button>
+
+            </td>
+
+          </tr>
+
+          <!-- Empty Message -->
+          <tr *ngIf="pagedBookings.length === 0">
+
+            <td colspan="7" class="empty-cell">
+              No bookings found for the selected time range.
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="panel-footer" *ngIf="filteredBookings.length > 0">
+
+      <span class="showing-text">
+        Showing {{ showingFrom }} – {{ showingTo }}
+        of {{ filteredBookings.length }} bookings
+      </span>
+
+      <div class="pagination-controls">
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage === 1"
+          (click)="goToPage(currentPage - 1)">
+          &lsaquo;
+        </button>
+
+        <button
+          type="button"
+          class="page-btn"
+          *ngFor="let p of pageNumbers"
+          [class.active]="p === currentPage"
+          (click)="goToPage(p)">
+          {{ p }}
+        </button>
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage === totalPages"
+          (click)="goToPage(currentPage + 1)">
+          &rsaquo;
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Booking Details Modal -->
+  <div
+    class="modal-backdrop"
+    *ngIf="selectedBooking"
+    (click)="closeViewModal()">
+
+    <div
+      class="modal-card"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <h3>Booking Summary</h3>
+
+        <button
+          type="button"
+          class="close-btn"
+          (click)="closeViewModal()">
+          &times;
+        </button>
+
+      </div>
+
+      <!-- Modal Details -->
+      <div class="modal-body">
+
+        <div class="detail-row">
+          <span>Booking ID</span>
+          <strong>{{ selectedBooking.bookingId }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Room Details</span>
+          <strong>{{ selectedBooking.roomDetails }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Check-in</span>
+          <strong>{{ selectedBooking.checkIn }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Check-out</span>
+          <strong>{{ selectedBooking.checkOut }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Amount</span>
+          <strong>₹ {{ selectedBooking.amount | number }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Status</span>
+          <strong>{{ selectedBooking.status }}</strong>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="modal-ok-btn"
+          (click)="closeViewModal()">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

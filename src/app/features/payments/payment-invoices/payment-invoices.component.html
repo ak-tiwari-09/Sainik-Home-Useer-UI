@@ -1,0 +1,381 @@
+
+<div class="payments-page">
+
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-left">
+      <div class="hero-icon-badge" aria-hidden="true">
+        <svg width="70" height="58" viewBox="0 0 76 62" fill="none">
+          <g transform="rotate(-14 34 28)">
+            <rect x="6" y="10" width="52" height="34" rx="6" fill="#1d63dc" />
+            <rect x="6" y="18" width="52" height="7" fill="#0f3c91" />
+            <rect x="12" y="30" width="12" height="7" rx="2" fill="#93c5fd" />
+          </g>
+          <path d="M54 27L67 32V42C67 50 61 56 54 59C47 56 41 50 41 42V32L54 27Z" fill="#2dd4bf" stroke="#ffffff" stroke-width="2.5" />
+          <polyline points="48.5,42.5 52.5,46.5 60,38.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="hero-text">
+        <h1>Payments &amp; Invoices</h1>
+        <p>View your payment history and download invoices</p>
+      </div>
+    </div>
+
+    <div class="hero-image-wrap">
+      <img src="assets/images/imge-12.png" alt="Payments">
+    </div>
+  </section>
+
+  <!-- Summary Cards -->
+  <section class="summary-grid">
+    <article class="summary-card card-blue">
+      <div class="summary-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="2" y="5" width="20" height="14" rx="2.5" />
+          <rect x="2" y="9" width="20" height="2.5" fill="#dbeafe" />
+          <rect x="5" y="14" width="5" height="2" rx="1" fill="#dbeafe" />
+        </svg>
+      </div>
+      <div>
+        <div class="summary-label">Total Payments</div>
+        <div class="summary-value">₹ {{ totalPaymentsAmount | number }}</div>
+      </div>
+    </article>
+
+    <article class="summary-card card-green">
+      <div class="summary-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12" />
+        </svg>
+      </div>
+      <div>
+        <div class="summary-label">Successful Payments</div>
+        <div class="summary-value">{{ successfulCount }}</div>
+      </div>
+    </article>
+
+    <article class="summary-card card-amber">
+      <div class="summary-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 14" />
+        </svg>
+      </div>
+      <div>
+        <div class="summary-label">Pending Payments</div>
+        <div class="summary-value">{{ pendingCount }}</div>
+      </div>
+    </article>
+
+    <article class="summary-card card-purple">
+      <div class="summary-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-5 4h8v1.8H8V13zm0 3.5h5.5V18H8v-1.5z" />
+        </svg>
+      </div>
+      <div>
+        <div class="summary-label">Total Invoices</div>
+        <div class="summary-value">{{ totalInvoicesCount }}</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Toast Message -->
+  <div class="toast-banner" *ngIf="toastMessage">
+
+    <span>{{ toastMessage }}</span>
+
+    <button
+      type="button"
+      class="close-btn"
+      (click)="toastMessage = ''">
+      &times;
+    </button>
+
+  </div>
+
+  <!-- Payment Transactions -->
+  <section class="transactions-panel">
+
+    <!-- Panel Header -->
+    <div class="panel-header">
+      <div class="panel-title">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#1d63dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2.5" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+          <rect x="7.5" y="13.5" width="2" height="2" fill="#1d63dc" stroke="none" />
+          <rect x="11" y="13.5" width="2" height="2" fill="#1d63dc" stroke="none" />
+          <rect x="14.5" y="13.5" width="2" height="2" fill="#1d63dc" stroke="none" />
+        </svg>
+        <h2>Payment Transactions</h2>
+      </div>
+
+      <label class="range-select-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1d63dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="17" rx="2.5" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        <select
+          #rangeSelect
+          [value]="selectedRange"
+          (change)="onRangeChange(rangeSelect.value)">
+          <option value="6">Last 6 Months</option>
+          <option value="3">Last 3 Months</option>
+          <option value="12">Last 12 Months</option>
+          <option value="all">All Transactions</option>
+        </select>
+      </label>
+    </div>
+
+    <!-- Transactions Table -->
+    <div class="table-container">
+
+      <table class="payments-table">
+
+        <thead>
+
+          <tr>
+            <th>Date</th>
+            <th>Booking ID</th>
+            <th>Room Details</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Status</th>
+            <th class="col-center">Invoice</th>
+            <th class="col-center">Action</th>
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let tx of pagedTransactions">
+
+            <td>{{ tx.date }}</td>
+
+            <td class="col-id">
+              {{ tx.bookingId }}
+            </td>
+
+            <td>
+              {{ tx.roomDetails }}
+            </td>
+
+            <td class="col-amount">
+              ₹ {{ tx.amount | number }}
+            </td>
+
+            <!-- Payment Method -->
+            <td>
+
+              <span class="method-cell" [ngSwitch]="tx.methodType">
+
+                <span *ngSwitchCase="'upi'" class="method-badge upi-badge">
+                  UPI
+                </span>
+
+                <span *ngSwitchCase="'visa'" class="method-badge visa-badge">
+                  VISA
+                </span>
+
+                <span *ngSwitchCase="'netbanking'" class="method-icon-bank">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="#1e3a8a">
+                    <path d="M12 2L2 7v2h20V7L12 2zM4 11v7h3v-7H4zm6.5 0v7h3v-7h-3zM17 11v7h3v-7h-3zM2 20v2h20v-2H2z" />
+                  </svg>
+                </span>
+
+                <span *ngSwitchCase="'wallet'" class="method-badge wallet-badge">
+                  Pay
+                </span>
+
+                <span *ngSwitchCase="'mastercard'" class="mc-dots">
+                  <span class="mc-red"></span>
+                  <span class="mc-amber"></span>
+                </span>
+
+                <span>{{ tx.methodLabel }}</span>
+
+              </span>
+
+            </td>
+
+            <!-- Payment Status -->
+            <td>
+              <span class="paid-pill">
+                <span class="paid-dot">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </span>
+                {{ tx.status }}
+              </span>
+            </td>
+
+            <!-- Download Invoice -->
+            <td class="col-center">
+              <button
+                type="button"
+                class="download-btn"
+                (click)="downloadInvoice(tx)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="#1d63dc">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zm-5 4h8v1.6H8V13zm0 3.2h6v1.6H8v-1.6z" />
+                </svg>
+                <span>Download</span>
+              </button>
+            </td>
+
+            <!-- View Transaction -->
+            <td class="col-center">
+
+              <button
+                type="button"
+                class="view-action-btn"
+                (click)="viewTransaction(tx)">
+
+                View
+
+              </button>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="panel-footer" *ngIf="filteredTransactions.length > 0">
+
+      <span class="showing-text">
+        Showing {{ showingFrom }} – {{ showingTo }}
+        of {{ filteredTransactions.length }} transactions
+      </span>
+
+      <div class="pagination-controls">
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage === 1"
+          (click)="goToPage(currentPage - 1)">
+          &lsaquo;
+        </button>
+
+        <button
+          type="button"
+          class="page-btn"
+          *ngFor="let p of pageNumbers"
+          [class.active]="p === currentPage"
+          (click)="goToPage(p)">
+          {{ p }}
+        </button>
+
+        <button
+          type="button"
+          class="page-btn"
+          [disabled]="currentPage === totalPages"
+          (click)="goToPage(currentPage + 1)">
+          &rsaquo;
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Payment Receipt Modal -->
+  <div
+    class="modal-backdrop"
+    *ngIf="selectedTransaction"
+    (click)="closeModal()">
+
+    <div
+      class="modal-card"
+      (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+
+        <h3>Payment Receipt</h3>
+
+        <button
+          type="button"
+          class="close-btn"
+          (click)="closeModal()">
+          &times;
+        </button>
+
+      </div>
+
+      <!-- Receipt Details -->
+      <div class="modal-body">
+
+        <div class="detail-row">
+          <span>Invoice No</span>
+          <strong>{{ selectedTransaction.invoiceNumber }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Booking ID</span>
+          <strong>{{ selectedTransaction.bookingId }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Date</span>
+          <strong>{{ selectedTransaction.date }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Room Details</span>
+          <strong>{{ selectedTransaction.roomDetails }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Payment Method</span>
+          <strong>{{ selectedTransaction.methodLabel }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Amount</span>
+          <strong>₹ {{ selectedTransaction.amount | number }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <span>Status</span>
+          <strong>{{ selectedTransaction.status }}</strong>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="modal-footer">
+
+        <button
+          type="button"
+          class="download-btn"
+          (click)="downloadInvoice(selectedTransaction)">
+          Download Invoice
+        </button>
+
+        <button
+          type="button"
+          class="view-action-btn"
+          (click)="closeModal()">
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
