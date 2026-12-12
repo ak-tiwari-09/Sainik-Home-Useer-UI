@@ -68,9 +68,20 @@
         </div>
  -->
 
- <div class="avatar-wrap">
+<!-- Profile Avatar -->
+<div class="avatar-wrap">
 
-  <img [src]="profile.avatarUrl" [alt]="profile.name">
+  <img
+    *ngIf="profile.avatarUrl; else defaultAvatar"
+    [src]="profile.avatarUrl"
+    alt="Profile Photo"
+    class="profile-avatar">
+
+  <ng-template #defaultAvatar>
+    <div class="avatar-placeholder">
+      <mat-icon>person</mat-icon>
+    </div>
+  </ng-template>
 
   <label class="camera-btn" title="Update profile photo">
 
@@ -80,9 +91,7 @@
       (change)="onAvatarSelected($event)"
       hidden>
 
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" />
-    </svg>
+    <mat-icon>photo_camera</mat-icon>
 
   </label>
 
