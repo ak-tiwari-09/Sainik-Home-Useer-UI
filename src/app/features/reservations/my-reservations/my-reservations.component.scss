@@ -209,6 +209,13 @@
   gap: 10px;
   padding-left: 18px;
   border-left: 1px solid #f1f5f9;
+
+  .primary-action-btn mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  line-height: 18px;
+}
 }
 
 .primary-action-btn {

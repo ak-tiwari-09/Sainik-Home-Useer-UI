@@ -46,7 +46,8 @@
         </div>
 
         <button type="button" class="edit-profile-btn" (click)="openModal('editProfile')">
-          <span>✏️</span>
+          <!-- <span>✏️</span> -->
+             <mat-icon>edit</mat-icon>
           <span>Edit Profile</span>
         </button>
 
@@ -108,17 +109,20 @@
           <div class="contact-list">
 
             <div class="contact-item">
-              <span>✉️</span>
+              <!-- <span>✉️</span> -->
+                 <mat-icon>email</mat-icon>
               <span>{{ profile.email }}</span>
             </div>
 
             <div class="contact-item">
-              <span>📞</span>
+              <!-- <span>📞</span> -->
+                 <mat-icon>call</mat-icon>
               <span>{{ profile.phone }}</span>
             </div>
 
             <div class="contact-item">
-              <span>📍</span>
+              <!-- <span>📍</span> -->
+               <mat-icon>location_on</mat-icon>
               <span>{{ profile.location }}</span>
             </div>
 
@@ -153,7 +157,8 @@
       <div class="card-header">
 
         <div class="card-title">
-          <span>⚙️</span>
+          <!-- <span>⚙️</span> -->
+          <mat-icon>settings</mat-icon>
           <h2>Account Settings</h2>
         </div>
 
@@ -257,6 +262,7 @@
 
         <div class="card-title">
           <span>🎁</span>
+          <!-- <mat-icon>card_giftcard</mat-icon> -->
           <h2>Loyalty Points</h2>
         </div>
 
@@ -268,6 +274,7 @@
         <div class="loyalty-left">
 
           <span class="loyalty-icon">🏅</span>
+          <!-- <mat-icon class="loyalty-icon">military_tech</mat-icon> -->
 
           <div>
             <div class="points-num">{{ loyaltyPoints }}</div>

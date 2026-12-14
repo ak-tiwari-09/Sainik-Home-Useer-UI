@@ -1,4 +1,7 @@
 import { Component, ElementRef, EventEmitter, HostListener, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../core/auth.service';
+import { AppTheme, ThemeService } from '../../core/theme.service';
 
 @Component({
   selector: 'app-header',
@@ -10,6 +13,7 @@ export class HeaderComponent {
 
   showNotifications = false;
   showProfileMenu = false;
+  showThemeMenu = false;
 
   notifications = [
     {
@@ -24,7 +28,12 @@ export class HeaderComponent {
     }
   ];
 
-  constructor(private elementRef: ElementRef) {}
+  constructor(
+    private elementRef: ElementRef,
+    private authService: AuthService,
+    private router: Router,
+    public themeService: ThemeService
+  ) {}
 
   onToggleSidebar(): void {
     this.toggleSidebar.emit();
@@ -34,17 +43,38 @@ export class HeaderComponent {
     event.stopPropagation();
     this.showNotifications = !this.showNotifications;
     this.showProfileMenu = false;
+    this.showThemeMenu = false;
   }
 
   toggleProfileMenu(event: MouseEvent): void {
     event.stopPropagation();
     this.showProfileMenu = !this.showProfileMenu;
     this.showNotifications = false;
+    this.showThemeMenu = false;
+  }
+
+  toggleThemeMenu(event: MouseEvent): void {
+    event.stopPropagation();
+    this.showThemeMenu = !this.showThemeMenu;
+    this.showNotifications = false;
+    this.showProfileMenu = false;
+  }
+
+  selectTheme(theme: AppTheme): void {
+    this.themeService.applyTheme(theme);
+    this.showThemeMenu = false;
   }
 
   closeMenus(): void {
     this.showNotifications = false;
     this.showProfileMenu = false;
+    this.showThemeMenu = false;
+  }
+
+  logout(): void {
+    this.closeMenus();
+    this.authService.logout();
+    this.router.navigate(['/']);
   }
 
   @HostListener('document:click', ['$event'])

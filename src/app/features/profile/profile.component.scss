@@ -36,6 +36,13 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+
+  mat-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
 }
 
 .hero-divider { width: 1px; height: 48px; background: rgba(29, 99, 220, 0.16); }
@@ -102,7 +109,14 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  h2 { margin: 0; font-size: 16.5px; font-weight: 700; color: #0f172a; }
+  
+
+  h2 {
+     margin: 0; 
+     font-size: 16.5px; 
+     font-weight: 700; 
+     color: #0f172a; 
+    }
 }
 
 .edit-profile-btn {
@@ -163,7 +177,20 @@
 }
 
 .contact-list { display: flex; flex-direction: column; gap: 7px; margin: 12px 0 14px; }
-.contact-item { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: #1e293b; }
+.contact-item { 
+  display: flex; 
+  align-items: center; 
+  gap: 9px; 
+  font-size: 13.5px;
+  color: #1e293b;
+}
+
+.contact-item mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: #2767c0;
+}
 
 .meta-row { display: flex; flex-wrap: wrap; gap: 26px; padding-top: 8px; border-top: 1px solid #f1f5f9; }
 .meta-block { display: flex; flex-direction: column; gap: 3px; }
@@ -184,8 +211,9 @@
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  &:last-child { border-bottom: none; }
-  &:hover { color: #1d63dc; }
+  &:last-child { border-bottom: none; 
+  }
+  // &:hover { color: #1d63dc; }
 }
 
 .settings-left { display: inline-flex; align-items: center; gap: 12px; }
@@ -195,12 +223,27 @@
 .view-all-link { font-size: 13px; font-weight: 600; color: #1d63dc; &:hover { text-decoration: underline; } }
 
 .summary-stats-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px; }
+
+
 .summary-stat {
   flex: 1;
   text-align: center;
-  .stat-top { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 6px; strong { font-size: 20px; color: #0f172a; } }
-  span { font-size: 12.5px; color: #475569; }
+  .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px; 
+      margin-bottom: 6px;
+
+         strong { 
+          font-size: 20px; 
+          color: #0f172a;
+         } 
+        }
+  span { font-size: 12.5px; color: #17181a; }
 }
+
+
 .stat-divider { width: 1px; height: 46px; background: #e2e8f0; }
 .green-check-badge { width: 21px; height: 21px; border-radius: 50%; background: #16a34a; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; }
 
@@ -281,3 +324,10 @@
   width: 18px;
   height: 18px;
 }
+
+
+
+
+
+
+

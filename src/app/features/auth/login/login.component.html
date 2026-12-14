@@ -1,0 +1,81 @@
+<div class="login-page">
+  <div class="login-card">
+    <!-- Left Navy Brand Panel -->
+    <div class="login-brand-panel">
+      <a routerLink="/" class="back-home-link">&larr; Back to Home</a>
+
+      <div class="brand-block">
+        <div class="brand-badge">SW</div>
+        <h1>Sainik Welfare</h1>
+        <p>Room Reservation Portal</p>
+      </div>
+
+      <div class="brand-copy">
+        <h2>Welcome Back</h2>
+        <p>
+          Sign in to manage your upcoming reservations, book rooms across
+          branches, and download payment invoices.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Login Form -->
+    <div class="login-form-panel">
+      <div class="form-header">
+        <h2>User Login</h2>
+        <p>Enter your credentials to access your dashboard</p>
+      </div>
+
+      <div class="demo-box">
+        <div>
+          <span class="demo-title">Demo Credentials</span>
+          <div class="demo-creds">
+            Email: <strong>rahul&#64;sainikwelfare.com</strong> &bull; Password: <strong>123456</strong>
+          </div>
+        </div>
+        <button type="button" class="demo-fill-btn" (click)="fillDemoCredentials()">
+          Use Demo
+        </button>
+      </div>
+
+      <form class="login-form" (ngSubmit)="onSubmit()">
+        <div class="field-group">
+          <label for="loginEmail">Email or Username</label>
+          <input
+            id="loginEmail"
+            type="text"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="rahul@sainikwelfare.com"
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap">
+            <input
+              id="loginPassword"
+              [type]="showPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="password"
+              placeholder="Enter password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="toggle-pw-btn"
+              (click)="showPassword = !showPassword"
+            >
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+
+        <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button type="submit" class="submit-btn">Login to Dashboard &rarr;</button>
+      </form>
+    </div>
+  </div>
+</div>

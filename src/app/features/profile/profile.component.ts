@@ -44,7 +44,7 @@ export class ProfileComponent {
   editEmail = '';
   editPhone = '';
   editLocation = '';
-
+  
   emailNotifications = true;
   smsNotifications = true;
 
