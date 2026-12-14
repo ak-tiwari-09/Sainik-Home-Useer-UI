@@ -10,21 +10,16 @@
         <svg viewBox="0 0 88 56" width="68" height="44" fill="none">
           <defs>
             <radialGradient id="roofGlow" cx="50%" cy="62%" r="45%">
-              <stop offset="0%" stop-color="#fb923c" stop-opacity="0.55" />
-              <stop offset="100%" stop-color="#092556" stop-opacity="0" />
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0" />
             </radialGradient>
-            <linearGradient id="roofGrad" x1="10" y1="28" x2="78" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f97316" />
-              <stop offset="50%" stop-color="#fb923c" />
-              <stop offset="100%" stop-color="#ea580c" />
-            </linearGradient>
           </defs>
-          <ellipse cx="44" cy="36" rx="28" ry="15" fill="url(#roofGlow)" />
+          <ellipse cx="44" cy="36" rx="28" ry="15" fill="url(#roofGlow)" style="color: var(--theme-primary, #f97316)" />
           <!-- Roof accent chimney -->
-          <rect x="61" y="13" width="5" height="9" rx="1" fill="#f97316" />
+          <rect x="61" y="13" width="5" height="9" rx="1" style="fill: var(--theme-topbar-bg, #f97316)" />
           <!-- House roof -->
-          <path d="M12 31L44 7L76 31" stroke="url(#roofGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M22 28L44 12L66 28V48H22V28Z" fill="#0d2f66" fill-opacity="0.72" />
+          <path d="M12 31L44 7L76 31" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" style="stroke: var(--theme-topbar-bg, #fb923c)" />
+          <path d="M22 28L44 12L66 28V48H22V28Z" fill="rgba(0, 0, 0, 0.25)" />
           <!-- Bed inside house -->
           <rect x="29" y="34" width="30" height="4.5" rx="1.5" fill="#ffffff" />
           <path d="M29 29.5V43M59 32V43" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
@@ -105,30 +100,8 @@
     </a>
   </nav>
 
-  <!-- Soldiers & Flag Silhouette Footer Artwork -->
+  <!-- Soldiers & Flag Footer Image (Bottom Only) -->
   <div class="sidebar-artwork" *ngIf="!collapsed" aria-hidden="true">
-    <svg viewBox="0 0 240 128" preserveAspectRatio="none" width="100%" height="128">
-      <defs>
-        <radialGradient id="soldierHalo" cx="50%" cy="60%" r="55%">
-          <stop offset="0%" stop-color="#2563eb" stop-opacity="0.34" />
-          <stop offset="100%" stop-color="#061b41" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width="240" height="128" fill="url(#soldierHalo)" />
-      <!-- Flag pole & waving flag -->
-      <path d="M126 14 L126 98" stroke="#03112b" stroke-width="2.2" />
-      <path d="M126 15 C140 12, 152 20, 166 15 L164 36 C150 40, 138 33, 126 36 Z" fill="#03112b" opacity="0.88" />
-      <!-- Saluting soldier left-center -->
-      <path d="M84 114 L87 90 L82 77 L85 60 L90 54 L90 48 C90 43, 98 43, 98 48 L98 54 L106 58 L112 52 L115 54 L107 64 L103 77 L107 92 L109 114 Z" fill="#03112b" opacity="0.92" />
-      <!-- Left soldier -->
-      <path d="M40 116 L43 96 L41 82 L44 68 L48 64 L48 59 C48 55, 55 55, 55 59 L55 64 L60 69 L62 82 L61 97 L64 116 Z" fill="#03112b" opacity="0.72" />
-      <path d="M58 67 L66 56" stroke="#03112b" stroke-width="2.4" stroke-linecap="round" opacity="0.72" />
-      <!-- Center-right soldier -->
-      <path d="M137 115 L140 94 L138 80 L141 66 L145 62 L145 57 C145 53, 152 53, 152 57 L152 62 L157 67 L159 81 L157 95 L160 115 Z" fill="#03112b" opacity="0.86" />
-      <!-- Rightmost soldier -->
-      <path d="M174 117 L177 99 L175 86 L178 73 L182 69 L182 64 C182 60, 189 60, 189 64 L189 69 L194 74 L196 87 L194 100 L197 117 Z" fill="#03112b" opacity="0.74" />
-      <!-- Terrain ridge -->
-      <path d="M0 112 Q55 96, 118 106 T240 108 L240 128 L0 128 Z" fill="#03112b" />
-    </svg>
+    <img src="assets/images/sidebar-soldiers.png" alt="" />
   </div>
 </aside>

@@ -1,3 +1,17 @@
+:root {
+  --theme-primary: #1b78f8;
+  --theme-primary-dark: #0d62df;
+  --theme-heading: #0f274a;
+  --theme-topbar-bg: #d8e3fc;
+  --theme-topbar-glass: rgba(216, 227, 252, 0.74);
+  --theme-page-bg: #f3f7fd;
+  --theme-table-head: rgba(219, 234, 254, 0.7);
+  --theme-border: rgba(27, 120, 248, 0.14);
+  --theme-sidebar-start: #0b2d68;
+  --theme-sidebar-end: #05183c;
+  --theme-soft-bg: #eef5ff;
+}
+
 *,
 *::before,
 *::after {
@@ -10,7 +24,7 @@ body {
   padding: 0;
   min-height: 100%;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  background-color: #f4f7fb;
+  background-color: var(--theme-page-bg);
   color: #0f172a;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -23,4 +37,119 @@ a {
 
 button {
   font-family: inherit;
+}
+
+/* Ambient Canvas + Glassy Surfaces across All Pages */
+body .app-container {
+  background:
+    radial-gradient(circle at 88% 10%, var(--theme-topbar-bg) 0%, transparent 42%),
+    radial-gradient(circle at 18% 85%, var(--theme-soft-bg) 0%, transparent 48%),
+    var(--theme-page-bg);
+}
+
+body .app-container .page-content .welcome-header h1,
+body .app-container .page-content h1,
+body .app-container .page-content h2,
+body .app-container .page-content h3,
+body .app-container .page-content .stat-value,
+body .app-container .page-content .branch-name,
+body .app-container .page-content .rate-amount,
+body .app-container .page-content .points-num,
+body .app-container .page-content .summary-stat strong,
+body .app-container .page-content .price-text .amount {
+  color: var(--theme-heading);
+  transition: color 0.2s ease;
+}
+
+/* Glassmorphism Cards & Panels */
+body .app-container .page-content .stat-card,
+body .app-container .page-content .upcoming-card,
+body .app-container .page-content .panel,
+body .app-container .page-content .card,
+body .app-container .page-content .bookings-panel,
+body .app-container .page-content .transactions-panel,
+body .app-container .page-content .reservation-card,
+body .app-container .page-content .room-card,
+body .app-container .page-content .search-bar-card,
+body .app-container .page-content .filter-card,
+body .app-container .page-content .search-pill {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--theme-border);
+  box-shadow:
+    0 8px 28px rgba(15, 23, 42, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+body .app-container .page-content .hero-banner {
+  background: linear-gradient(115deg, var(--theme-topbar-glass) 0%, rgba(255, 255, 255, 0.78) 58%, rgba(255, 255, 255, 0.62) 100%);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+}
+
+body .app-container .page-content .hero-icon-circle,
+body .app-container .page-content .booking-id-chip,
+body .app-container .page-content .role-badge {
+  background-color: var(--theme-soft-bg);
+  color: var(--theme-primary-dark);
+}
+
+body .app-container .page-content .hero-icon-circle {
+  background-color: var(--theme-topbar-bg);
+}
+
+body .app-container .page-content .upcoming-card .upcoming-header {
+  background: linear-gradient(90deg, var(--theme-sidebar-start) 0%, var(--theme-primary-dark) 100%);
+}
+
+body .app-container .page-content .upcoming-card .upcoming-header .upcoming-title,
+body .app-container .page-content .upcoming-card .upcoming-header .view-all-white {
+  color: #ffffff;
+}
+
+body .app-container .page-content .quick-btn.primary,
+body .app-container .page-content .book-now-btn,
+body .app-container .page-content .primary-action-btn,
+body .app-container .page-content .search-submit-btn,
+body .app-container .page-content .view-action-btn,
+body .app-container .page-content .redeem-btn,
+body .app-container .page-content .modal-ok-btn,
+body .app-container .page-content .tab-pill.active,
+body .app-container .page-content .page-btn.active {
+  background: linear-gradient(90deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
+}
+
+body .app-container .page-content .view-all-blue,
+body .app-container .page-content .view-all-link,
+body .app-container .page-content .upcoming-card .booking-id-row a,
+body .app-container .page-content .booking-id-link,
+body .app-container .page-content .booking-id-chip strong,
+body .app-container .page-content .branch-row .pin-icon,
+body .app-container .page-content .panel-title mat-icon,
+body .app-container .page-content .range-select-wrap mat-icon,
+body .app-container .page-content .edit-profile-btn,
+body .app-container .page-content .card-title svg {
+  color: var(--theme-primary-dark);
+}
+
+body .app-container .page-content .stat-card.theme-blue .stat-icon {
+  background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-primary-dark) 100%);
+}
+
+body .app-container .page-content .stat-card.theme-blue .stat-wave path {
+  fill: var(--theme-topbar-bg);
+}
+
+body .app-container .page-content table thead tr {
+  background-color: var(--theme-table-head);
+}
+
+body .app-container .page-content table th {
+  color: var(--theme-heading);
 }

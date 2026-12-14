@@ -1,20 +1,27 @@
 .app-container {
   display: flex;
-  min-height: 100vh;
+  height: 100vh;
   width: 100%;
-  background-color: #f4f7fb;
+  overflow: hidden;
+  background-color: var(--theme-page-bg, #f4f7fb);
 }
 
 .main-content {
   flex: 1;
   min-width: 0;
+  height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .page-content {
   flex: 1;
+  min-height: 0;
   position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 .mobile-backdrop {

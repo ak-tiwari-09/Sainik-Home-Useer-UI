@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -14,6 +15,8 @@ import { BookingHistoryComponent } from './features/booking-history/booking-hist
 import { PaymentInvoicesComponent } from './features/payments/payment-invoices/payment-invoices.component';
 import { ProfileComponent } from './features/profile/profile.component';
 import { MatIconModule } from './shared/mat-icon/mat-icon.module';
+import { HomeComponent } from './features/home/home.component';
+import { LoginComponent } from './features/auth/login/login.component';
 
 @NgModule({
   declarations: [
@@ -28,10 +31,13 @@ import { MatIconModule } from './shared/mat-icon/mat-icon.module';
     BookingHistoryComponent,
     PaymentInvoicesComponent,
     ProfileComponent,
+    HomeComponent,
+    LoginComponent,
     
   ],
   imports: [
     BrowserModule,
+    FormsModule,
     AppRoutingModule,
     MatIconModule
   ],

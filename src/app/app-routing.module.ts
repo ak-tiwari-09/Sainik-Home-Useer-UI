@@ -1,5 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+
+import { HomeComponent } from './features/home/home.component';
+import { LoginComponent } from './features/auth/login/login.component';
+import { authGuard } from './core/auth.guard';
+
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
 import { DashboardComponent } from './features/dashboard/dashboard.component';
 import { SectionPlaceholderComponent } from './features/section-placeholder/section-placeholder.component';
@@ -10,9 +15,24 @@ import { PaymentInvoicesComponent } from './features/payments/payment-invoices/p
 import { ProfileComponent } from './features/profile/profile.component';
 
 const routes: Routes = [
+  // Public Home Page
+  {
+    path: '',
+    pathMatch: 'full',
+    component: HomeComponent
+  },
+
+  // Public Login Page
+  {
+    path: 'login',
+    component: LoginComponent
+  },
+
+  // Protected Dashboard & User Pages
   {
     path: '',
     component: DashboardLayoutComponent,
+    canActivate: [authGuard],
     children: [
       {
         path: 'dashboard',
@@ -22,16 +42,14 @@ const routes: Routes = [
         path: 'find-room',
         component: FindRoomComponent
       },
-        {
+      {
         path: 'my-reservations',
         component: MyReservationsComponent
       },
-     
       {
         path: 'booking-history',
-        component:BookingHistoryComponent
+        component: BookingHistoryComponent
       },
-
       {
         path: 'payments-invoices',
         component: PaymentInvoicesComponent
@@ -48,17 +66,14 @@ const routes: Routes = [
           subtitle: 'Get assistance with bookings and welfare stays',
           description: 'Contact branch helpdesks or browse frequently asked questions.'
         }
-      },
-      {
-        path: '',
-        redirectTo: 'dashboard',
-        pathMatch: 'full'
       }
     ]
   },
+
+  // Fallback Route
   {
     path: '**',
-    redirectTo: 'dashboard'
+    redirectTo: ''
   }
 ];
 

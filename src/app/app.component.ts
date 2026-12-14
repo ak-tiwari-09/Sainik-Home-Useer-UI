@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ThemeService } from './core/theme.service';
 
 @Component({
   selector: 'app-root',
@@ -7,4 +8,8 @@ import { Component } from '@angular/core';
 })
 export class AppComponent {
   title = 'SainikWelfare_User';
+
+  constructor(private themeService: ThemeService) {
+    this.themeService.initTheme();
+  }
 }

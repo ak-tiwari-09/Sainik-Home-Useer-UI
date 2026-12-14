@@ -1,4 +1,3 @@
-
 <div class="profile-page">
 
   <!-- Hero Banner -->
@@ -7,7 +6,7 @@
     <div class="hero-left">
 
       <div class="hero-icon-circle">
-        <mat-icon>person</mat-icon>
+         <mat-icon>person</mat-icon>
       </div>
 
       <div class="hero-divider"></div>
@@ -29,9 +28,7 @@
   <!-- Toast Message -->
   <div class="toast-banner" *ngIf="toastMessage">
     <span>{{ toastMessage }}</span>
-    <button type="button" class="close-btn" (click)="toastMessage = ''">
-      &times;
-    </button>
+    <button type="button" class="close-btn" (click)="toastMessage = ''">&times;</button>
   </div>
 
 
@@ -49,7 +46,8 @@
         </div>
 
         <button type="button" class="edit-profile-btn" (click)="openModal('editProfile')">
-          <span>✏️</span>
+          <!-- <span>✏️</span> -->
+             <mat-icon>edit</mat-icon>
           <span>Edit Profile</span>
         </button>
 
@@ -58,27 +56,47 @@
 
       <div class="profile-body">
 
-        <!-- Profile Avatar -->
-        <div class="avatar-wrap">
+        <!-- <div class="avatar-wrap">
 
           <img [src]="profile.avatarUrl" [alt]="profile.name">
 
           <label class="camera-btn" title="Update profile photo">
-
-            <input
-              type="file"
-              accept="image/*"
-              (change)="onAvatarSelected($event)"
-              hidden>
-
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" />
-            </svg>
-
+            <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden>
+            <span>📷</span>
+            
           </label>
 
         </div>
+ -->
 
+<!-- Profile Avatar -->
+<div class="avatar-wrap">
+
+  <img
+    *ngIf="profile.avatarUrl; else defaultAvatar"
+    [src]="profile.avatarUrl"
+    alt="Profile Photo"
+    class="profile-avatar">
+
+  <ng-template #defaultAvatar>
+    <div class="avatar-placeholder">
+      <mat-icon>person</mat-icon>
+    </div>
+  </ng-template>
+
+  <label class="camera-btn" title="Update profile photo">
+
+    <input
+      type="file"
+      accept="image/*"
+      (change)="onAvatarSelected($event)"
+      hidden>
+
+    <mat-icon>photo_camera</mat-icon>
+
+  </label>
+
+</div>
 
         <div class="profile-details">
 
@@ -91,17 +109,20 @@
           <div class="contact-list">
 
             <div class="contact-item">
-              <span>✉️</span>
+              <!-- <span>✉️</span> -->
+                 <mat-icon>email</mat-icon>
               <span>{{ profile.email }}</span>
             </div>
 
             <div class="contact-item">
-              <span>📞</span>
+              <!-- <span>📞</span> -->
+                 <mat-icon>call</mat-icon>
               <span>{{ profile.phone }}</span>
             </div>
 
             <div class="contact-item">
-              <span>📍</span>
+              <!-- <span>📍</span> -->
+               <mat-icon>location_on</mat-icon>
               <span>{{ profile.location }}</span>
             </div>
 
@@ -136,7 +157,8 @@
       <div class="card-header">
 
         <div class="card-title">
-          <span>⚙️</span>
+          <!-- <span>⚙️</span> -->
+          <mat-icon>settings</mat-icon>
           <h2>Account Settings</h2>
         </div>
 
@@ -175,7 +197,7 @@
       <div class="card-header">
 
         <div class="card-title">
-          <mat-icon>calendar_month</mat-icon>
+          <span>📅</span>
           <h2>Booking Summary</h2>
         </div>
 
@@ -186,63 +208,47 @@
       </div>
 
 
-      <!-- Separate Booking Cards -->
-      <div class="booking-summary-grid">
+      <div class="summary-stats-row">
 
+        <div class="summary-stat">
 
-        <!-- Upcoming Bookings -->
-        <div class="booking-stat-card upcoming-card">
-
-          <div class="booking-stat-icon">
-            <mat-icon>hotel</mat-icon>
+          <div class="stat-top">
+            <span>🛏️</span>
+            <strong>{{ bookingSummary.upcoming }}</strong>
           </div>
 
-          <div class="booking-stat-value">
-            {{ bookingSummary.upcoming }}
-          </div>
-
-          <div class="booking-stat-label">
-            Upcoming Bookings
-          </div>
+          <span>Upcoming Bookings</span>
 
         </div>
 
 
-        <!-- Completed Bookings -->
-        <div class="booking-stat-card completed-card">
+        <div class="stat-divider"></div>
 
-          <div class="booking-stat-icon">
-            <mat-icon>check_circle</mat-icon>
+
+        <div class="summary-stat">
+
+          <div class="stat-top">
+            <span class="green-check-badge">✓</span>
+            <strong>{{ bookingSummary.completed }}</strong>
           </div>
 
-          <div class="booking-stat-value">
-            {{ bookingSummary.completed }}
-          </div>
-
-          <div class="booking-stat-label">
-            Completed Bookings
-          </div>
+          <span>Completed Bookings</span>
 
         </div>
 
 
-        <!-- Total Spent -->
-        <div class="booking-stat-card spent-card">
+        <div class="stat-divider"></div>
 
-          <div class="booking-stat-icon">
-            <mat-icon>currency_rupee</mat-icon>
+
+        <div class="summary-stat">
+
+          <div class="stat-top">
+            <strong>&#8377; {{ bookingSummary.totalSpent | number }}</strong>
           </div>
 
-          <div class="booking-stat-value">
-            ₹ {{ bookingSummary.totalSpent | number }}
-          </div>
-
-          <div class="booking-stat-label">
-            Total Spent
-          </div>
+          <span>Total Spent</span>
 
         </div>
-
 
       </div>
 
@@ -256,6 +262,7 @@
 
         <div class="card-title">
           <span>🎁</span>
+          <!-- <mat-icon>card_giftcard</mat-icon> -->
           <h2>Loyalty Points</h2>
         </div>
 
@@ -267,6 +274,7 @@
         <div class="loyalty-left">
 
           <span class="loyalty-icon">🏅</span>
+          <!-- <mat-icon class="loyalty-icon">military_tech</mat-icon> -->
 
           <div>
             <div class="points-num">{{ loyaltyPoints }}</div>
