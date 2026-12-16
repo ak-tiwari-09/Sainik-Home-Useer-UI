@@ -117,22 +117,24 @@
 
 .sidebar-artwork {
   margin-top: auto;
-  height: 175px;
+  height: 190px;
   line-height: 0;
   pointer-events: none;
   user-select: none;
   overflow: hidden;
-  mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 28%, black 100%);
+  background: radial-gradient(ellipse at 50% 66%, var(--theme-primary, #1b78f8) 0%, transparent 74%);
 
   img {
     width: 230px;
-    height: 180px;
+    height: 190px;
     object-fit: cover;
     object-position: bottom center;
     display: block;
-    mix-blend-mode: luminosity;
-    opacity: 0.9;
+    filter: grayscale(100%) contrast(1.48) brightness(1.6);
+    mix-blend-mode: multiply;
+    opacity: 1;
+    mask-image: linear-gradient(to bottom, transparent 0%, #000000 22%, #000000 100%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 22%, #000000 100%);
   }
 }
 
@@ -148,3 +150,9 @@
     }
   }
 }
+
+
+
+
+
+
