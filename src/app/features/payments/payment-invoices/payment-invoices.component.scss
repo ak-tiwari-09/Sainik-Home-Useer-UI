@@ -35,9 +35,10 @@
 .hero-text {
   h1 { 
     margin: 0; 
-    font-size: 26px;
-    font-weight: 700; 
+    font-size: 24px;
+    font-weight: 600; 
     color: #0f172a; 
+    font-family: var(--hd, "Crimson Pro", Georgia, serif);
   }
 
   p { 
@@ -121,7 +122,19 @@
 }
 
 .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.panel-title { display: flex; align-items: center; gap: 9px; h2 { margin: 0; font-size: 17px; font-weight: 700; color: #0f172a; } }
+.panel-title { 
+  display: flex; 
+  align-items: center;
+   gap: 9px; 
+
+   h2 { 
+    margin: 0; 
+    font-size: 16px; 
+    font-weight: 600; 
+    color: #0f172a; 
+    font-family: var(--hd, "Crimson Pro", Georgia, serif);
+  }
+}
 
 .range-select-wrap {
   display: inline-flex;

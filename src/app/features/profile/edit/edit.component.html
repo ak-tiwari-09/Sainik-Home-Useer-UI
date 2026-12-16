@@ -1,0 +1,56 @@
+<div class="modal-backdrop">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editProfileTitle">
+    <button type="button" class="close-btn" (click)="onCancel()" aria-label="Close">&times;</button>
+
+    <div class="modal-header-centered">
+      <div class="header-icon-circle">
+        <!-- <mat-icon>edit</mat-icon> -->
+      </div>
+      <h3 id="editProfileTitle">Edit Profile</h3>
+      <p>Update your personal and contact information below.</p>
+    </div>
+
+    <form class="modal-form" (ngSubmit)="onSubmit()">
+      <div class="modal-body">
+        <label class="modal-field">
+          <span>Full Name</span>
+          <div class="input-box">
+            <mat-icon>person</mat-icon>
+            <input type="text" name="name" [(ngModel)]="form.name" placeholder="Enter full name" required />
+          </div>
+        </label>
+
+        <label class="modal-field">
+          <span>Email Address</span>
+          <div class="input-box">
+            <mat-icon>email</mat-icon>
+            <input type="email" name="email" [(ngModel)]="form.email" placeholder="Enter email address" required />
+          </div>
+        </label>
+
+        <label class="modal-field">
+          <span>Mobile Number</span>
+          <div class="input-box">
+            <mat-icon>call</mat-icon>
+            <input type="text" name="phone" [(ngModel)]="form.phone" placeholder="Enter mobile number" required />
+          </div>
+        </label>
+
+        <label class="modal-field">
+          <span>Location</span>
+          <div class="input-box">
+            <mat-icon>location_on</mat-icon>
+            <input type="text" name="location" [(ngModel)]="form.location" placeholder="Enter city and state" required />
+          </div>
+        </label>
+
+        <p class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" class="save-btn">Save</button>
+        <button type="button" class="cancel-btn" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>

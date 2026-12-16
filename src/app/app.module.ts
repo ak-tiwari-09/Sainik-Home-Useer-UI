@@ -17,6 +17,10 @@ import { ProfileComponent } from './features/profile/profile.component';
 import { MatIconModule } from './shared/mat-icon/mat-icon.module';
 import { HomeComponent } from './features/home/home.component';
 import { LoginComponent } from './features/auth/login/login.component';
+import { ChangePasswordComponent } from './features/change-password/change-password.component';
+import { EditComponent } from './features/profile/edit/edit.component';
+
+
 
 @NgModule({
   declarations: [
@@ -33,7 +37,9 @@ import { LoginComponent } from './features/auth/login/login.component';
     ProfileComponent,
     HomeComponent,
     LoginComponent,
-    
+    ChangePasswordComponent,
+    EditComponent,
+  
   ],
   imports: [
     BrowserModule,

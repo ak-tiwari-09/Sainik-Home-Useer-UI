@@ -45,8 +45,18 @@
 }
 
 .hero-text {
-  h1 { margin: 0; font-size: 26px; font-weight: 700; color: #1e3a8a; }
-  p { margin: 4px 0 0; font-size: 13.5px; color: #31558b; }
+  h1 { 
+    margin: 0; 
+    font-size: 25px;
+    font-weight: 600; 
+    color: #212531; 
+    font-family: var(--hd, "Crimson Pro", Georgia, serif);
+    }
+
+  p { 
+    margin: 4px 0 0;
+    font-size: 13.5px;
+    color: #31558b; }
 }
 
 .hero-image-wrap {
@@ -86,7 +96,13 @@
   gap: 9px;
   color: #1d63dc;
   mat-icon { font-size: 20px; width: 20px; height: 20px; }
-  h2 { margin: 0; font-size: 17px; font-weight: 700; color: #1e3a8a; }
+
+  h2 { margin: 0;
+     font-size: 17px; 
+     font-weight: 700; 
+     color: #1e3a8a;
+      font-family: var(--hd, "Crimson Pro", Georgia, serif);
+    }
 }
 
 .range-select-wrap {

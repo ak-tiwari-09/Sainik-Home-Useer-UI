@@ -1,12 +1,5 @@
-import { Component } from '@angular/core';
-
-export type AccountSettingAction =
-  | 'password'
-  | 'email'
-  | 'mobile'
-  | 'address'
-  | 'notifications'
-  | 'editProfile';
+import { Component, NgZone } from '@angular/core';
+import { ProfileEditPayload } from './edit/edit.component';
 
 @Component({
   selector: 'app-profile',
@@ -14,7 +7,6 @@ export type AccountSettingAction =
   styleUrls: ['./profile.component.scss']
 })
 export class ProfileComponent {
- 
   profile = {
     name: 'Pratiksha M',
     role: 'Registered User',
@@ -23,7 +15,7 @@ export class ProfileComponent {
     location: 'Bengaluru, Karnataka',
     memberSince: '15 Nov 2026',
     lastLogin: 'Today, 10:30 AM',
-    avatarUrl: 'assets/images/profile-avatar.svg'
+    avatarUrl: ''
   };
 
   bookingSummary = {
@@ -32,42 +24,17 @@ export class ProfileComponent {
     totalSpent: 9500
   };
 
-  loyaltyPoints = 250;
-
-  activeModal: AccountSettingAction | null = null;
-  modalInputValue = '';
-  modalTitle = '';
-  modalFieldLabel = '';
+  isEditOpen = false;
   toastMessage = '';
 
-  editName = '';
-  editEmail = '';
-  editPhone = '';
-  editLocation = '';
-  
-  emailNotifications = true;
-  smsNotifications = true;
-
-  settingsItems: { key: AccountSettingAction; label: string }[] = [
-    { key: 'password', label: 'Change Password' },
-    { key: 'email', label: 'Update Email' },
-    { key: 'mobile', label: 'Update Mobile Number' },
-    { key: 'address', label: 'Update Address' },
-    { key: 'notifications', label: 'Notification Preferences' }
-  ];
-
-  constructor() {
-
+  constructor(private ngZone: NgZone) {
     const savedAvatar = localStorage.getItem('profileAvatar');
-
-    if (savedAvatar) {
+    if (savedAvatar && !savedAvatar.endsWith('profile-avatar.svg')) {
       this.profile.avatarUrl = savedAvatar;
     }
-
   }
 
   onAvatarSelected(event: Event): void {
-
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
 
@@ -82,138 +49,68 @@ export class ProfileComponent {
     }
 
     const reader = new FileReader();
-
     reader.onload = () => {
-
-      if (typeof reader.result === 'string') {
-
-        this.profile.avatarUrl = reader.result;
-
-        localStorage.setItem('profileAvatar', reader.result);
-
-        this.toastMessage = 'Profile photo updated.';
-
+      const rawDataUrl = typeof reader.result === 'string' ? reader.result : '';
+      if (!rawDataUrl) {
+        return;
       }
 
+      this.resizeImage(rawDataUrl, 320, (finalUrl) => {
+        this.ngZone.run(() => {
+          this.profile.avatarUrl = finalUrl;
+          try {
+            localStorage.setItem('profileAvatar', finalUrl);
+          } catch {
+            // Ignore storage quota errors while keeping in-memory preview
+          }
+          this.toastMessage = 'Profile photo updated.';
+        });
+      });
     };
 
     reader.readAsDataURL(file);
-
     input.value = '';
-
   }
 
-  openModal(action: AccountSettingAction): void {
+  private resizeImage(dataUrl: string, maxSize: number, done: (url: string) => void): void {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        done(dataUrl);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      done(canvas.toDataURL('image/jpeg', 0.85));
+    };
+    img.onerror = () => done(dataUrl);
+    img.src = dataUrl;
+  }
 
-    this.activeModal = action;
+  onAvatarError(): void {
+    this.profile.avatarUrl = '';
+    localStorage.removeItem('profileAvatar');
+  }
+
+  openEditPopup(): void {
     this.toastMessage = '';
-
-    if (action === 'editProfile') {
-
-      this.modalTitle = 'Edit Profile';
-      this.editName = this.profile.name;
-      this.editEmail = this.profile.email;
-      this.editPhone = this.profile.phone;
-      this.editLocation = this.profile.location;
-
-    } else if (action === 'email') {
-
-      this.modalTitle = 'Update Email';
-      this.modalFieldLabel = 'Email Address';
-      this.modalInputValue = this.profile.email;
-
-    } else if (action === 'mobile') {
-
-      this.modalTitle = 'Update Mobile Number';
-      this.modalFieldLabel = 'Mobile Number';
-      this.modalInputValue = this.profile.phone;
-
-    } else if (action === 'address') {
-
-      this.modalTitle = 'Update Address';
-      this.modalFieldLabel = 'City & State';
-      this.modalInputValue = this.profile.location;
-
-    } else if (action === 'password') {
-
-      this.modalTitle = 'Change Password';
-      this.modalFieldLabel = 'New Password';
-      this.modalInputValue = '';
-
-    } else {
-
-      this.modalTitle = 'Notification Preferences';
-
-    }
-
+    this.isEditOpen = true;
   }
 
-  closeModal(): void {
-
-    this.activeModal = null;
-
+  closeEditPopup(): void {
+    this.isEditOpen = false;
   }
 
-  saveModal(): void {
-
-    if (this.activeModal === 'editProfile') {
-
-      if (this.editName.trim()) {
-        this.profile.name = this.editName.trim();
-      }
-
-      if (this.editEmail.trim()) {
-        this.profile.email = this.editEmail.trim();
-      }
-
-      if (this.editPhone.trim()) {
-        this.profile.phone = this.editPhone.trim();
-      }
-
-      if (this.editLocation.trim()) {
-        this.profile.location = this.editLocation.trim();
-      }
-
-      this.toastMessage = 'Profile information updated.';
-
-    } else if (this.activeModal === 'email' && this.modalInputValue.trim()) {
-
-      this.profile.email = this.modalInputValue.trim();
-      this.toastMessage = 'Email updated successfully.';
-
-    } else if (this.activeModal === 'mobile' && this.modalInputValue.trim()) {
-
-      this.profile.phone = this.modalInputValue.trim();
-      this.toastMessage = 'Mobile number updated successfully.';
-
-    } else if (this.activeModal === 'address' && this.modalInputValue.trim()) {
-
-      this.profile.location = this.modalInputValue.trim();
-      this.toastMessage = 'Address updated successfully.';
-
-    } else if (this.activeModal === 'password') {
-
-      this.toastMessage = 'Password updated successfully.';
-
-    } else if (this.activeModal === 'notifications') {
-
-      this.toastMessage = 'Notification preferences saved.';
-
-    }
-
-    this.activeModal = null;
-
+  onProfileSaved(updated: ProfileEditPayload): void {
+    this.profile.name = updated.name;
+    this.profile.email = updated.email;
+    this.profile.phone = updated.phone;
+    this.profile.location = updated.location;
+    this.isEditOpen = false;
+    this.toastMessage = 'Profile information updated.';
   }
-
-  redeemPoints(): void {
-
-    if (this.loyaltyPoints > 0) {
-
-      this.toastMessage =
-        `${this.loyaltyPoints} Loyalty Points ready to apply on your next room booking.`;
-
-    }
-
-  }
-
 }

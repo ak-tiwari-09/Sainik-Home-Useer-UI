@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <radialGradient id="studioBg" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="70%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </radialGradient>
+    <linearGradient id="skinTone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f1c2a0" />
+      <stop offset="100%" stop-color="#dfa27b" />
+    </linearGradient>
+    <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2c221e" />
+      <stop offset="100%" stop-color="#14100e" />
+    </linearGradient>
+    <linearGradient id="blazerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+  </defs>
+
+  <rect width="240" height="240" fill="url(#studioBg)" />
+
+  <!-- Soft shoulders & hair back -->
+  <path d="M58 158 C52 102, 70 42, 120 42 C170 42, 188 102, 182 158 L174 188 L66 188 Z" fill="url(#hairGrad)" />
+
+  <!-- Blazer & Crisp White Shirt -->
+  <path d="M34 240 C40 192, 72 174, 120 174 C168 174, 200 192, 206 240 Z" fill="url(#blazerGrad)" />
+  <polygon points="94,174 146,174 120,232" fill="#ffffff" />
+  <polygon points="94,174 110,174 120,218 88,196" fill="#334155" />
+  <polygon points="146,174 130,174 120,218 152,196" fill="#334155" />
+
+  <!-- Neck & Chin Shadow -->
+  <rect x="103" y="144" width="34" height="36" rx="14" fill="url(#skinTone)" />
+  <ellipse cx="120" cy="146" rx="20" ry="10" fill="#c68660" opacity="0.35" />
+
+  <!-- Face -->
+  <ellipse cx="120" cy="112" rx="40" ry="49" fill="url(#skinTone)" />
+
+  <!-- Hair Front Framing -->
+  <path d="M77 106 C79 60, 98 48, 120 48 C142 48, 161 60, 163 106 C151 82, 137 70, 120 68 C103 70, 89 82, 77 106 Z" fill="url(#hairGrad)" />
+
+  <!-- Brows & Eyes -->
+  <path d="M94 97 Q103 92, 111 96" fill="none" stroke="#231b18" stroke-width="2.8" stroke-linecap="round" />
+  <path d="M129 96 Q137 92, 146 97" fill="none" stroke="#231b18" stroke-width="2.8" stroke-linecap="round" />
+  <circle cx="103" cy="107" r="3.8" fill="#1e1b18" />
+  <circle cx="137" cy="107" r="3.8" fill="#1e1b18" />
+  <circle cx="104.2" cy="105.8" r="1.1" fill="#ffffff" />
+  <circle cx="138.2" cy="105.8" r="1.1" fill="#ffffff" />
+
+  <!-- Subtle Nose & Warm Smile -->
+  <path d="M120 109 L118 121 L122 122" fill="none" stroke="#b97b58" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M105 132 Q120 144, 135 132" fill="none" stroke="#994d3b" stroke-width="3" stroke-linecap="round" />
+</svg>

@@ -77,10 +77,11 @@
 .hero-text {
   h1 {
     margin: 0;
-    font-size: 26px;
-    font-weight: 700;
-    color: #253869;
+    font-size: 25px;
+    font-weight: 600;
+    color: #191e2b;
     letter-spacing: -0.02em;
+    font-family: var(--hd, "Crimson Pro", Georgia, serif);
   }
 
   p {
@@ -239,11 +240,12 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 16px;
-
+  font-family: var(--hd, "Crimson Pro", Georgia, serif);
+  
   h2 {
     margin: 0;
-    font-size: 17px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 550;
     color: #112961;
   }
 }

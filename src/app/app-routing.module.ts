@@ -13,6 +13,8 @@ import { MyReservationsComponent } from './features/reservations/my-reservations
 import { BookingHistoryComponent } from './features/booking-history/booking-history.component';
 import { PaymentInvoicesComponent } from './features/payments/payment-invoices/payment-invoices.component';
 import { ProfileComponent } from './features/profile/profile.component';
+import { ChangePasswordComponent } from './features/change-password/change-password.component';
+import { EditComponent } from './features/profile/edit/edit.component';
 
 const routes: Routes = [
   // Public Home Page
@@ -57,6 +59,15 @@ const routes: Routes = [
       {
         path: 'profile',
         component: ProfileComponent
+      },
+      {
+        path: 'change-password',
+        component: ChangePasswordComponent
+      },
+
+      {
+        path: 'edit',
+        component: EditComponent
       },
       {
         path: 'help-support',
