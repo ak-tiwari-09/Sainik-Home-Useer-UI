@@ -1,399 +1,187 @@
 <div class="profile-page">
-
   <!-- Hero Banner -->
   <section class="hero-banner">
-
     <div class="hero-left">
-
       <div class="hero-icon-circle">
-         <mat-icon>person</mat-icon>
+        <mat-icon>person</mat-icon>
       </div>
 
-      <div class="hero-divider"></div>
+      <div class="hero-divider" aria-hidden="true"></div>
 
       <div class="hero-text">
         <h1>My Profile</h1>
-        <p>Manage your personal details and account settings</p>
+        <p>Manage your personal details</p>
       </div>
-
     </div>
 
     <div class="hero-image-wrap">
-      <img src="assets/images/House-1.png" alt="">
+      <img src="assets/images/profile.png" alt="Sainik Welfare Guest House" />
     </div>
-
   </section>
-
 
   <!-- Toast Message -->
   <div class="toast-banner" *ngIf="toastMessage">
     <span>{{ toastMessage }}</span>
-    <button type="button" class="close-btn" (click)="toastMessage = ''">&times;</button>
+    <button type="button" class="close-btn" (click)="toastMessage = ''" aria-label="Dismiss">&times;</button>
   </div>
 
-
-  <!-- Profile Grid -->
-  <section class="profile-grid">
-
-    <!-- Profile Information -->
-    <article class="card">
-
-      <div class="card-header">
-
-        <div class="card-title">
-          <mat-icon>person</mat-icon>
-          <h2>Profile Information</h2>
-        </div>
-
-        <button type="button" class="edit-profile-btn" (click)="openModal('editProfile')">
-          <!-- <span>✏️</span> -->
-             <mat-icon>edit</mat-icon>
-          <span>Edit Profile</span>
-        </button>
-
+  <!-- Profile Information Card -->
+  <article class="card profile-card">
+    <div class="card-header">
+      <div class="card-title">
+        <mat-icon>person</mat-icon>
+        <h2>Profile Information</h2>
       </div>
 
-
-      <div class="profile-body">
-
-        <!-- <div class="avatar-wrap">
-
-          <img [src]="profile.avatarUrl" [alt]="profile.name">
-
-          <label class="camera-btn" title="Update profile photo">
-            <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden>
-            <span>📷</span>
-            
-          </label>
-
-        </div>
- -->
-
-<!-- Profile Avatar -->
-<div class="avatar-wrap">
-
-  <img
-    *ngIf="profile.avatarUrl; else defaultAvatar"
-    [src]="profile.avatarUrl"
-    alt="Profile Photo"
-    class="profile-avatar">
-
-  <ng-template #defaultAvatar>
-    <div class="avatar-placeholder">
-      <mat-icon>person</mat-icon>
+      <button type="button" class="edit-profile-btn" (click)="openEditPopup()">
+        <mat-icon>edit</mat-icon>
+        <span>Edit Profile</span>
+      </button>
     </div>
-  </ng-template>
 
-  <label class="camera-btn" title="Update profile photo">
+    <div class="profile-body">
+      <div class="avatar-wrap">
+        <img
+          *ngIf="profile.avatarUrl; else defaultAvatar"
+          [src]="profile.avatarUrl"
+          [alt]="profile.name"
+          (error)="onAvatarError()"
+          class="profile-avatar"
+        />
 
-    <input
-      type="file"
-      accept="image/*"
-      (change)="onAvatarSelected($event)"
-      hidden>
+        <ng-template #defaultAvatar>
+          <div class="avatar-placeholder" aria-label="No profile photo">
+            <svg viewBox="0 0 120 120" class="avatar-placeholder-svg" aria-hidden="true">
+              <circle cx="60" cy="46" r="21" />
+              <path d="M18 120 C20 88, 38 75, 60 75 C82 75, 100 88, 102 120 Z" />
+            </svg>
+          </div>
+        </ng-template>
 
-    <mat-icon>photo_camera</mat-icon>
+        <label class="camera-btn" title="Update profile photo">
+          <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
+          <mat-icon>photo_camera</mat-icon>
+        </label>
+      </div>
 
-  </label>
-
-</div>
-
-        <div class="profile-details">
-
+      <div class="profile-details">
+        <div class="name-row">
           <h3>{{ profile.name }}</h3>
-
           <span class="role-badge">{{ profile.role }}</span>
-
-
-          <!-- Contact Details -->
-          <div class="contact-list">
-
-            <div class="contact-item">
-              <!-- <span>✉️</span> -->
-                 <mat-icon>email</mat-icon>
-              <span>{{ profile.email }}</span>
-            </div>
-
-            <div class="contact-item">
-              <!-- <span>📞</span> -->
-                 <mat-icon>call</mat-icon>
-              <span>{{ profile.phone }}</span>
-            </div>
-
-            <div class="contact-item">
-              <!-- <span>📍</span> -->
-               <mat-icon>location_on</mat-icon>
-              <span>{{ profile.location }}</span>
-            </div>
-
-          </div>
-
-
-          <!-- Member Details -->
-          <div class="meta-row">
-
-            <div class="meta-block">
-              <span class="meta-label">Member Since</span>
-              <span class="meta-val">📅 {{ profile.memberSince }}</span>
-            </div>
-
-            <div class="meta-block">
-              <span class="meta-label">Last Login</span>
-              <span class="meta-val">🕒 {{ profile.lastLogin }}</span>
-            </div>
-
-          </div>
-
         </div>
 
-      </div>
-
-    </article>
-
-
-    <!-- Account Settings -->
-    <article class="card">
-
-      <div class="card-header">
-
-        <div class="card-title">
-          <!-- <span>⚙️</span> -->
-          <mat-icon>settings</mat-icon>
-          <h2>Account Settings</h2>
+        <div class="contact-list">
+          <div class="contact-item">
+            <mat-icon>email</mat-icon>
+            <span>{{ profile.email }}</span>
+          </div>
+          <div class="contact-item">
+            <mat-icon>call</mat-icon>
+            <span>{{ profile.phone }}</span>
+          </div>
+          <div class="contact-item">
+            <mat-icon>location_on</mat-icon>
+            <span>{{ profile.location }}</span>
+          </div>
         </div>
-
       </div>
 
-
-      <div class="settings-list">
-
-        <button
-          type="button"
-          class="settings-row"
-          *ngFor="let item of settingsItems"
-          (click)="openModal(item.key)">
-
-          <span class="settings-left">
-
-            <span class="settings-label">
-              <span class="small-chevron">&rsaquo;</span>
-              {{ item.label }}
-            </span>
-
+      <div class="meta-panel">
+        <div class="meta-block">
+          <span class="meta-label">Member Since</span>
+          <span class="meta-val">
+            <mat-icon>calendar_month</mat-icon>
+            <span>{{ profile.memberSince }}</span>
           </span>
+        </div>
 
-          <span class="row-chevron">&rsaquo;</span>
+        <div class="meta-block">
+          <span class="meta-label">Last Login</span>
+          <span class="meta-val">
+            <mat-icon>schedule</mat-icon>
+            <span>{{ profile.lastLogin }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
 
-        </button>
-
+  <!-- Booking Summary & Loyalty Points Row -->
+  <div class="bottom-cards-row">
+    <!-- Booking Summary Card -->
+    <section class="card summary-card">
+    <div class="card-header">
+      <div class="card-title">
+        <mat-icon>calendar_month</mat-icon>
+        <h2>Booking Summary</h2>
       </div>
 
-    </article>
+      <a routerLink="/booking-history" class="view-all-link">View All &rarr;</a>
+    </div>
 
-
-    <!-- Booking Summary -->
-    <article class="card">
-
-      <div class="card-header">
-
-        <div class="card-title">
-          <span>📅</span>
-          <h2>Booking Summary</h2>
+    <div class="summary-cards-grid">
+      <article class="mini-stat-card stat-green">
+        <div class="mini-stat-icon">
+          <mat-icon>bed</mat-icon>
         </div>
-
-        <a routerLink="/booking-history" class="view-all-link">
-          View All &rarr;
-        </a>
-
-      </div>
-
-
-      <div class="summary-stats-row">
-
-        <div class="summary-stat">
-
-          <div class="stat-top">
-            <span>🛏️</span>
-            <strong>{{ bookingSummary.upcoming }}</strong>
-          </div>
-
-          <span>Upcoming Bookings</span>
-
+        <div>
+          <div class="mini-stat-label">Upcoming Bookings</div>
+          <div class="mini-stat-value">{{ bookingSummary.upcoming }}</div>
         </div>
+      </article>
 
-
-        <div class="stat-divider"></div>
-
-
-        <div class="summary-stat">
-
-          <div class="stat-top">
-            <span class="green-check-badge">✓</span>
-            <strong>{{ bookingSummary.completed }}</strong>
-          </div>
-
-          <span>Completed Bookings</span>
-
+      <article class="mini-stat-card stat-amber">
+        <div class="mini-stat-icon">
+          <mat-icon>check_circle</mat-icon>
         </div>
-
-
-        <div class="stat-divider"></div>
-
-
-        <div class="summary-stat">
-
-          <div class="stat-top">
-            <strong>&#8377; {{ bookingSummary.totalSpent | number }}</strong>
-          </div>
-
-          <span>Total Spent</span>
-
+        <div>
+          <div class="mini-stat-label">Completed Bookings</div>
+          <div class="mini-stat-value">{{ bookingSummary.completed }}</div>
         </div>
+      </article>
 
-      </div>
-
-    </article>
-
-
-    <!-- Loyalty Points -->
-    <article class="card">
-
-      <div class="card-header">
-
-        <div class="card-title">
-          <span>🎁</span>
-          <!-- <mat-icon>card_giftcard</mat-icon> -->
-          <h2>Loyalty Points</h2>
+      <article class="mini-stat-card stat-purple">
+        <div class="mini-stat-icon">
+          <mat-icon>receipt_long</mat-icon>
         </div>
-
-      </div>
-
-
-      <div class="loyalty-body">
-
-        <div class="loyalty-left">
-
-          <span class="loyalty-icon">🏅</span>
-          <!-- <mat-icon class="loyalty-icon">military_tech</mat-icon> -->
-
-          <div>
-            <div class="points-num">{{ loyaltyPoints }}</div>
-            <div class="points-label">Points Available</div>
-          </div>
-
+        <div>
+          <div class="mini-stat-label">Total Spent</div>
+          <div class="mini-stat-value">&#8377; {{ bookingSummary.totalSpent | number }}</div>
         </div>
-
-
-        <button type="button" class="redeem-btn" (click)="redeemPoints()">
-          Redeem Points
-        </button>
-
-      </div>
-
-    </article>
-
+      </article>
+    </div>
   </section>
 
-
-  <!-- Edit / Setting Modal -->
-  <div class="modal-backdrop" *ngIf="activeModal" (click)="closeModal()">
-
-    <div class="modal-card" (click)="$event.stopPropagation()">
-
-      <div class="modal-header">
-
-        <h3>{{ modalTitle }}</h3>
-
-        <button type="button" class="close-btn" (click)="closeModal()">
-          &times;
-        </button>
-
-      </div>
-
-
-      <!-- Edit Profile Form -->
-      <div class="modal-body" *ngIf="activeModal === 'editProfile'">
-
-        <label class="modal-field">
-          <span>Full Name</span>
-          <input type="text" #nIn [value]="editName" (input)="editName = nIn.value">
-        </label>
-
-        <label class="modal-field">
-          <span>Email</span>
-          <input type="email" #eIn [value]="editEmail" (input)="editEmail = eIn.value">
-        </label>
-
-        <label class="modal-field">
-          <span>Mobile Number</span>
-          <input type="text" #pIn [value]="editPhone" (input)="editPhone = pIn.value">
-        </label>
-
-        <label class="modal-field">
-          <span>Address</span>
-          <input type="text" #lIn [value]="editLocation" (input)="editLocation = lIn.value">
-        </label>
-
-      </div>
-
-
-      <!-- Account Settings Form -->
-      <div
-        class="modal-body"
-        *ngIf="activeModal === 'email' || activeModal === 'mobile' || activeModal === 'address' || activeModal === 'password'">
-
-        <label class="modal-field">
-
-          <span>{{ modalFieldLabel }}</span>
-
-          <input
-            [type]="activeModal === 'password' ? 'password' : 'text'"
-            #singleIn
-            [value]="modalInputValue"
-            (input)="modalInputValue = singleIn.value">
-
-        </label>
-
-      </div>
-
-
-      <!-- Notification Settings -->
-      <div class="modal-body" *ngIf="activeModal === 'notifications'">
-
-        <label class="check-row">
-          <input
-            type="checkbox"
-            [checked]="emailNotifications"
-            (change)="emailNotifications = !emailNotifications">
-          Email Booking Alerts
-        </label>
-
-        <label class="check-row">
-          <input
-            type="checkbox"
-            [checked]="smsNotifications"
-            (change)="smsNotifications = !smsNotifications">
-          SMS Check-in Reminders
-        </label>
-
-      </div>
-
-
-      <!-- Modal Buttons -->
-      <div class="modal-footer">
-
-        <button type="button" class="edit-profile-btn" (click)="closeModal()">
-          Cancel
-        </button>
-
-        <button type="button" class="redeem-btn" (click)="saveModal()">
-          Save Changes
-        </button>
-
-      </div>
-
+  <!-- Loyalty Points Card -->
+  <section class="card loyalty-card">
+    <div class="loyalty-header">
+      <mat-icon>card_giftcard</mat-icon>
+      <h2>Loyalty Points</h2>
     </div>
 
+    <div class="loyalty-body">
+      <div class="loyalty-points-info">
+        <div class="loyalty-medal">
+          <mat-icon>military_tech</mat-icon>
+        </div>
+        <div>
+          <div class="loyalty-count">{{ loyaltyPoints }}</div>
+          <div class="loyalty-sub">Points Available</div>
+        </div>
+      </div>
+
+      <button type="button" class="redeem-btn" (click)="onRedeemPoints()">
+        Redeem Points
+      </button>
+    </div>
+  </section>
   </div>
 
+  <!-- Edit Profile Popup Component -->
+  <app-edit
+    *ngIf="isEditOpen"
+    [profileData]="profile"
+    (close)="closeEditPopup()"
+    (save)="onProfileSaved($event)">
+  </app-edit>
 </div>

@@ -21,10 +21,11 @@
 
   h1 {
     margin: 0;
-    font-size: 26px;
-    font-weight: 700;
+    font-size: 25px;
+    font-weight: 600;
     color: #293e75;
     letter-spacing: -0.02em;
+    font-family: var(--hd, "Crimson Pro", Georgia, serif);
   }
 
   p {
@@ -140,8 +141,9 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 520;
+  font-family: var(--hd, "Crimson Pro", Georgia, serif);
 }
 
 .view-all-white {
@@ -275,10 +277,10 @@
   box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 
-  &:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(234, 88, 12, 0.36);
-  }
+  // &:hover {
+  //   transform: translateY(-1px);
+  //   box-shadow: 0 6px 14px rgba(234, 88, 12, 0.36);
+  // }
 }
 
 /* Bottom Grid */
@@ -312,8 +314,9 @@
 
   h2 {
     margin: 0;
-    font-size: 15.5px;
-    font-weight: 700;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: var(--hd, "Crimson Pro", Georgia, serif);
   }
 
   .bolt-icon { color: #f59e0b; }

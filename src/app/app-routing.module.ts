@@ -13,6 +13,12 @@ import { MyReservationsComponent } from './features/reservations/my-reservations
 import { BookingHistoryComponent } from './features/booking-history/booking-history.component';
 import { PaymentInvoicesComponent } from './features/payments/payment-invoices/payment-invoices.component';
 import { ProfileComponent } from './features/profile/profile.component';
+import { ChangePasswordComponent } from './features/change-password/change-password.component';
+import { EditComponent } from './features/profile/edit/edit.component';
+import { ViewComponent } from './features/reservations/view/view.component';
+import { ViewDetailsComponent } from './features/booking-history/view-details/view-details.component';
+import { ViewDComponent } from './features/payments/view-d/view-d.component';
+import { HelpSupportComponent } from './features/help-support/help-support.component';
 
 const routes: Routes = [
   // Public Home Page
@@ -47,26 +53,51 @@ const routes: Routes = [
         component: MyReservationsComponent
       },
       {
+        path: 'view',
+        component: ViewComponent
+      },
+      {
         path: 'booking-history',
         component: BookingHistoryComponent
+      },
+         {
+        path: 'view-details',
+        component: ViewDetailsComponent
       },
       {
         path: 'payments-invoices',
         component: PaymentInvoicesComponent
+      },
+       {
+        path: 'view-d',
+        component: ViewDComponent
       },
       {
         path: 'profile',
         component: ProfileComponent
       },
       {
+        path: 'change-password',
+        component: ChangePasswordComponent
+      },
+
+      {
+        path: 'edit',
+        component: EditComponent
+      },
+      // {
+      //   path: 'help-support',
+      //   component: SectionPlaceholderComponent,
+      //   data: {
+      //     title: 'Help & Support',
+      //     subtitle: 'Get assistance with bookings and welfare stays',
+      //     description: 'Contact branch helpdesks or browse frequently asked questions.'
+      //   }
+      // }
+      {
         path: 'help-support',
-        component: SectionPlaceholderComponent,
-        data: {
-          title: 'Help & Support',
-          subtitle: 'Get assistance with bookings and welfare stays',
-          description: 'Contact branch helpdesks or browse frequently asked questions.'
-        }
-      }
+        component: HelpSupportComponent
+      },
     ]
   },
 

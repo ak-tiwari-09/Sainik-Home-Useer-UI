@@ -35,8 +35,15 @@ a {
   color: inherit;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font-family: inherit;
+}
+
+.material-icons {
+  font-family: 'Material Icons';
 }
 
 /* Ambient Canvas + Glassy Surfaces across All Pages */

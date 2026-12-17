@@ -2,18 +2,18 @@
 <div class="home-page">
 
   <!-- Navbar -->
-  <header class="navbar">
-    <div class="nav-container">
+  <header class="home-navbar">
+    <div class="home-nav-container">
 
-      <a routerLink="/" class="brand">
-        <div class="brand-logo">SW</div>
-        <div class="brand-text">
-          <h2>Sainik Welfare</h2>
+      <a routerLink="/" class="home-brand">
+        <div class="home-brand-logo">SW</div>
+        <div class="home-brand-text">
+          <h2>Sainik Welfare Room Reservation Management System</h2>
           <span>Room Reservation Portal</span>
         </div>
       </a>
 
-      <nav class="nav-links">
+      <nav class="home-nav-links">
         <a href="#home" class="active" (click)="scrollTo('home', $event)">Home</a>
         <a href="#rooms" (click)="scrollTo('rooms', $event)">Our Rooms</a>
         <a href="#facilities" (click)="scrollTo('facilities', $event)">Facilities</a>
@@ -21,23 +21,20 @@
         <a href="#contact" (click)="scrollTo('contact', $event)">Contact</a>
       </nav>
 
-      <div class="nav-actions">
-        <a routerLink="/login" class="login-btn">Login</a>
-        <a routerLink="/login" class="register-btn">Book Now</a>
+      <div class="home-nav-actions">
+        <a routerLink="/login" class="home-login-btn">Login</a>
+        <a routerLink="/login" class="home-register-btn">Book Now</a>
       </div>
 
     </div>
   </header>
 
-
   <!-- Hero Section -->
-  <section class="hero-section" id="home">
+  <section class="home-hero-section" id="home">
+    <div class="home-hero-overlay"></div>
 
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-      <span class="hero-tag">WELCOME TO SAINIK WELFARE</span>
+    <div class="home-hero-content">
+      <span class="home-hero-tag">WELCOME TO SAINIK WELFARE ROOM RESERVATION MANAGEMENT SYSTEM</span>
 
       <h1>
         Find Your Perfect Stay
@@ -47,34 +44,28 @@
       <p>
         Discover comfortable and affordable accommodation.
         Book your room easily and enjoy a pleasant stay
-        with Sainik Welfare.
+        with Sainik Welfare Room Reservation Management System.
       </p>
 
-      <a routerLink="/login" class="hero-btn">
+      <a routerLink="/login" class="home-hero-btn">
         Explore Rooms <span>→</span>
       </a>
-
     </div>
-
   </section>
 
-
   <!-- Booking Search -->
-  <section class="booking-section">
+  <section class="home-booking-section">
+    <div class="home-booking-box">
 
-    <div class="booking-box">
-
-      <div class="booking-heading">
+      <div class="home-booking-heading">
         <h2>Find Your Room</h2>
         <p>Search and book your comfortable stay</p>
       </div>
 
-      <form class="booking-form" (ngSubmit)="searchRooms()">
+      <form class="home-booking-form" (ngSubmit)="searchRooms()">
 
-        <!-- Location -->
-        <div class="form-field">
+        <div class="home-form-field">
           <label>Location</label>
-
           <select name="location" [(ngModel)]="search.location">
             <option value="">All Locations</option>
             <option value="Delhi">Delhi</option>
@@ -84,34 +75,22 @@
           </select>
         </div>
 
-        <!-- Check In -->
-        <div class="form-field">
+        <div class="home-form-field">
           <label>Check In</label>
-
-          <input
-            type="date"
-            name="checkIn"
+          <input type="date" name="checkIn"
             [(ngModel)]="search.checkIn"
-            [min]="today"
-            required>
+            [min]="today" required>
         </div>
 
-        <!-- Check Out -->
-        <div class="form-field">
+        <div class="home-form-field">
           <label>Check Out</label>
-
-          <input
-            type="date"
-            name="checkOut"
+          <input type="date" name="checkOut"
             [(ngModel)]="search.checkOut"
-            [min]="search.checkIn || today"
-            required>
+            [min]="search.checkIn || today" required>
         </div>
 
-        <!-- Guests -->
-        <div class="form-field">
+        <div class="home-form-field">
           <label>Guests</label>
-
           <select name="guests" [(ngModel)]="search.guests">
             <option value="1">1 Guest</option>
             <option value="2">2 Guests</option>
@@ -121,157 +100,154 @@
           </select>
         </div>
 
-        <!-- Search Button -->
-        <button type="submit" class="search-btn">
+        <button type="submit" class="home-search-btn">
           Search Rooms
         </button>
 
       </form>
 
-      <p class="search-error" *ngIf="searchError">
+      <p class="home-search-error" *ngIf="searchError">
         {{ searchError }}
       </p>
 
     </div>
-
   </section>
 
-
   <!-- Featured Rooms -->
-  <section class="rooms-section" id="rooms">
+  <section class="home-rooms-section" id="rooms">
 
-    <div class="section-heading">
-      <span class="section-tag">OUR ACCOMMODATION</span>
-
+    <div class="home-section-heading">
+      <span class="home-section-tag">OUR ACCOMMODATION</span>
       <h2>Explore Our Comfortable Rooms</h2>
-
       <p>
         Choose from our carefully maintained rooms
         designed to make your stay comfortable.
       </p>
     </div>
 
-    <div class="rooms-grid">
+    <div class="home-rooms-grid">
 
-      <div class="room-card" *ngFor="let room of filteredRooms">
+      <div class="home-room-card" *ngFor="let room of filteredRooms">
 
-        <div class="room-image">
-
+        <div class="home-room-image">
           <img [src]="room.image" [alt]="room.name">
-
-          <span class="room-badge">{{ room.type }}</span>
-
+          <span class="home-room-badge">{{ room.type }}</span>
         </div>
 
-        <div class="room-content">
+        <div class="home-room-content">
 
-          <div class="room-location">
-             <mat-icon>location_on</mat-icon> {{ room.location }}
+          <div class="home-room-location">
+            <mat-icon>location_on</mat-icon>
+            {{ room.location }}
           </div>
 
           <h3>{{ room.name }}</h3>
 
-          <p class="room-description">
+          <p class="home-room-description">
             {{ room.description }}
           </p>
 
-          <div class="room-amenities">
-            <span>🛏 {{ room.beds }} Bed</span>
-            <span>👥 {{ room.guests }} Guests</span>
-            <span>❄ AC</span>
+          <div class="home-room-amenities">
+            <span>
+              <mat-icon>hotel</mat-icon>
+              {{ room.beds }} Bed
+            </span>
+
+            <span>
+              <mat-icon>group</mat-icon>
+              {{ room.guests }} Guests
+            </span>
+
+            <span>
+              <mat-icon>ac_unit</mat-icon>
+              AC
+            </span>
           </div>
 
-          <div class="room-footer">
+          <div class="home-room-footer">
 
-            <div class="room-price">
+            <div class="home-room-price">
               <h3>₹{{ room.price }}</h3>
               <span>/ night</span>
             </div>
 
-            <a routerLink="/login" class="book-btn">
+            <a routerLink="/login" class="home-book-btn">
               Book Now →
             </a>
 
           </div>
-
         </div>
-
       </div>
-
     </div>
 
-    <!-- No Rooms Found -->
-    <div class="no-rooms" *ngIf="filteredRooms.length === 0">
-
+    <div class="home-no-rooms" *ngIf="filteredRooms.length === 0">
       <h3>No rooms found</h3>
-
       <p>Try selecting another location or number of guests.</p>
-
       <button type="button" (click)="resetSearch()">
         View All Rooms
       </button>
-
     </div>
 
   </section>
 
-
   <!-- Facilities -->
-  <section class="facilities-section" id="facilities">
+  <section class="home-facilities-section" id="facilities">
 
-    <div class="section-heading">
-      <span class="section-tag">OUR FACILITIES</span>
-
+    <div class="home-section-heading">
+      <span class="home-section-tag">OUR FACILITIES</span>
       <h2>Everything You Need for a Comfortable Stay</h2>
-
       <p>Enjoy convenient facilities throughout your stay.</p>
     </div>
 
-    <div class="facilities-grid">
+    <div class="home-facilities-grid">
 
-      <div class="facility-card">
-        <div class="facility-icon">🛏️</div>
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>hotel</mat-icon>
+        </div>
         <h3>Comfortable Rooms</h3>
         <p>Clean, spacious and well-maintained rooms.</p>
       </div>
 
-      <div class="facility-card">
-        <div class="facility-icon">📶</div>
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>wifi</mat-icon>
+        </div>
         <h3>Free Wi-Fi</h3>
         <p>Stay connected with internet access.</p>
       </div>
 
-      <div class="facility-card">
-        <div class="facility-icon">🍽️</div>
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>restaurant</mat-icon>
+        </div>
         <h3>Food Services</h3>
         <p>Convenient dining facilities for guests.</p>
       </div>
 
-      <div class="facility-card">
-        <div class="facility-icon">🛡️</div>
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>security</mat-icon>
+        </div>
         <h3>Safe Environment</h3>
         <p>Enjoy a secure and peaceful environment.</p>
       </div>
 
     </div>
-
   </section>
 
-
   <!-- About Section -->
-  <section class="about-section" id="about">
+  <section class="home-about-section" id="about">
 
-    <div class="about-image">
-
+    <div class="home-about-image">
       <img
         src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=900"
         alt="Comfortable accommodation">
-
     </div>
 
-    <div class="about-content">
+    <div class="home-about-content">
 
-      <span class="section-tag">ABOUT SAINIK WELFARE</span>
+      <span class="home-section-tag">ABOUT SAINIK WELFARE</span>
 
       <h2>Your Comfort Is Our Priority</h2>
 
@@ -282,27 +258,24 @@
         and hassle-free.
       </p>
 
-      <div class="about-points">
+      <div class="home-about-points">
         <p>✓ Easy online room reservation</p>
         <p>✓ Multiple accommodation locations</p>
         <p>✓ Comfortable and clean rooms</p>
         <p>✓ Convenient booking management</p>
       </div>
 
-      <a routerLink="/login" class="about-btn">
+      <a routerLink="/login" class="home-about-btn">
         Get Started →
       </a>
 
     </div>
-
   </section>
 
-
   <!-- Call To Action -->
-  <section class="cta-section">
+  <section class="home-cta-section">
 
-    <div class="cta-content">
-
+    <div class="home-cta-content">
       <h2>Ready to Book Your Stay?</h2>
 
       <p>
@@ -310,24 +283,22 @@
         with just a few clicks.
       </p>
 
-      <a routerLink="/login" class="cta-btn">
+      <a routerLink="/login" class="home-cta-btn">
         Book Your Room Now →
       </a>
-
     </div>
 
   </section>
 
-
   <!-- Footer -->
-  <footer class="footer" id="contact">
+  <footer class="home-footer" id="contact">
 
-    <div class="footer-container">
+    <div class="home-footer-container">
 
-      <div class="footer-about">
+      <div class="home-footer-about">
 
-        <div class="footer-brand">
-          <div class="brand-logo">SW</div>
+        <div class="home-footer-brand">
+          <div class="home-footer-brand-logo">SW</div>
           <h3>Sainik Welfare</h3>
         </div>
 
@@ -338,35 +309,26 @@
 
       </div>
 
-      <div class="footer-links">
-
+      <div class="home-footer-links">
         <h3>Quick Links</h3>
 
         <a href="#home" (click)="scrollTo('home', $event)">Home</a>
         <a href="#rooms" (click)="scrollTo('rooms', $event)">Our Rooms</a>
         <a href="#facilities" (click)="scrollTo('facilities', $event)">Facilities</a>
         <a routerLink="/login">Login</a>
-
       </div>
 
-      <div class="footer-links">
-
+      <div class="home-footer-links">
         <h3>Contact Us</h3>
-
         <p>Room Reservation Support</p>
         <p>Email: support&#64;sainikwelfare.com</p>
         <p>Phone: +91 00000 00000</p>
-
       </div>
 
     </div>
 
-    <div class="footer-bottom">
-
-      <p>
-        © {{ currentYear }} Sainik Welfare. All Rights Reserved.
-      </p>
-
+    <div class="home-footer-bottom">
+      <p>© {{ currentYear }} Sainik Welfare. All Rights Reserved.</p>
     </div>
 
   </footer>

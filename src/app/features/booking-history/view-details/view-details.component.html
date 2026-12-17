@@ -1,0 +1,44 @@
+<div class="modal-backdrop" *ngIf="booking">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bookingSummaryTitle">
+    <div class="modal-header">
+      <h3 id="bookingSummaryTitle">Booking Summary</h3>
+      <button type="button" class="close-btn" (click)="onClose()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="detail-row">
+        <span>Booking ID</span>
+        <strong>{{ booking.bookingId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Room Details</span>
+        <strong>{{ booking.roomDetails }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Check-in</span>
+        <strong>{{ booking.checkIn }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Check-out</span>
+        <strong>{{ booking.checkOut }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Amount</span>
+        <strong>₹ {{ booking.amount | number }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Status</span>
+        <strong>{{ booking.status }}</strong>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="modal-ok-btn" (click)="onClose()">Close</button>
+    </div>
+  </div>
+</div>

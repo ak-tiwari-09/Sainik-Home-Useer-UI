@@ -183,78 +183,11 @@
 
   </section>
 
-  <!-- Booking Details Modal -->
-  <div
-    class="modal-backdrop"
+  <!-- Booking Details Popup Component -->
+  <app-view-details
     *ngIf="selectedBooking"
-    (click)="closeViewModal()">
-
-    <div
-      class="modal-card"
-      (click)="$event.stopPropagation()">
-
-      <div class="modal-header">
-
-        <h3>Booking Summary</h3>
-
-        <button
-          type="button"
-          class="close-btn"
-          (click)="closeViewModal()">
-          &times;
-        </button>
-
-      </div>
-
-      <!-- Modal Details -->
-      <div class="modal-body">
-
-        <div class="detail-row">
-          <span>Booking ID</span>
-          <strong>{{ selectedBooking.bookingId }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Room Details</span>
-          <strong>{{ selectedBooking.roomDetails }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Check-in</span>
-          <strong>{{ selectedBooking.checkIn }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Check-out</span>
-          <strong>{{ selectedBooking.checkOut }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Amount</span>
-          <strong>₹ {{ selectedBooking.amount | number }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Status</span>
-          <strong>{{ selectedBooking.status }}</strong>
-        </div>
-
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="modal-footer">
-
-        <button
-          type="button"
-          class="modal-ok-btn"
-          (click)="closeViewModal()">
-          Close
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
+    [booking]="selectedBooking"
+    (close)="closeViewModal()">
+  </app-view-details>
 
 </div>
