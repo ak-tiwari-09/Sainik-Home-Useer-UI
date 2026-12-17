@@ -24,6 +24,8 @@ export class ProfileComponent {
     totalSpent: 9500
   };
 
+  loyaltyPoints = 250;
+
   isEditOpen = false;
   toastMessage = '';
 
@@ -112,5 +114,9 @@ export class ProfileComponent {
     this.profile.location = updated.location;
     this.isEditOpen = false;
     this.toastMessage = 'Profile information updated.';
+  }
+
+  onRedeemPoints(): void {
+    this.toastMessage = `${this.loyaltyPoints} loyalty points can be redeemed at booking checkout.`;
   }
 }

@@ -15,7 +15,7 @@
     </div>
 
     <div class="hero-image-wrap">
-      <img src="assets/images/House-1.png" alt="Sainik Welfare Guest House" />
+      <img src="assets/images/profile.png" alt="Sainik Welfare Guest House" />
     </div>
   </section>
 
@@ -50,7 +50,12 @@
         />
 
         <ng-template #defaultAvatar>
-          <div class="avatar-placeholder" aria-label="No profile photo"></div>
+          <div class="avatar-placeholder" aria-label="No profile photo">
+            <svg viewBox="0 0 120 120" class="avatar-placeholder-svg" aria-hidden="true">
+              <circle cx="60" cy="46" r="21" />
+              <path d="M18 120 C20 88, 38 75, 60 75 C82 75, 100 88, 102 120 Z" />
+            </svg>
+          </div>
         </ng-template>
 
         <label class="camera-btn" title="Update profile photo">
@@ -101,8 +106,10 @@
     </div>
   </article>
 
-  <!-- Booking Summary Card -->
-  <section class="card summary-card">
+  <!-- Booking Summary & Loyalty Points Row -->
+  <div class="bottom-cards-row">
+    <!-- Booking Summary Card -->
+    <section class="card summary-card">
     <div class="card-header">
       <div class="card-title">
         <mat-icon>calendar_month</mat-icon>
@@ -144,6 +151,31 @@
       </article>
     </div>
   </section>
+
+  <!-- Loyalty Points Card -->
+  <section class="card loyalty-card">
+    <div class="loyalty-header">
+      <mat-icon>card_giftcard</mat-icon>
+      <h2>Loyalty Points</h2>
+    </div>
+
+    <div class="loyalty-body">
+      <div class="loyalty-points-info">
+        <div class="loyalty-medal">
+          <mat-icon>military_tech</mat-icon>
+        </div>
+        <div>
+          <div class="loyalty-count">{{ loyaltyPoints }}</div>
+          <div class="loyalty-sub">Points Available</div>
+        </div>
+      </div>
+
+      <button type="button" class="redeem-btn" (click)="onRedeemPoints()">
+        Redeem Points
+      </button>
+    </div>
+  </section>
+  </div>
 
   <!-- Edit Profile Popup Component -->
   <app-edit

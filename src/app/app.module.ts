@@ -19,6 +19,10 @@ import { HomeComponent } from './features/home/home.component';
 import { LoginComponent } from './features/auth/login/login.component';
 import { ChangePasswordComponent } from './features/change-password/change-password.component';
 import { EditComponent } from './features/profile/edit/edit.component';
+import { ViewComponent } from './features/reservations/view/view.component';
+import { ViewDetailsComponent } from './features/booking-history/view-details/view-details.component';
+import { ViewDComponent } from './features/payments/view-d/view-d.component';
+import { HelpSupportComponent } from './features/help-support/help-support.component';
 
 
 
@@ -39,6 +43,10 @@ import { EditComponent } from './features/profile/edit/edit.component';
     LoginComponent,
     ChangePasswordComponent,
     EditComponent,
+    ViewComponent,
+    ViewDetailsComponent,
+    ViewDComponent,
+    HelpSupportComponent,
   
   ],
   imports: [

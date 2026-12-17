@@ -1,0 +1,54 @@
+<div class="modal-backdrop" *ngIf="transaction">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="paymentReceiptTitle">
+    <div class="modal-header">
+      <h3 id="paymentReceiptTitle">Payment Receipt</h3>
+      <button type="button" class="close-btn" (click)="onClose()" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="detail-row">
+        <span>Invoice No</span>
+        <strong>{{ transaction.invoiceNumber }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Booking ID</span>
+        <strong>{{ transaction.bookingId }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Date</span>
+        <strong>{{ transaction.date }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Room Details</span>
+        <strong>{{ transaction.roomDetails }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Payment Method</span>
+        <strong>{{ transaction.methodLabel }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Amount</span>
+        <strong>₹ {{ transaction.amount | number }}</strong>
+      </div>
+
+      <div class="detail-row">
+        <span>Status</span>
+        <strong>{{ transaction.status }}</strong>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <!-- <button type="button" class="download-btn" (click)="onDownload()">
+        Download Invoice
+      </button> -->
+      <button type="button" class="view-action-btn" (click)="onClose()">
+        Close
+      </button>
+    </div>
+  </div>
+</div>

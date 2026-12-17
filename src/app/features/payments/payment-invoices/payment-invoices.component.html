@@ -292,90 +292,12 @@
 
   </section>
 
-  <!-- Payment Receipt Modal -->
-  <div
-    class="modal-backdrop"
+  <!-- Payment Receipt Popup Component -->
+  <app-view-d
     *ngIf="selectedTransaction"
-    (click)="closeModal()">
-
-    <div
-      class="modal-card"
-      (click)="$event.stopPropagation()">
-
-      <div class="modal-header">
-
-        <h3>Payment Receipt</h3>
-
-        <button
-          type="button"
-          class="close-btn"
-          (click)="closeModal()">
-          &times;
-        </button>
-
-      </div>
-
-      <!-- Receipt Details -->
-      <div class="modal-body">
-
-        <div class="detail-row">
-          <span>Invoice No</span>
-          <strong>{{ selectedTransaction.invoiceNumber }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Booking ID</span>
-          <strong>{{ selectedTransaction.bookingId }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Date</span>
-          <strong>{{ selectedTransaction.date }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Room Details</span>
-          <strong>{{ selectedTransaction.roomDetails }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Payment Method</span>
-          <strong>{{ selectedTransaction.methodLabel }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Amount</span>
-          <strong>₹ {{ selectedTransaction.amount | number }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Status</span>
-          <strong>{{ selectedTransaction.status }}</strong>
-        </div>
-
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="modal-footer">
-
-        <button
-          type="button"
-          class="download-btn"
-          (click)="downloadInvoice(selectedTransaction)">
-          Download Invoice
-        </button>
-
-        <button
-          type="button"
-          class="view-action-btn"
-          (click)="closeModal()">
-          Close
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
+    [transaction]="selectedTransaction"
+    (close)="closeModal()"
+    (download)="downloadInvoice($event)">
+  </app-view-d>
 
 </div>

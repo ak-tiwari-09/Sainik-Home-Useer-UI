@@ -165,9 +165,8 @@
           type="button"
           class="primary-action-btn"
           (click)="viewDetails(item)">
-          <!-- <span>◉</span> -->
-            <mat-icon>visibility</mat-icon>
-          View Details
+          <mat-icon>visibility</mat-icon>
+          View
         </button>
 
         <button
@@ -237,82 +236,11 @@
 
   </footer>
 
-  <!-- Reservation Details Modal -->
-  <div
-    class="modal-backdrop"
+  <!-- Reservation Details Popup Component -->
+  <app-view
     *ngIf="selectedReservation"
-    (click)="closeDetails()">
-
-    <div class="modal-card" (click)="$event.stopPropagation()">
-
-      <div class="modal-header">
-
-        <h3>Reservation Details</h3>
-
-        <button
-          type="button"
-          class="toast-close"
-          (click)="closeDetails()">
-          &times;
-        </button>
-
-      </div>
-
-      <div class="modal-body">
-
-        <div class="detail-row">
-          <span>Booking ID</span>
-          <strong>{{ selectedReservation.bookingId }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Room Type</span>
-          <strong>{{ selectedReservation.roomTitle }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Branch</span>
-          <strong>{{ selectedReservation.branch }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Stay Dates</span>
-          <strong>
-            {{ selectedReservation.dateRange }}
-            ({{ selectedReservation.nights }} Nights)
-          </strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Guests</span>
-          <strong>{{ selectedReservation.guests }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Total Amount</span>
-          <strong>₹ {{ selectedReservation.totalAmount | number }}</strong>
-        </div>
-
-        <div class="detail-row">
-          <span>Status</span>
-          <strong>{{ selectedReservation.status }}</strong>
-        </div>
-
-      </div>
-
-      <div class="modal-footer">
-
-        <button
-          type="button"
-          class="primary-action-btn"
-          (click)="closeDetails()">
-          Close
-        </button>
-
-      </div>
-
-    </div>
-
-  </div>
+    [reservation]="selectedReservation"
+    (close)="closeDetails()">
+  </app-view>
 
 </div>

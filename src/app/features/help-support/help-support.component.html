@@ -1,0 +1,111 @@
+<div class="support-page">
+  <!-- Hero Banner -->
+  <section class="hero-banner">
+    <div class="hero-left">
+      <div class="hero-icon-circle">
+        <mat-icon>support_agent</mat-icon>
+      </div>
+      <div class="hero-text">
+        <h1>Help &amp; Support</h1>
+        <p>Get assistance with room bookings, welfare stays, and branch helpdesks</p>
+      </div>
+    </div>
+
+
+     <div class="hero-image-wrap">
+      <img src="assets/images/support.png" alt="Room">
+    </div>
+  </section>
+
+  <!-- Quick Contact Cards -->
+  <section class="contact-grid">
+    <article class="contact-card">
+      <div class="contact-icon">
+        <mat-icon>call</mat-icon>
+      </div>
+      <div>
+        <div class="contact-label">24/7 Toll-Free Helpline</div>
+        <div class="contact-value">+91 1800 123 4567</div>
+      </div>
+    </article>
+
+    <article class="contact-card">
+      <div class="contact-icon">
+        <mat-icon>email</mat-icon>
+      </div>
+      <div>
+        <div class="contact-label">Support Email</div>
+        <div class="contact-value">support@sainikwelfare.gov.in</div>
+      </div>
+    </article>
+
+    <article class="contact-card">
+      <div class="contact-icon">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div>
+        <div class="contact-label">Branch Helpdesk Hours</div>
+        <div class="contact-value">Mon – Sat, 9:00 AM – 6:00 PM</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Main Content: FAQs & Support Request -->
+  <section class="content-grid">
+    <!-- FAQ Card -->
+    <article class="panel-card">
+      <div class="panel-header">
+        <mat-icon>help_outline</mat-icon>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let item of faqs; let i = index" [class.open]="item.open">
+          <button type="button" class="faq-question" (click)="toggleFaq(i)">
+            <span>{{ item.question }}</span>
+            <mat-icon>{{ item.open ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+          <p class="faq-answer" *ngIf="item.open">{{ item.answer }}</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Contact Form Card -->
+    <article class="panel-card">
+      <div class="panel-header">
+        <mat-icon>mail_outline</mat-icon>
+        <h2>Send Us a Message</h2>
+      </div>
+
+      <form class="support-form" (ngSubmit)="onSubmit()">
+        <label class="form-field">
+          <span>Subject</span>
+          <input
+            type="text"
+            name="subject"
+            [(ngModel)]="supportForm.subject"
+            placeholder="e.g. Room booking inquiry or refund help"
+          />
+        </label>
+
+        <label class="form-field">
+          <span>Message</span>
+          <textarea
+            name="message"
+            rows="4"
+            [(ngModel)]="supportForm.message"
+            placeholder="Describe your question or booking ID..."
+          ></textarea>
+        </label>
+
+        <p class="status-banner error" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <p class="status-banner success" *ngIf="successMessage">{{ successMessage }}</p>
+
+        <div class="form-actions">
+          <button type="submit" class="submit-btn">Submit Request</button>
+          <button type="button" class="reset-btn" (click)="onReset()">Reset</button>
+        </div>
+      </form>
+    </article>
+  </section>
+</div>
