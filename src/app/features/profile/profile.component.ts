@@ -29,12 +29,19 @@ export class ProfileComponent {
   isEditOpen = false;
   toastMessage = '';
 
-  constructor(private ngZone: NgZone) {
-    const savedAvatar = localStorage.getItem('profileAvatar');
-    if (savedAvatar && !savedAvatar.endsWith('profile-avatar.svg')) {
-      this.profile.avatarUrl = savedAvatar;
-    }
+  // constructor(private ngZone: NgZone) {
+  //   const savedAvatar = localStorage.getItem('profileAvatar');
+  //   if (savedAvatar && !savedAvatar.endsWith('profile-avatar.svg')) {
+  //     this.profile.avatarUrl = savedAvatar;
+  //   }
+  // }
+constructor(private ngZone: NgZone) {
+  const savedAvatar = localStorage.getItem('profileAvatar');
+
+  if (savedAvatar) {
+    this.profile.avatarUrl = savedAvatar;
   }
+}
 
   onAvatarSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -60,8 +67,13 @@ export class ProfileComponent {
       this.resizeImage(rawDataUrl, 320, (finalUrl) => {
         this.ngZone.run(() => {
           this.profile.avatarUrl = finalUrl;
-          try {
-            localStorage.setItem('profileAvatar', finalUrl);
+           try {
+          // Save new image first
+          localStorage.setItem('profileAvatar', finalUrl);
+       // Update displayed image only after saving
+          this.profile.avatarUrl = finalUrl;
+
+          this.toastMessage = 'Profile photo updated.';
           } catch {
             // Ignore storage quota errors while keeping in-memory preview
           }
@@ -93,10 +105,14 @@ export class ProfileComponent {
     img.src = dataUrl;
   }
 
-  onAvatarError(): void {
-    this.profile.avatarUrl = '';
-    localStorage.removeItem('profileAvatar');
-  }
+  // onAvatarError(): void {
+  //   this.profile.avatarUrl = '';
+  //   localStorage.removeItem('profileAvatar');
+  // }
+   onAvatarError(): void {
+   // Do not delete the previously saved profile picture.
+     console.warn('Unable to display the saved profile picture.');
+   }
 
   openEditPopup(): void {
     this.toastMessage = '';
