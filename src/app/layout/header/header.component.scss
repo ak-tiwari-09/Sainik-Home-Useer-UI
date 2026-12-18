@@ -14,6 +14,30 @@
   z-index: 30;
 }
 
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.topbar-welcome {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.welcome-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--theme-heading, #0f172a);
+}
+
+.welcome-time {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #64748b;
+}
+
 .menu-toggle-btn {
   display: inline-flex;
   align-items: center;

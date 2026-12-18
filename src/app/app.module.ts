@@ -23,6 +23,7 @@ import { ViewComponent } from './features/reservations/view/view.component';
 import { ViewDetailsComponent } from './features/booking-history/view-details/view-details.component';
 import { ViewDComponent } from './features/payments/view-d/view-d.component';
 import { HelpSupportComponent } from './features/help-support/help-support.component';
+import { SiteSettingsComponent } from './features/site-settings/site-settings.component';
 
 
 
@@ -47,6 +48,7 @@ import { HelpSupportComponent } from './features/help-support/help-support.compo
     ViewDetailsComponent,
     ViewDComponent,
     HelpSupportComponent,
+    SiteSettingsComponent,
   
   ],
   imports: [

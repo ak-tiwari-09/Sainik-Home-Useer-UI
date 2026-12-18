@@ -19,6 +19,7 @@ import { ViewComponent } from './features/reservations/view/view.component';
 import { ViewDetailsComponent } from './features/booking-history/view-details/view-details.component';
 import { ViewDComponent } from './features/payments/view-d/view-d.component';
 import { HelpSupportComponent } from './features/help-support/help-support.component';
+import { SiteSettingsComponent } from './features/site-settings/site-settings.component';
 
 const routes: Routes = [
   // Public Home Page
@@ -97,6 +98,10 @@ const routes: Routes = [
       {
         path: 'help-support',
         component: HelpSupportComponent
+      },
+      {
+        path: 'site-settings',
+        component: SiteSettingsComponent
       },
     ]
   },

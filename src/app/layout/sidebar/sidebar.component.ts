@@ -8,9 +8,10 @@ export interface SidebarNavItem {
   | 'reservations' 
   | 'history' 
   | 'payments' 
-  | 'profile'  
-  | 'password'
-  | 'support';
+  | 'settings';
+  // | 'profile'  
+  // | 'password'
+  // | 'support';
 }
 
 @Component({
@@ -90,9 +91,10 @@ export class SidebarComponent implements OnInit {
     { label: 'My Reservations', route: '/my-reservations', icon: 'reservations' },
     { label: 'Booking History', route: '/booking-history', icon: 'history' },
     { label: 'Payments & Invoices', route: '/payments-invoices', icon: 'payments' },
-    { label: 'My Profile', route: '/profile', icon: 'profile' },
-    { label: 'Change Password', route: '/change-password', icon: 'password' },
-    { label: 'Help & Support', route: '/help-support', icon: 'support' }
+    { label: 'Site Settings', route: '/site-settings', icon: 'settings' }
+    // { label: 'My Profile', route: '/profile', icon: 'profile' },
+    // { label: 'Change Password', route: '/change-password', icon: 'password' },
+    // { label: 'Help & Support', route: '/help-support', icon: 'support' }
   ];
 
   onNavClick(): void {
