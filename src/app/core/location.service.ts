@@ -1,0 +1,168 @@
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+
+export interface StateItem {
+  stateId: number;
+  stateName: string;
+  isActive: boolean;
+}
+
+export interface CityItem {
+  cityId: number;
+  cityName: string;
+  stateId: number;
+  stateName: string;
+  isActive: boolean;
+}
+
+export interface RoomAvailabilityQuery {
+  checkInDate?: string;
+  checkOutDate?: string;
+  adults?: number;
+  children?: number;
+  locationId?: number;
+}
+
+export interface AvailableRoomItem {
+  id: string;
+  roomNumericId: number;
+  roomNumber: string;
+  floorNo: string;
+  locationId: number;
+  roomTypeId: number;
+  categoryId: number;
+  title: string;
+  description: string;
+  state: string;
+  branch: string;
+  guests: number;
+  maxAdults: number;
+  maxChildren: number;
+  wifiLabel: string;
+  acLabel: string;
+  pricePerNight: number;
+  available: boolean;
+  imageUrl: string;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class LocationService {
+  private readonly baseUrl = 'https://sainikhmsapi.esdinfra.com/api/Location';
+
+  private readonly fallbackStates: StateItem[] = [
+    { stateId: 1, stateName: 'Karnataka', isActive: true },
+    { stateId: 2, stateName: 'Delhi', isActive: true },
+    { stateId: 3, stateName: 'Maharashtra', isActive: true },
+    { stateId: 4, stateName: 'Goa', isActive: true },
+    { stateId: 5, stateName: 'Tamil Nadu', isActive: true }
+  ];
+
+  private readonly fallbackCities: CityItem[] = [
+    { cityId: 1, cityName: 'Bengaluru', stateId: 1, stateName: 'Karnataka', isActive: true },
+    { cityId: 2, cityName: 'New Delhi', stateId: 2, stateName: 'Delhi', isActive: true },
+    { cityId: 3, cityName: 'Mumbai', stateId: 3, stateName: 'Maharashtra', isActive: true },
+    { cityId: 4, cityName: 'Panaji', stateId: 4, stateName: 'Goa', isActive: true },
+    { cityId: 5, cityName: 'Chennai', stateId: 5, stateName: 'Tamil Nadu', isActive: true }
+  ];
+
+  constructor(private readonly http: HttpClient) {}
+
+  getAllStates(): Observable<StateItem[]> {
+    return this.http.get<StateItem[]>(`${this.baseUrl}/GetAllStates`).pipe(
+      map((list) => (Array.isArray(list) ? list.filter((s) => s.isActive !== false) : this.fallbackStates)),
+      catchError(() => of(this.fallbackStates))
+    );
+  }
+
+  getAllCities(): Observable<CityItem[]> {
+    return this.http.get<CityItem[]>(`${this.baseUrl}/GetAllCities`).pipe(
+      map((list) => (Array.isArray(list) ? list.filter((c) => c.isActive !== false) : this.fallbackCities)),
+      catchError(() => of(this.fallbackCities))
+    );
+  }
+
+  getRoomAvailability(query: RoomAvailabilityQuery): Observable<AvailableRoomItem[]> {
+    let params = new HttpParams()
+      .set('adults', String(query.adults ?? 1))
+      .set('children', String(query.children ?? 0));
+
+    if (query.checkInDate) {
+      params = params.set('checkInDate', query.checkInDate);
+    }
+    if (query.checkOutDate) {
+      params = params.set('checkOutDate', query.checkOutDate);
+    }
+    if (query.locationId && query.locationId > 0) {
+      params = params.set('locationId', String(query.locationId));
+    }
+
+    return this.http.get<unknown>(`${this.baseUrl}/availability`, { params }).pipe(
+      map((res) => {
+        const rawList = Array.isArray(res)
+          ? res
+          : (res as Record<string, unknown>)?.['data'] && Array.isArray((res as Record<string, unknown>)['data'])
+            ? ((res as Record<string, unknown>)['data'] as unknown[])
+            : [];
+
+        const defaultImages = [
+          'assets/images/Hotel-room.png',
+          'assets/images/room-3.png',
+          'assets/images/room-1.png'
+        ];
+
+        return rawList.map((item, idx) => {
+          const r = item as Record<string, unknown>;
+          const roomId = Number(r['roomId'] ?? r['id'] ?? idx + 1);
+          const roomNumber = String(r['roomNumber'] ?? roomId);
+          const floorNo = String(r['floorNo'] ?? '1');
+          const locationId = Number(r['locationId'] ?? r['cityId'] ?? 1);
+          const roomTypeId = Number(r['roomTypeId'] ?? 1);
+          const categoryId = Number(r['categoryId'] ?? 1);
+          const title = String(
+            r['roomTypeName'] ?? r['roomName'] ?? r['roomTitle'] ?? r['title'] ?? r['categoryName'] ?? `Room #${roomNumber}`
+          );
+          const description = String(r['description'] ?? 'Comfortable Sainik Welfare guest house room.');
+          const branch = String(r['cityName'] ?? r['locationName'] ?? r['branch'] ?? '');
+          const state = String(r['stateName'] ?? r['state'] ?? '');
+          const guests = Number(r['capacity'] ?? r['maxGuests'] ?? r['maxAdults'] ?? r['adults'] ?? 2);
+          const maxAdults = Number(r['maxAdults'] ?? guests);
+          const maxChildren = Number(r['maxChildren'] ?? 0);
+          const pricePerNight = Number(r['pricePerNight'] ?? r['tariff'] ?? r['price'] ?? r['rate'] ?? 2500);
+          const available = r['isAvailable'] !== false && r['available'] !== false;
+          const img = r['imageUrl'] ?? r['imagePath'];
+          const imageUrl =
+            typeof img === 'string' && img.trim().length > 0
+              ? img
+              : defaultImages[idx % defaultImages.length];
+
+          return {
+            id: String(roomId),
+            roomNumericId: roomId,
+            roomNumber,
+            floorNo,
+            locationId,
+            roomTypeId,
+            categoryId,
+            title,
+            description,
+            state,
+            branch,
+            guests,
+            maxAdults,
+            maxChildren,
+            wifiLabel: 'Free WiFi',
+            acLabel: 'AC',
+            pricePerNight,
+            available,
+            imageUrl
+          };
+        });
+      }),
+      catchError(() => of([]))
+    );
+  }
+}

@@ -9,12 +9,35 @@
     [collapsed]="isSidebarCollapsed"
     [mobileOpen]="isMobileSidebarOpen"
     (navigated)="closeMobileSidebar()"
+    (logoutRequested)="openLogoutModal()"
   ></app-sidebar>
 
   <div class="main-content">
-    <app-header (toggleSidebar)="onToggleSidebar()"></app-header>
+    <app-header
+      (toggleSidebar)="onToggleSidebar()"
+      (logoutRequested)="openLogoutModal()"
+    ></app-header>
     <main class="page-content">
       <router-outlet></router-outlet>
     </main>
+  </div>
+
+  <!-- Logout Confirmation Popup -->
+  <div class="logout-modal-backdrop" *ngIf="showLogoutModal">
+    <div class="logout-modal-card" role="dialog" aria-modal="true" aria-labelledby="logoutConfirmTitle">
+      <button type="button" class="logout-close-btn" (click)="closeLogoutModal()" aria-label="Close">&times;</button>
+
+      <div class="logout-icon-circle">
+        <mat-icon>logout</mat-icon>
+      </div>
+
+      <h3 id="logoutConfirmTitle">Are you sure you want to logout?</h3>
+      <p>You will be signed out of your Sainik Welfare Room Reservation account. Please save any pending booking details before leaving.</p>
+
+      <div class="logout-modal-actions">
+        <button type="button" class="logout-cancel-btn" (click)="closeLogoutModal()">Cancel</button>
+        <button type="button" class="logout-confirm-btn" (click)="confirmLogout()">Yes, Logout</button>
+      </div>
+    </div>
   </div>
 </div>

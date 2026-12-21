@@ -1,0 +1,272 @@
+<div class="modal-backdrop" *ngIf="room">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="bookRoomTitle">
+    <button
+      type="button"
+      class="close-btn"
+      [disabled]="isSubmitting"
+      (click)="onClose()"
+      aria-label="Close">
+      &times;
+    </button>
+
+    <!-- Step Indicator -->
+    <div class="step-bar" *ngIf="step !== 'success'">
+      <div class="step-item" [class.active]="step === 'details'" [class.done]="step === 'payment'">
+        <span class="step-num">1</span>
+        <span>Guest Details</span>
+      </div>
+      <div class="step-line"></div>
+      <div class="step-item" [class.active]="step === 'payment'">
+        <span class="step-num">2</span>
+        <span>Payment &amp; Confirm</span>
+      </div>
+    </div>
+
+    <!-- STEP 1: Guest & Stay Details -->
+    <ng-container *ngIf="step === 'details'">
+      <div class="modal-header">
+        <span class="eyebrow">STEP 1 OF 2 &bull; CREATE BOOKING</span>
+        <h3 id="bookRoomTitle">Book {{ room.title }}</h3>
+        <p>{{ room.branch }} &bull; {{ room.area }}</p>
+      </div>
+
+      <div class="stay-summary">
+        <div class="summary-chip">
+          <span>Check-in</span>
+          <strong>{{ checkInDate }}</strong>
+        </div>
+        <div class="summary-chip">
+          <span>Check-out</span>
+          <strong>{{ checkOutDate }}</strong>
+        </div>
+        <div class="summary-chip">
+          <span>Stay</span>
+          <strong>{{ nights }} {{ nights === 1 ? 'Night' : 'Nights' }} &bull; {{ guests }} {{ guests === 1 ? 'Guest' : 'Guests' }}</strong>
+        </div>
+        <div class="summary-chip highlight">
+          <span>Total Amount</span>
+          <strong>₹ {{ totalAmount | number }}</strong>
+        </div>
+      </div>
+
+      <form class="booking-form" (ngSubmit)="proceedToPayment()">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Guest Full Name *</span>
+            <input type="text" name="guestName" [(ngModel)]="guestForm.guestName" required />
+          </label>
+
+          <label class="form-field">
+            <span>Service / ESM ID *</span>
+            <input type="text" name="serviceId" [(ngModel)]="guestForm.serviceId" required />
+          </label>
+
+          <label class="form-field">
+            <span>Mobile Number *</span>
+            <input type="text" name="phone" [(ngModel)]="guestForm.phone" required />
+          </label>
+
+          <label class="form-field">
+            <span>Email Address *</span>
+            <input type="email" name="email" [(ngModel)]="guestForm.email" required />
+          </label>
+
+          <label class="form-field">
+            <span>Adults *</span>
+            <input type="number" min="1" max="6" name="adults" [(ngModel)]="guestForm.adults" required />
+          </label>
+
+          <label class="form-field">
+            <span>Children</span>
+            <input type="number" min="0" max="6" name="children" [(ngModel)]="guestForm.children" />
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>Special Requests (Optional)</span>
+          <textarea
+            name="specialRequests"
+            rows="2"
+            [(ngModel)]="guestForm.specialRequests"
+            placeholder="e.g. Ground floor room or early check-in">
+          </textarea>
+        </label>
+
+        <p class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <div class="modal-footer">
+          <button type="button" class="cancel-btn" (click)="onClose()">Cancel</button>
+          <button type="submit" class="confirm-btn">Proceed to Payment &rarr;</button>
+        </div>
+      </form>
+    </ng-container>
+
+    <!-- STEP 2: Confirm Booking Payment Page -->
+    <ng-container *ngIf="step === 'payment'">
+      <div class="modal-header">
+        <span class="eyebrow">STEP 2 OF 2 &bull; PAYMENT CHECKOUT</span>
+        <h3>Complete Payment</h3>
+        <p>{{ room.title }} &bull; {{ room.branch }} ({{ room.area }})</p>
+      </div>
+
+      <div class="payment-summary-box">
+        <div class="pay-row">
+          <span>Room Tariff (₹ {{ room.pricePerNight | number }} &times; {{ nights }} {{ nights === 1 ? 'Night' : 'Nights' }})</span>
+          <strong>₹ {{ totalAmount | number }}</strong>
+        </div>
+        <div class="pay-row">
+          <span>Welfare Service Fee</span>
+          <strong class="free-text">₹ 0</strong>
+        </div>
+        <div class="pay-row total-row">
+          <span>Total Payable</span>
+          <strong>₹ {{ totalAmount | number }}</strong>
+        </div>
+      </div>
+
+      <div class="payment-methods-tabs">
+        <button
+          type="button"
+          class="method-tab"
+          *ngFor="let method of paymentMethods"
+          [class.active]="selectedPaymentMethod === method"
+          [disabled]="isSubmitting"
+          (click)="selectedPaymentMethod = method; errorMessage = ''">
+          {{ method }}
+        </button>
+      </div>
+
+      <!-- UPI -->
+      <div class="payment-fields" *ngIf="selectedPaymentMethod === 'UPI'">
+        <label class="form-field">
+          <span>Enter UPI ID *</span>
+          <input
+            type="text"
+            name="upiId"
+            [(ngModel)]="paymentDetails.upiId"
+            [disabled]="isSubmitting"
+            placeholder="yourname@upi"
+          />
+        </label>
+      </div>
+
+      <!-- Card -->
+      <div class="payment-fields" *ngIf="selectedPaymentMethod === 'Credit / Debit Card'">
+        <div class="form-grid">
+          <label class="form-field">
+            <span>Card Number *</span>
+            <input
+              type="text"
+              name="cardNumber"
+              maxlength="19"
+              [(ngModel)]="paymentDetails.cardNumber"
+              [disabled]="isSubmitting"
+              placeholder="4532 1234 5678 9010"
+            />
+          </label>
+          <label class="form-field">
+            <span>Cardholder Name *</span>
+            <input
+              type="text"
+              name="cardHolder"
+              [(ngModel)]="paymentDetails.cardHolder"
+              [disabled]="isSubmitting"
+            />
+          </label>
+          <label class="form-field">
+            <span>Expiry (MM/YY) *</span>
+            <input
+              type="text"
+              name="cardExpiry"
+              maxlength="5"
+              [(ngModel)]="paymentDetails.cardExpiry"
+              [disabled]="isSubmitting"
+              placeholder="08/28"
+            />
+          </label>
+          <label class="form-field">
+            <span>CVV *</span>
+            <input
+              type="password"
+              name="cardCvv"
+              maxlength="4"
+              [(ngModel)]="paymentDetails.cardCvv"
+              [disabled]="isSubmitting"
+              placeholder="***"
+            />
+          </label>
+        </div>
+      </div>
+
+      <!-- Net Banking -->
+      <div class="payment-fields" *ngIf="selectedPaymentMethod === 'Net Banking'">
+        <label class="form-field">
+          <span>Select Bank</span>
+          <select name="bankName" [(ngModel)]="paymentDetails.bankName" [disabled]="isSubmitting">
+            <option *ngFor="let bank of banks" [value]="bank">{{ bank }}</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Pay at Guest House -->
+      <div class="desk-note" *ngIf="selectedPaymentMethod === 'Pay at Guest House'">
+        <mat-icon>info</mat-icon>
+        <span>You can pay ₹ {{ totalAmount | number }} directly at the Sainik Welfare Guest House reception upon check-in.</span>
+      </div>
+
+      <p class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="modal-footer">
+        <button type="button" class="cancel-btn" [disabled]="isSubmitting" (click)="backToDetails()">
+          &larr; Back
+        </button>
+        <button type="button" class="confirm-btn" [disabled]="isSubmitting" (click)="onPayAndConfirm()">
+          {{
+            isSubmitting
+              ? 'Processing...'
+              : (selectedPaymentMethod === 'Pay at Guest House' ? 'Confirm Booking' : 'Pay ₹ ' + (totalAmount | number) + ' & Confirm')
+          }}
+        </button>
+      </div>
+    </ng-container>
+
+    <!-- STEP 3: Payment & Booking Confirmed -->
+    <ng-container *ngIf="step === 'success'">
+      <div class="success-view">
+        <div class="success-icon">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <h3>{{ selectedPaymentMethod === 'Pay at Guest House' ? 'Booking Confirmed!' : 'Payment Successful & Booking Confirmed!' }}</h3>
+        <p>{{ successMessage }}</p>
+
+        <div class="receipt-box">
+          <div class="receipt-row">
+            <span>Booking ID</span>
+            <strong>{{ confirmedBookingId }}</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Invoice No</span>
+            <strong>{{ confirmedInvoiceNumber }}</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Transaction ID</span>
+            <strong>{{ confirmedTransactionId }}</strong>
+          </div>
+          <div class="receipt-row">
+            <span>Payment Status</span>
+            <strong>{{ selectedPaymentMethod === 'Pay at Guest House' ? 'Pay at Desk' : 'Paid' }} (₹ {{ totalAmount | number }})</strong>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="cancel-btn" (click)="goToPayments()">
+            View Invoice
+          </button>
+          <button type="button" class="confirm-btn" (click)="goToReservations()">
+            View My Reservations
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

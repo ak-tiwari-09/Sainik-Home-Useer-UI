@@ -1,0 +1,245 @@
+<div class="settings-page">
+  <!-- Top Header -->
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">CONFIGURATION</span>
+      <h1>Site Settings</h1>
+      <p>Manage your profile details, theme color, password, and help &amp; support in one place.</p>
+    </div>
+
+    <button type="button" class="save-all-btn" (click)="saveAllSettings()">
+      <mat-icon>save</mat-icon>
+      <span>Save Changes</span>
+    </button>
+  </header>
+
+  <!-- Status Banners -->
+  <div class="status-banner success" *ngIf="toastMessage">
+    <span>{{ toastMessage }}</span>
+    <button type="button" (click)="toastMessage = ''" aria-label="Dismiss">&times;</button>
+  </div>
+  <div class="status-banner error" *ngIf="errorMessage">
+    <span>{{ errorMessage }}</span>
+    <button type="button" (click)="errorMessage = ''" aria-label="Dismiss">&times;</button>
+  </div>
+
+  <!-- 1. Profile Update Card -->
+  <section class="settings-card">
+    <div class="card-head">
+      <div>
+        <span class="card-eyebrow">PROFILE</span>
+        <h2>Profile Update</h2>
+        <p>Basic personal and contact information for your Sainik Welfare account.</p>
+      </div>
+      <mat-icon class="card-icon">person</mat-icon>
+    </div>
+
+    <div class="field-grid two-col">
+      <div class="outline-field">
+        <label for="profileName">Full Name</label>
+        <input id="profileName" type="text" [(ngModel)]="profileForm.name" placeholder="Enter full name" />
+      </div>
+
+      <div class="outline-field">
+        <label for="profileEmail">Email Address</label>
+        <input id="profileEmail" type="email" [(ngModel)]="profileForm.email" placeholder="Enter email address" />
+      </div>
+
+      <div class="outline-field">
+        <label for="profilePhone">Mobile Number</label>
+        <input id="profilePhone" type="text" [(ngModel)]="profileForm.phone" placeholder="Enter mobile number" />
+      </div>
+
+      <div class="outline-field">
+        <label for="profileLocation">Location</label>
+        <input id="profileLocation" type="text" [(ngModel)]="profileForm.location" placeholder="Enter city and state" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Profile Photo Card -->
+  <section class="settings-card">
+    <div class="card-head">
+      <div>
+        <span class="card-eyebrow">BRANDING</span>
+        <h2>Profile Photo</h2>
+        <p>Manage your account profile picture.</p>
+      </div>
+      <mat-icon class="card-icon">image</mat-icon>
+    </div>
+
+    <div class="photo-row">
+      <div class="photo-preview">
+        <img *ngIf="profileForm.avatarUrl; else noPhoto" [src]="profileForm.avatarUrl" alt="Profile Photo" />
+        <ng-template #noPhoto>
+          <div class="no-photo">
+            <mat-icon>hide_image</mat-icon>
+            <span>No photo selected</span>
+          </div>
+        </ng-template>
+      </div>
+
+      <div class="photo-actions">
+        <label class="upload-btn">
+          <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
+          <mat-icon>upload</mat-icon>
+          <span>{{ profileForm.avatarUrl ? 'Change Photo' : 'Upload Photo' }}</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Theme Color Card -->
+  <section class="settings-card">
+    <div class="card-head">
+      <div>
+        <span class="card-eyebrow">APPEARANCE</span>
+        <h2>Theme Color</h2>
+        <p>Select your preferred color theme for the sidebar, cards, and buttons.</p>
+      </div>
+      <mat-icon class="card-icon">palette</mat-icon>
+    </div>
+
+    <div class="theme-grid">
+      <button
+        type="button"
+        class="theme-chip"
+        *ngFor="let theme of themeService.themes"
+        [class.active]="theme.id === themeService.activeTheme.id"
+        (click)="selectTheme(theme)">
+        <span class="theme-swatch" [style.background]="themeService.getSwatchBackground(theme)"></span>
+        <span class="theme-label">{{ theme.name }}</span>
+        <mat-icon class="check-icon" *ngIf="theme.id === themeService.activeTheme.id">check_circle</mat-icon>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Change Password Card -->
+  <section class="settings-card">
+    <div class="card-head">
+      <div>
+        <span class="card-eyebrow">SECURITY</span>
+        <h2>Change Password</h2>
+        <p>Update your account login password to maintain credentials security.</p>
+      </div>
+      <mat-icon class="card-icon">lock</mat-icon>
+    </div>
+
+    <div class="field-grid two-col">
+      <div class="outline-field readonly">
+        <label for="accUser">Account User Name</label>
+        <input id="accUser" type="text" [value]="passwordForm.username" readonly />
+        <mat-icon class="field-trailing">lock</mat-icon>
+      </div>
+
+      <div class="outline-field">
+        <label for="oldPass">Old Password</label>
+        <input
+          id="oldPass"
+          [type]="showOldPassword ? 'text' : 'password'"
+          [(ngModel)]="passwordForm.oldPassword"
+          placeholder="Enter old password"
+        />
+        <button type="button" class="eye-btn" (click)="showOldPassword = !showOldPassword" aria-label="Toggle old password">
+          <mat-icon>{{ showOldPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+
+      <div class="outline-field">
+        <label for="newPass">New Password</label>
+        <input
+          id="newPass"
+          [type]="showNewPassword ? 'text' : 'password'"
+          [(ngModel)]="passwordForm.newPassword"
+          placeholder="Min. 6 characters"
+        />
+        <button type="button" class="eye-btn" (click)="showNewPassword = !showNewPassword" aria-label="Toggle new password">
+          <mat-icon>{{ showNewPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+
+      <div class="outline-field">
+        <label for="confirmPass">Confirm Password</label>
+        <input
+          id="confirmPass"
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          [(ngModel)]="passwordForm.confirmPassword"
+          placeholder="Re-enter new password"
+        />
+        <button type="button" class="eye-btn" (click)="showConfirmPassword = !showConfirmPassword" aria-label="Toggle confirm password">
+          <mat-icon>{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Help & Support Card -->
+  <section class="settings-card">
+    <div class="card-head">
+      <div>
+        <span class="card-eyebrow">SUPPORT</span>
+        <h2>Help &amp; Support</h2>
+        <p>Contact our Sainik Welfare helpdesk or send us an inquiry directly.</p>
+      </div>
+      <mat-icon class="card-icon">support_agent</mat-icon>
+    </div>
+
+    <div class="support-info-row">
+      <div class="support-pill">
+        <mat-icon>call</mat-icon>
+        <span>Helpline: <strong>+91 1800 123 4567</strong></span>
+      </div>
+      <div class="support-pill">
+        <mat-icon>email</mat-icon>
+        <span>Email: <strong>support@sainikwelfare.gov.in</strong></span>
+      </div>
+      <div class="support-pill">
+        <mat-icon>schedule</mat-icon>
+        <span>Hours: <strong>Mon – Sat, 9 AM – 6 PM</strong></span>
+      </div>
+    </div>
+
+    <div class="field-grid">
+      <div class="outline-field">
+        <label for="supportSubject">Subject</label>
+        <input
+          id="supportSubject"
+          type="text"
+          [(ngModel)]="supportForm.subject"
+          placeholder="e.g. Booking inquiry or invoice support"
+        />
+      </div>
+
+      <div class="outline-field textarea-field">
+        <label for="supportMessage">Message</label>
+        <textarea
+          id="supportMessage"
+          rows="3"
+          [(ngModel)]="supportForm.message"
+          placeholder="Describe your question or booking ID..."
+        ></textarea>
+      </div>
+    </div>
+
+    <div class="card-footer-actions">
+      <button type="button" class="send-btn" (click)="sendSupportMessage()">
+        <mat-icon>send</mat-icon>
+        <span>Send Message</span>
+      </button>
+    </div>
+
+    <!-- Frequently Asked Questions -->
+    <div class="faq-section">
+      <h3 class="faq-heading">Frequently Asked Questions (FAQ)</h3>
+      <div class="faq-list">
+        <div class="faq-item" *ngFor="let item of faqs; let i = index" [class.open]="item.open">
+          <button type="button" class="faq-question" (click)="toggleFaq(i)">
+            <span>{{ item.question }}</span>
+            <mat-icon>{{ item.open ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+          <p class="faq-answer" *ngIf="item.open">{{ item.answer }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

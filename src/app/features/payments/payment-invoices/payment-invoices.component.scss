@@ -27,10 +27,22 @@
 }
 
 .hero-icon-badge {
-   display: flex;
-   align-items: center; 
-   flex-shrink: 0;
- }
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(147, 197, 253, 0.35);
+  color: var(--theme-primary-dark, #1d63dc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+  }
+}
 
 .hero-text {
   h1 { 
@@ -179,7 +191,17 @@
   color: #15803d;
   font-size: 12px;
   font-weight: 600;
-  .paid-dot { width: 15px; height: 15px; border-radius: 50%; background: #16a34a; color: #ffffff; display: inline-flex; align-items: center; justify-content: center; }
+  .paid-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #16a34a;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    mat-icon { font-size: 10px; width: 10px; height: 10px; }
+  }
 }
 
 .download-btn {
@@ -194,6 +216,7 @@
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  mat-icon { font-size: 16px; width: 16px; height: 16px; color: var(--theme-primary-dark, #1d63dc); }
   &:hover { background: #f1f5f9; }
 }
 

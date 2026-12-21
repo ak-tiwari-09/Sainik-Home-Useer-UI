@@ -1,133 +1,107 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { AvailableRoomItem, CityItem, LocationService, StateItem } from '../../../core/location.service';
 
-export interface RoomCard {
-  id: string;
-  title: string;
-  branch: string;
-  guests: number;
-  wifiLabel: string;
-  acLabel: string;
-  pricePerNight: number;
-  available: boolean;
-  imageUrl: string;
-}
+export type RoomCard = AvailableRoomItem & { area?: string };
 
 @Component({
   selector: 'app-find-room',
   templateUrl: './find-room.component.html',
   styleUrls: ['./find-room.component.scss']
 })
-export class FindRoomComponent {
+export class FindRoomComponent implements OnInit {
   searchQuery = '';
-  selectedLocation = 'Bengaluru Branch';
+  selectedStateId: number | 'all' = 'all';
+  selectedCityName = 'All Cities';
   checkInDate = '2026-11-15';
   checkOutDate = '2026-11-17';
-  selectedGuests = 2;
+  selectedGuests = 1;
   sortBy: 'price-asc' | 'price-desc' | 'guests-desc' = 'price-asc';
   bookingConfirmation = '';
+  selectedRoomForBooking: RoomCard | null = null;
+  isLoadingRooms = false;
 
-  locations = [
-    'Bengaluru Branch',
-    'Delhi Branch',
-    'Mumbai Branch',
-    'Chennai Branch',
-    'All Locations'
-  ];
+  states: StateItem[] = [];
+  allCities: CityItem[] = [];
+  allRooms: RoomCard[] = [];
 
   guestOptions = [1, 2, 3, 4];
 
-  allRooms: RoomCard[] = [
-    {
-      id: 'BLR-STD-01',
-      title: 'Standard Room',
-      branch: 'Bengaluru Branch',
-      guests: 2,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 2000,
-      available: true,
-      imageUrl: 'assets/images/room-standard.svg'
-    },
-    {
-      id: 'BLR-DLX-02',
-      title: 'Deluxe Room',
-      branch: 'Bengaluru Branch',
-      guests: 2,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 3000,
-      available: true,
-      imageUrl: 'assets/images/room-1.png'
-    },
-    {
-      id: 'BLR-EXC-03',
-      title: 'Executive Room',
-      branch: 'Bengaluru Branch',
-      guests: 2,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 4500,
-      available: true,
-      imageUrl: 'assets/images/room-executive.svg'
-    },
-   
-    {
-      id: 'DEL-STD-01',
-      title: 'Standard Room',
-      branch: 'Delhi Branch',
-      guests: 2,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 2200,
-      available: true,
-      imageUrl: 'assets/images/room-standard.svg'
-    },
-    {
-      id: 'DEL-DLX-02',
-      title: 'Deluxe Room',
-      branch: 'Delhi Branch',
-      guests: 2,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 3200,
-      available: true,
-      imageUrl: 'assets/images/room-deluxe.svg'
-    },
-    {
-      id: 'MUM-EXC-01',
-      title: 'Executive Room',
-      branch: 'Mumbai Branch',
-      guests: 3,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 4800,
-      available: true,
-      imageUrl: 'assets/images/room-executive.svg'
-    },
-    {
-      id: 'CHE-STD-01',
-      title: 'Standard Room',
-      branch: 'Chennai Branch',
-      guests: 2,
-      wifiLabel: 'Free WiFi',
-      acLabel: 'AC',
-      pricePerNight: 2000,
-      available: true,
-      imageUrl: 'assets/images/room-standard.svg'
+  constructor(private readonly locationService: LocationService) {}
+
+  ngOnInit(): void {
+    this.locationService.getAllStates().subscribe((states) => {
+      this.states = states;
+    });
+
+    this.locationService.getAllCities().subscribe((cities) => {
+      this.allCities = cities;
+      this.loadAvailableRooms();
+    });
+  }
+
+  loadAvailableRooms(): void {
+    this.isLoadingRooms = true;
+    const selectedCityObj = this.allCities.find(
+      (c) => c.cityName.toLowerCase() === this.selectedCityName.toLowerCase()
+    );
+
+    const checkInIso = this.checkInDate ? `${this.checkInDate}T14:00:00` : undefined;
+    const checkOutIso = this.checkOutDate ? `${this.checkOutDate}T11:00:00` : undefined;
+
+    this.locationService
+      .getRoomAvailability({
+        checkInDate: checkInIso,
+        checkOutDate: checkOutIso,
+        adults: this.selectedGuests,
+        children: 0,
+        locationId: selectedCityObj?.cityId
+      })
+      .subscribe({
+        next: (rooms) => {
+          this.allRooms = rooms.map((room) => {
+            const matchedCity = this.allCities.find((c) => c.cityId === room.locationId);
+            return {
+              ...room,
+              branch: room.branch || matchedCity?.cityName || 'Sainik Welfare',
+              state: room.state || matchedCity?.stateName || ''
+            };
+          });
+          this.isLoadingRooms = false;
+        },
+        error: () => {
+          this.allRooms = [];
+          this.isLoadingRooms = false;
+        }
+      });
+  }
+
+  get filteredCities(): CityItem[] {
+    if (this.selectedStateId === 'all') {
+      return this.allCities;
     }
-  ];
+    return this.allCities.filter((c) => c.stateId === this.selectedStateId);
+  }
 
   get filteredRooms(): RoomCard[] {
     const q = this.searchQuery.trim().toLowerCase();
+    const selectedStateObj = this.states.find((s) => s.stateId === this.selectedStateId);
     const list = this.allRooms.filter((room) => {
-      const matchLocation =
-        this.selectedLocation === 'All Locations' || room.branch === this.selectedLocation;
+      const matchState =
+        this.selectedStateId === 'all' ||
+        !selectedStateObj ||
+        !room.state ||
+        room.state.toLowerCase() === selectedStateObj.stateName.toLowerCase();
+      const matchCity =
+        this.selectedCityName === 'All Cities' ||
+        !room.branch ||
+        room.branch.toLowerCase() === this.selectedCityName.toLowerCase();
       const matchGuests = room.guests >= this.selectedGuests;
       const matchQuery =
         !q ||
         room.title.toLowerCase().includes(q) ||
-        room.branch.toLowerCase().includes(q);
-      return matchLocation && matchGuests && matchQuery;
+        room.branch.toLowerCase().includes(q) ||
+        room.state.toLowerCase().includes(q);
+      return matchState && matchCity && matchGuests && matchQuery;
     });
 
     return list.sort((a, b) => {
@@ -145,12 +119,20 @@ export class FindRoomComponent {
     this.searchQuery = value;
   }
 
-  onLocationChange(value: string): void {
-    this.selectedLocation = value;
+  onStateChange(value: string): void {
+    this.selectedStateId = value === 'all' ? 'all' : Number(value);
+    this.selectedCityName = 'All Cities';
+    this.loadAvailableRooms();
+  }
+
+  onCityChange(value: string): void {
+    this.selectedCityName = value;
+    this.loadAvailableRooms();
   }
 
   onGuestsChange(value: string): void {
     this.selectedGuests = Number(value) || 1;
+    this.loadAvailableRooms();
   }
 
   onDateChange(field: 'checkIn' | 'checkOut', value: string): void {
@@ -159,6 +141,7 @@ export class FindRoomComponent {
     } else {
       this.checkOutDate = value;
     }
+    this.loadAvailableRooms();
   }
 
   onSortChange(value: string): void {
@@ -167,12 +150,18 @@ export class FindRoomComponent {
     }
   }
 
-  applySearch(): void {
+  openBookModal(room: RoomCard): void {
     this.bookingConfirmation = '';
+    this.selectedRoomForBooking = room;
   }
 
-  bookRoom(room: RoomCard): void {
-    this.bookingConfirmation = `Booking initiated for ${room.title} at ${room.branch} (${this.formatDisplayDate(this.checkInDate)} – ${this.formatDisplayDate(this.checkOutDate)}) for ${this.selectedGuests} ${this.selectedGuests === 1 ? 'Guest' : 'Guests'}.`;
+  closeBookModal(): void {
+    this.selectedRoomForBooking = null;
+  }
+
+  onRoomBooked(event: { bookingId: string; message: string }): void {
+    this.bookingConfirmation = event.message;
+    this.loadAvailableRooms();
   }
 
   formatDisplayDate(iso: string): string {
@@ -190,4 +179,3 @@ export class FindRoomComponent {
     });
   }
 }
-

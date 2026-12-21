@@ -162,6 +162,23 @@
   &:hover { opacity: 0.95; }
 }
 
+.register-link-row {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  color: #64748b;
+
+  a {
+    margin-left: 4px;
+    font-weight: 600;
+    color: var(--theme-primary-dark, #1d63dc);
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 @media (max-width: 780px) {
   .login-card { grid-template-columns: 1fr; }
   .login-brand-panel, .login-form-panel { padding: 28px 22px; }

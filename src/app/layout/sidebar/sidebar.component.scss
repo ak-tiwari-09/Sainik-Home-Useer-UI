@@ -1,6 +1,6 @@
 .sidebar {
-  width: 232px;
-  min-width: 232px;
+  width: 215px;
+  min-width: 215px;
   height: 100vh;
   position: sticky;
   top: 0;
@@ -14,8 +14,8 @@
   box-shadow: 2px 0 16px rgba(5, 24, 60, 0.14);
 
   &.collapsed {
-    width: 74px;
-    min-width: 74px;
+    width: 65px;
+    min-width: 65px;
 
     .brand-section {
       padding: 18px 10px 16px;
@@ -33,6 +33,11 @@
     .nav-item {
       justify-content: center;
       padding: 11px;
+    }
+
+    .sidebar-logout-btn {
+      justify-content: center;
+      padding: 14px 10px;
     }
   }
 }
@@ -57,7 +62,7 @@
 }
 
 .brand-logo-img {
-  width: 176px;
+  width: 160px;
   max-width: 100%;
   height: auto;
   display: block;
@@ -97,11 +102,11 @@
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 14px;
+  gap: 10px;
+  padding: 10px 12px;
   border-radius: 9px;
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 400;
   color: rgba(255, 255, 255, 0.88);
   transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   white-space: nowrap;
@@ -139,7 +144,7 @@
 
   img {
     width: 230px;
-    height: 190px;
+    height: 200px;
     object-fit: cover;
     object-position: bottom center;
     display: block;
@@ -149,6 +154,31 @@
     mask-image: linear-gradient(to bottom, transparent 0%, #000000 22%, #000000 100%);
     -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000000 22%, #000000 100%);
   }
+}
+
+.sidebar-logout-btn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+
+  // &:hover {
+  //   background: rgba(255, 255, 255, 0.1);
+  //   color: #ffffff;
+  // }
 }
 
 @media (max-width: 992px) {
@@ -167,5 +197,22 @@
 
 
 
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
 
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
 

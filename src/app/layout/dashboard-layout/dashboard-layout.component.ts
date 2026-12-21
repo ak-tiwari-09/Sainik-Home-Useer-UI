@@ -1,4 +1,6 @@
 import { Component, HostListener } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-dashboard-layout',
@@ -8,6 +10,12 @@ import { Component, HostListener } from '@angular/core';
 export class DashboardLayoutComponent {
   isSidebarCollapsed = false;
   isMobileSidebarOpen = false;
+  showLogoutModal = false;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router
+  ) {}
 
   onToggleSidebar(): void {
     if (window.innerWidth <= 992) {
@@ -19,6 +27,20 @@ export class DashboardLayoutComponent {
 
   closeMobileSidebar(): void {
     this.isMobileSidebarOpen = false;
+  }
+
+  openLogoutModal(): void {
+    this.showLogoutModal = true;
+  }
+
+  closeLogoutModal(): void {
+    this.showLogoutModal = false;
+  }
+
+  confirmLogout(): void {
+    this.showLogoutModal = false;
+    this.authService.logout();
+    this.router.navigate(['/']);
   }
 
   @HostListener('window:resize')

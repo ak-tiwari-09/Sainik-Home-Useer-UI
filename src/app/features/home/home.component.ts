@@ -1,5 +1,6 @@
 
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { CityItem, LocationService, StateItem } from '../../core/location.service';
 
 interface Room {
   name: string;
@@ -17,20 +18,34 @@ interface Room {
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
-export class HomeComponent {
+export class HomeComponent implements OnInit {
 
   today = new Date().toISOString().split('T')[0];
 
   currentYear = new Date().getFullYear();
 
   searchError = '';
+  states: StateItem[] = [];
+  cities: CityItem[] = [];
 
   search = {
-    location: '',
+    stateId: '',
     checkIn: '',
     checkOut: '',
     guests: '1'
   };
+
+  constructor(private readonly locationService: LocationService) {}
+
+  ngOnInit(): void {
+    this.locationService.getAllStates().subscribe((states) => {
+      this.states = states;
+    });
+
+    this.locationService.getAllCities().subscribe((cities) => {
+      this.cities = cities;
+    });
+  }
 
   rooms: Room[] = [
 
@@ -131,22 +146,56 @@ export class HomeComponent {
       return;
     }
 
-    this.filteredRooms = this.rooms.filter(room => {
+    const selectedStateId = this.search.stateId ? Number(this.search.stateId) : undefined;
+    const stateCities = selectedStateId
+      ? this.cities.filter((c) => c.stateId === selectedStateId)
+      : [];
+    const locationId = stateCities.length === 1 ? stateCities[0].cityId : undefined;
+    const guests = Number(this.search.guests) || 1;
 
-      const locationMatch =
-        !this.search.location ||
-        room.location === this.search.location;
+    this.locationService
+      .getRoomAvailability({
+        checkInDate: `${this.search.checkIn}T14:00:00`,
+        checkOutDate: `${this.search.checkOut}T11:00:00`,
+        adults: guests,
+        children: 0,
+        locationId
+      })
+      .subscribe((apiRooms) => {
+        if (apiRooms.length > 0) {
+          const stateCityIds = new Set(stateCities.map((c) => c.cityId));
+          const matchingApiRooms = selectedStateId && stateCityIds.size > 0
+            ? apiRooms.filter((r) => stateCityIds.has(r.locationId))
+            : apiRooms;
 
-      const guestMatch =
-        room.guests >= Number(this.search.guests);
+          this.filteredRooms = (matchingApiRooms.length > 0 ? matchingApiRooms : apiRooms).map((r) => {
+            const matchedCity = this.cities.find((c) => c.cityId === r.locationId);
+            return {
+              name: r.title,
+              location: r.branch || matchedCity?.cityName || 'Sainik Welfare',
+              type: `Room ${r.roomNumber}`,
+              description: r.description,
+              image: r.imageUrl,
+              beds: r.guests,
+              guests: r.guests,
+              price: r.pricePerNight
+            };
+          });
+        } else {
+          const stateCityNames = new Set(stateCities.map((c) => c.cityName.toLowerCase()));
+          this.filteredRooms = this.rooms.filter((room) => {
+            const locationMatch =
+              !selectedStateId ||
+              stateCityNames.has(room.location.toLowerCase());
+            const guestMatch = room.guests >= guests;
+            return locationMatch && guestMatch;
+          });
+        }
 
-      return locationMatch && guestMatch;
-
-    });
-
-    document.getElementById('rooms')?.scrollIntoView({
-      behavior: 'smooth'
-    });
+        document.getElementById('rooms')?.scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
 
   }
 
@@ -155,7 +204,7 @@ export class HomeComponent {
   resetSearch(): void {
 
     this.search = {
-      location: '',
+      stateId: '',
       checkIn: '',
       checkOut: '',
       guests: '1'

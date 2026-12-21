@@ -65,13 +65,12 @@
       <form class="home-booking-form" (ngSubmit)="searchRooms()">
 
         <div class="home-form-field">
-          <label>Location</label>
-          <select name="location" [(ngModel)]="search.location">
-            <option value="">All Locations</option>
-            <option value="Delhi">Delhi</option>
-            <option value="Pune">Pune</option>
-            <option value="Mumbai">Mumbai</option>
-            <option value="Bangalore">Bangalore</option>
+          <label>State</label>
+          <select name="stateId" [(ngModel)]="search.stateId">
+            <option value="">All States</option>
+            <option *ngFor="let st of states" [value]="st.stateId">
+              {{ st.stateName }}
+            </option>
           </select>
         </div>
 

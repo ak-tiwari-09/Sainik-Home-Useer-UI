@@ -1,37 +1,27 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { HomeComponent } from './features/home/home.component';
-import { LoginComponent } from './features/auth/login/login.component';
 import { authGuard } from './core/auth.guard';
-
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
-import { DashboardComponent } from './features/dashboard/dashboard.component';
-import { SectionPlaceholderComponent } from './features/section-placeholder/section-placeholder.component';
-import { FindRoomComponent } from './features/rooms/find-room/find-room.component';
-import { MyReservationsComponent } from './features/reservations/my-reservations/my-reservations.component';
-import { BookingHistoryComponent } from './features/booking-history/booking-history.component';
-import { PaymentInvoicesComponent } from './features/payments/payment-invoices/payment-invoices.component';
-import { ProfileComponent } from './features/profile/profile.component';
-import { ChangePasswordComponent } from './features/change-password/change-password.component';
-import { EditComponent } from './features/profile/edit/edit.component';
-import { ViewComponent } from './features/reservations/view/view.component';
-import { ViewDetailsComponent } from './features/booking-history/view-details/view-details.component';
-import { ViewDComponent } from './features/payments/view-d/view-d.component';
-import { HelpSupportComponent } from './features/help-support/help-support.component';
 
 const routes: Routes = [
   // Public Home Page
   {
     path: '',
     pathMatch: 'full',
-    component: HomeComponent
+    loadChildren: () => import('./features/home/home.module').then((m) => m.HomeModule)
   },
 
   // Public Login Page
   {
     path: 'login',
-    component: LoginComponent
+    loadChildren: () => import('./features/auth/login/login.module').then((m) => m.LoginModule)
+  },
+
+  // Public Register Page
+  {
+    path: 'register',
+    loadChildren: () => import('./features/auth/register/register.module').then((m) => m.RegisterModule)
   },
 
   // Protected Dashboard & User Pages
@@ -42,62 +32,40 @@ const routes: Routes = [
     children: [
       {
         path: 'dashboard',
-        component: DashboardComponent
+        loadChildren: () => import('./features/dashboard/dashboard.module').then((m) => m.DashboardModule)
       },
       {
         path: 'find-room',
-        component: FindRoomComponent
+        loadChildren: () => import('./features/rooms/find-room/find-room.module').then((m) => m.FindRoomModule)
       },
       {
         path: 'my-reservations',
-        component: MyReservationsComponent
-      },
-      {
-        path: 'view',
-        component: ViewComponent
+        loadChildren: () => import('./features/reservations/reservations.module').then((m) => m.ReservationsModule)
       },
       {
         path: 'booking-history',
-        component: BookingHistoryComponent
-      },
-         {
-        path: 'view-details',
-        component: ViewDetailsComponent
+        loadChildren: () => import('./features/booking-history/booking-history.module').then((m) => m.BookingHistoryModule)
       },
       {
         path: 'payments-invoices',
-        component: PaymentInvoicesComponent
-      },
-       {
-        path: 'view-d',
-        component: ViewDComponent
+        loadChildren: () => import('./features/payments/payments.module').then((m) => m.PaymentsModule)
       },
       {
         path: 'profile',
-        component: ProfileComponent
+        loadChildren: () => import('./features/profile/profile.module').then((m) => m.ProfileModule)
       },
       {
         path: 'change-password',
-        component: ChangePasswordComponent
+        loadChildren: () => import('./features/change-password/change-password.module').then((m) => m.ChangePasswordModule)
       },
-
-      {
-        path: 'edit',
-        component: EditComponent
-      },
-      // {
-      //   path: 'help-support',
-      //   component: SectionPlaceholderComponent,
-      //   data: {
-      //     title: 'Help & Support',
-      //     subtitle: 'Get assistance with bookings and welfare stays',
-      //     description: 'Contact branch helpdesks or browse frequently asked questions.'
-      //   }
-      // }
       {
         path: 'help-support',
-        component: HelpSupportComponent
+        loadChildren: () => import('./features/help-support/help-support.module').then((m) => m.HelpSupportModule)
       },
+      {
+        path: 'site-settings',
+        loadChildren: () => import('./features/site-settings/site-settings.module').then((m) => m.SiteSettingsModule)
+      }
     ]
   },
 
@@ -112,4 +80,4 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

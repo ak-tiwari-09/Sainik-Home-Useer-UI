@@ -1,0 +1,88 @@
+<div class="modal-backdrop" *ngIf="reservation">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cancelBookingTitle">
+    <button
+      type="button"
+      class="close-btn"
+      [disabled]="isSubmitting"
+      (click)="onClose()"
+      aria-label="Close">
+      &times;
+    </button>
+
+    <!-- Confirmation & Reason Form -->
+    <ng-container *ngIf="!successMessage; else successView">
+      <div class="modal-header-centered">
+        <div class="header-icon-circle warning">
+          <mat-icon>event_busy</mat-icon>
+        </div>
+        <h3 id="cancelBookingTitle">Are you sure you want to cancel this booking?</h3>
+        <p>
+          <strong>{{ reservation.roomTitle }}</strong> &bull; {{ reservation.branch }}<br />
+          Booking ID: <strong>{{ reservation.bookingId }}</strong> ({{ reservation.dateRange }})
+        </p>
+      </div>
+
+      <form class="cancel-form" (ngSubmit)="onConfirmCancellation()">
+        <div class="form-field">
+          <label for="cancelReason">Select Cancellation Reason <span class="req">*</span></label>
+          <select
+            id="cancelReason"
+            name="selectedReason"
+            [(ngModel)]="selectedReason"
+            [disabled]="isSubmitting">
+            <option value="">-- Choose a reason --</option>
+            <option *ngFor="let reason of reasons" [value]="reason">{{ reason }}</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="cancelNotes">
+            {{ selectedReason === 'Other' ? 'Enter Cancellation Reason' : 'Additional Notes (Optional)' }}
+            <span class="req" *ngIf="selectedReason === 'Other'">*</span>
+          </label>
+          <textarea
+            id="cancelNotes"
+            name="customReason"
+            rows="3"
+            [(ngModel)]="customReason"
+            [disabled]="isSubmitting"
+            placeholder="Share reason or details for cancellation...">
+          </textarea>
+        </div>
+
+        <p class="error-banner" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <div class="modal-footer">
+          <button
+            type="button"
+            class="keep-btn"
+            [disabled]="isSubmitting"
+            (click)="onClose()">
+            Keep Booking
+          </button>
+          <button
+            type="submit"
+            class="confirm-cancel-btn"
+            [disabled]="isSubmitting">
+            {{ isSubmitting ? 'Cancelling...' : 'Confirm Cancellation' }}
+          </button>
+        </div>
+      </form>
+    </ng-container>
+
+    <!-- Cancellation Successful View -->
+    <ng-template #successView>
+      <div class="modal-header-centered">
+        <div class="header-icon-circle success">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <h3>Cancellation Successful</h3>
+        <p>{{ successMessage }}</p>
+      </div>
+
+      <div class="modal-footer single">
+        <button type="button" class="done-btn" (click)="onClose()">Done</button>
+      </div>
+    </ng-template>
+  </div>
+</div>
