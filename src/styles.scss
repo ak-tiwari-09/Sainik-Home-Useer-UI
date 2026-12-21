@@ -55,14 +55,13 @@ textarea {
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .page-content > *:not(router-outlet) {
   display: block;
   animation: routeEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 body .app-container {

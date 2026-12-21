@@ -22,10 +22,13 @@ export class BookRoomComponent implements OnChanges {
   step: BookingStep = 'details';
 
   guestForm = {
+    guestProfileId: 1,
     guestName: 'Pratiksha M',
     serviceId: 'ESM-458921',
     phone: '+91 98765 43210',
     email: 'pratiksha456@gmail.com',
+    adults: 1,
+    children: 0,
     specialRequests: ''
   };
 
@@ -62,8 +65,10 @@ export class BookRoomComponent implements OnChanges {
   ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['room']) {
+    if (changes['room'] || changes['guests']) {
       this.step = 'details';
+      this.guestForm.adults = this.guests || 1;
+      this.guestForm.children = 0;
       this.errorMessage = '';
       this.successMessage = '';
       this.confirmedBookingId = '';
@@ -143,15 +148,22 @@ export class BookRoomComponent implements OnChanges {
     this.reservationService
       .createReservation({
         roomId: this.room.id,
+        roomNumericId: this.room.roomNumericId,
+        locationId: this.room.locationId,
+        roomTypeId: this.room.roomTypeId,
+        categoryId: this.room.categoryId,
         roomTitle: this.room.title,
         branch: this.room.branch,
-        area: this.room.area,
+        area: this.room.area || this.room.state || '',
         checkIn: this.checkInDate,
         checkOut: this.checkOutDate,
         nights: this.nights,
-        guests: this.guests,
+        guests: (Number(this.guestForm.adults) || 1) + (Number(this.guestForm.children) || 0),
+        adults: Number(this.guestForm.adults) || 1,
+        children: Number(this.guestForm.children) || 0,
         pricePerNight: this.room.pricePerNight,
         totalAmount: this.totalAmount,
+        guestProfileId: Number(this.guestForm.guestProfileId) || 0,
         guestName: this.guestForm.guestName.trim(),
         serviceId: this.guestForm.serviceId.trim(),
         phone: this.guestForm.phone.trim(),
@@ -170,9 +182,11 @@ export class BookRoomComponent implements OnChanges {
           this.step = 'success';
           this.booked.emit({ bookingId: res.bookingId, message: res.message });
         },
-        error: () => {
+        error: (err) => {
           this.isSubmitting = false;
-          this.errorMessage = 'Payment failed or could not be processed. Please try again.';
+          this.errorMessage =
+            err?.error?.message ||
+            'Payment failed or could not be processed. Please try again.';
         }
       });
   }

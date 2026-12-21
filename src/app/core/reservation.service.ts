@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { catchError, delay, tap } from 'rxjs/operators';
+import { Observable, of, throwError } from 'rxjs';
+import { catchError, delay, map, tap } from 'rxjs/operators';
 
 export interface CancelReservationRequest {
   bookingId: string;
@@ -16,8 +16,26 @@ export interface CancelReservationResponse {
   message: string;
 }
 
+export interface CreateBookingApiPayload {
+  guestProfileId: number;
+  locationId: number;
+  roomId: number;
+  roomTypeId: number;
+  categoryId: number;
+  checkInDateTime: string;
+  checkOutDateTime: string;
+  adults: number;
+  children: number;
+  specialRequest: string;
+  userId: string;
+}
+
 export interface CreateReservationRequest {
   roomId: string;
+  roomNumericId: number;
+  locationId: number;
+  roomTypeId: number;
+  categoryId: number;
   roomTitle: string;
   branch: string;
   area: string;
@@ -25,8 +43,11 @@ export interface CreateReservationRequest {
   checkOut: string;
   nights: number;
   guests: number;
+  adults: number;
+  children: number;
   pricePerNight: number;
   totalAmount: number;
+  guestProfileId: number;
   guestName: string;
   serviceId: string;
   phone: string;
@@ -78,6 +99,7 @@ export interface StoredReservation {
 })
 export class ReservationService {
   private readonly apiUrl = '/api/reservations';
+  private readonly createBookingUrl = 'https://sainikhmsapi.esdinfra.com/api/Location/CreateBooking';
   private createdReservations: StoredReservation[] = [];
   private createdPayments: StoredPaymentTransaction[] = [];
 
@@ -149,8 +171,45 @@ export class ReservationService {
       payment: newPayment
     };
 
-    return this.http.post<CreateReservationResponse>(`${this.apiUrl}/create`, payload).pipe(
-      catchError(() => of(fallback).pipe(delay(550))),
+    const apiPayload: CreateBookingApiPayload = {
+      guestProfileId: payload.guestProfileId,
+      locationId: payload.locationId,
+      roomId: payload.roomNumericId,
+      roomTypeId: payload.roomTypeId,
+      categoryId: payload.categoryId,
+      checkInDateTime: this.toIsoDateTime(payload.checkIn),
+      checkOutDateTime: this.toIsoDateTime(payload.checkOut),
+      adults: payload.adults,
+      children: payload.children,
+      specialRequest: payload.specialRequests || '',
+      userId: payload.serviceId
+    };
+
+    return this.http.post<Record<string, unknown>>(this.createBookingUrl, apiPayload).pipe(
+      map((apiRes) => {
+        const apiBookingId =
+          (apiRes && typeof apiRes['bookingId'] === 'string' && apiRes['bookingId']) ||
+          (apiRes && typeof apiRes['bookingId'] === 'number' && `SNW-${apiRes['bookingId']}`) ||
+          generatedId;
+        const reservationCopy: StoredReservation = { ...newItem, bookingId: apiBookingId };
+        const paymentCopy: StoredPaymentTransaction = { ...newPayment, bookingId: apiBookingId };
+        return {
+          success: true,
+          bookingId: apiBookingId,
+          invoiceNumber,
+          transactionId,
+          status: 'Upcoming' as const,
+          message: `Booking ${apiBookingId} confirmed for ${payload.roomTitle} at ${payload.branch}.`,
+          reservation: reservationCopy,
+          payment: paymentCopy
+        };
+      }),
+      catchError((err) => {
+        if (err?.status === 0) {
+          return of(fallback).pipe(delay(550));
+        }
+        return throwError(() => err);
+      }),
       tap((res) => {
         if (res?.reservation) {
           this.createdReservations = [res.reservation, ...this.createdReservations];
@@ -160,6 +219,14 @@ export class ReservationService {
         }
       })
     );
+  }
+
+  private toIsoDateTime(dateStr: string): string {
+    if (!dateStr) {
+      return new Date().toISOString();
+    }
+    const parsed = new Date(dateStr + 'T09:00:00.000Z');
+    return isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
   }
 
   cancelReservation(payload: CancelReservationRequest): Observable<CancelReservationResponse> {

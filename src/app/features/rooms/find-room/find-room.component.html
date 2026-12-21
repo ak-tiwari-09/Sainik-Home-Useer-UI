@@ -83,7 +83,7 @@
 
         <div class="date-display">
           <span>{{ formatDisplayDate(checkInDate) }}</span>
-          <span>⌄</span>
+          <mat-icon class="date-chevron">expand_more</mat-icon>
         </div>
 
         <input
@@ -107,7 +107,7 @@
 
         <div class="date-display">
           <span>{{ formatDisplayDate(checkOutDate) }}</span>
-          <span>⌄</span>
+          <mat-icon class="date-chevron">expand_more</mat-icon>
         </div>
 
         <input
@@ -174,7 +174,11 @@
   </div>
 
 <!-- Room Cards -->
-<section class="rooms-grid" *ngIf="filteredRooms.length > 0; else emptyRooms">
+<div class="empty-rooms-card" *ngIf="isLoadingRooms">
+  <p>Loading available rooms...</p>
+</div>
+
+<section class="rooms-grid" *ngIf="!isLoadingRooms && filteredRooms.length > 0; else emptyRooms">
   <article class="room-card" *ngFor="let room of filteredRooms">
     <div class="room-image-box">
       <img [src]="room.imageUrl" [alt]="room.title">
@@ -186,7 +190,9 @@
 
     <div class="room-card-body">
       <h3>{{ room.title }}</h3>
-      <div class="room-location-sub">{{ room.branch }}, {{ room.state }}</div>
+      <div class="room-location-sub">
+        {{ room.branch }}<span *ngIf="room.state">, {{ room.state }}</span> &bull; Room {{ room.roomNumber }} (Floor {{ room.floorNo }})
+      </div>
 
       <div class="amenities-row">
         <span class="amenity">🛏 {{ room.guests }} Guests</span>
@@ -206,8 +212,8 @@
 </section>
 
 <ng-template #emptyRooms>
-  <div class="empty-rooms-card">
-    <p>No rooms match your selected city, local area, or guest filter.</p>
+  <div class="empty-rooms-card" *ngIf="!isLoadingRooms">
+    <p>No rooms match your selected city, check-in/check-out dates, or guest filter.</p>
   </div>
 </ng-template>
 
