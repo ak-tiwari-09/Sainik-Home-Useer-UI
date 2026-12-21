@@ -48,6 +48,23 @@ textarea {
 }
 
 /* Ambient Canvas + Glassy Surfaces across All Pages */
+@keyframes routeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-content > *:not(router-outlet) {
+  display: block;
+  animation: routeEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
 body .app-container {
   background:
     radial-gradient(circle at 88% 10%, var(--theme-topbar-bg) 0%, transparent 42%),
@@ -55,7 +72,6 @@ body .app-container {
     var(--theme-page-bg);
 }
 
-body .app-container .page-content .welcome-header h1,
 body .app-container .page-content h1,
 body .app-container .page-content h2,
 body .app-container .page-content h3,
@@ -67,6 +83,10 @@ body .app-container .page-content .summary-stat strong,
 body .app-container .page-content .price-text .amount {
   color: var(--theme-heading);
   transition: color 0.2s ease;
+}
+
+body .app-container .page-content .dashboard-page .welcome-header h1 {
+  color: #000000;
 }
 
 /* Glassmorphism Cards & Panels */

@@ -83,12 +83,8 @@
         <label class="upload-btn">
           <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
           <mat-icon>upload</mat-icon>
-          <span>Upload Photo</span>
+          <span>{{ profileForm.avatarUrl ? 'Change Photo' : 'Upload Photo' }}</span>
         </label>
-
-        <button type="button" class="remove-btn" *ngIf="profileForm.avatarUrl" (click)="removeAvatar()">
-          Remove
-        </button>
       </div>
     </div>
   </section>

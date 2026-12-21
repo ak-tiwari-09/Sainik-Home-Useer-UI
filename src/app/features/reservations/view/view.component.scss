@@ -81,6 +81,23 @@
 .modal-footer {
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel-booking-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: #fee2e2;
+  }
 }
 
 .primary-action-btn {

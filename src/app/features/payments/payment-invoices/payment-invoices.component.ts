@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ReservationService } from '../../../core/reservation.service';
 
 export type PaymentMethodType = 'upi' | 'visa' | 'netbanking' | 'wallet' | 'mastercard';
 
@@ -19,12 +20,25 @@ export interface PaymentTransaction {
   templateUrl: './payment-invoices.component.html',
   styleUrls: ['./payment-invoices.component.scss']
 })
-export class PaymentInvoicesComponent {
+export class PaymentInvoicesComponent implements OnInit {
   selectedRange: '3' | '6' | '12' | 'all' = '6';
   currentPage = 1;
   pageSize = 5;
   toastMessage = '';
   selectedTransaction: PaymentTransaction | null = null;
+
+  constructor(private readonly reservationService: ReservationService) {}
+
+  ngOnInit(): void {
+    const created = this.reservationService.getCreatedPayments();
+    if (created.length > 0) {
+      const existingIds = new Set(this.transactions.map((t) => t.bookingId));
+      const newOnes = created.filter((t) => !existingIds.has(t.bookingId));
+      if (newOnes.length > 0) {
+        this.transactions = [...newOnes, ...this.transactions];
+      }
+    }
+  }
 
   transactions: PaymentTransaction[] = [
     {

@@ -19,19 +19,29 @@
   z-index: 1;
   margin-bottom: 20px;
 
+  .header-eyebrow {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--theme-primary, #1b78f8);
+    margin-bottom: 4px;
+  }
+
   h1 {
     margin: 0;
-    font-size: 25px;
-    font-weight: 600;
-    color: #293e75;
+    font-size: 27px;
+    font-weight: 700;
+    color: #000000;
     letter-spacing: -0.02em;
-    font-family: var(--hd, "Crimson Pro", Georgia, serif);
+    font-family: var(--hd, 'IBM Plex Sans', sans-serif);
   }
 
   p {
     margin: 5px 0 0;
     font-size: 13.5px;
-    color: #1c3e6c;
+    color: #64748b;
   }
 }
 
@@ -68,6 +78,12 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+
+  mat-icon {
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .stat-content {
@@ -234,32 +250,37 @@
 .upcoming-actions {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 14px;
-  min-width: 164px;
+  align-items: flex-end;
+  gap: 10px;
 }
 
 .confirmed-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  padding: 9px 18px;
+  gap: 7px;
+  padding: 6px 14px;
   border-radius: 999px;
   background-color: #dcfce7;
   color: #15803d;
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
 
   .check-circle {
-    width: 22px;
-    height: 22px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
     background-color: #16a34a;
     color: #ffffff;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
+    mat-icon {
+      font-size: 13px;
+      width: 13px;
+      height: 13px;
+    }
   }
 }
 
@@ -267,12 +288,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 11px 20px;
-  border-radius: 9px;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 8px;
   background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
   color: #ffffff;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 600;
   box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
   transition: transform 0.15s ease, box-shadow 0.15s ease;

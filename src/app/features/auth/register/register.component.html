@@ -1,0 +1,178 @@
+<div class="register-page">
+  <div class="register-card">
+    <!-- Left Navy Brand Panel -->
+    <div class="register-brand-panel">
+      <a routerLink="/" class="back-home-link">&larr; Back to Home</a>
+
+      <div class="brand-block">
+        <div class="brand-badge">SW</div>
+        <h1>Sainik Welfare</h1>
+        <p>Room Reservation Portal</p>
+      </div>
+
+      <div class="brand-copy">
+        <h2>Create Your Account</h2>
+        <p>
+          Register as a Sainik Welfare member to search available guest house
+          rooms, create bookings, and manage your reservations online.
+        </p>
+      </div>
+
+      <div class="brand-footer">
+        Already registered?
+        <a routerLink="/login">Sign in here &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Right Registration Form -->
+    <div class="register-form-panel">
+      <div class="form-header">
+        <h2>User Registration</h2>
+        <p>Enter your personal and account details below</p>
+      </div>
+
+      <form class="register-form" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="regFirstName">First Name *</label>
+            <input
+              id="regFirstName"
+              type="text"
+              name="firstName"
+              [(ngModel)]="form.firstName"
+              [disabled]="isSubmitting"
+              placeholder="Enter first name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regLastName">Last Name *</label>
+            <input
+              id="regLastName"
+              type="text"
+              name="lastName"
+              [(ngModel)]="form.lastName"
+              [disabled]="isSubmitting"
+              placeholder="Enter last name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regUserName">Username *</label>
+            <input
+              id="regUserName"
+              type="text"
+              name="userName"
+              [(ngModel)]="form.userName"
+              [disabled]="isSubmitting"
+              placeholder="Choose a username"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regEmail">Email Address *</label>
+            <input
+              id="regEmail"
+              type="email"
+              name="email"
+              [(ngModel)]="form.email"
+              [disabled]="isSubmitting"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regPhone">Phone Number *</label>
+            <input
+              id="regPhone"
+              type="text"
+              name="phoneNumber"
+              [(ngModel)]="form.phoneNumber"
+              [disabled]="isSubmitting"
+              placeholder="+91 98765 43210"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regGender">Gender *</label>
+            <select id="regGender" name="gender" [(ngModel)]="form.gender" [disabled]="isSubmitting">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="regDob">Date of Birth *</label>
+            <input
+              id="regDob"
+              type="date"
+              name="dob"
+              [(ngModel)]="form.dob"
+              [disabled]="isSubmitting"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">Password *</label>
+            <div class="password-wrap">
+              <input
+                id="regPassword"
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="form.password"
+                [disabled]="isSubmitting"
+                placeholder="Min. 6 characters"
+                required
+              />
+              <button type="button" class="toggle-pw-btn" (click)="showPassword = !showPassword">
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="regImage">Profile Image (Optional)</label>
+            <input
+              id="regImage"
+              type="file"
+              accept="image/*"
+              [disabled]="isSubmitting"
+              (change)="onPhotoSelected($event)"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regRemarks">Remarks (Optional)</label>
+            <input
+              id="regRemarks"
+              type="text"
+              name="remarks"
+              [(ngModel)]="form.remarks"
+              [disabled]="isSubmitting"
+              placeholder="Service / branch remarks"
+            />
+          </div>
+        </div>
+
+        <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <div class="success-box" *ngIf="successMessage">
+          <span>{{ successMessage }}</span>
+          <button type="button" class="go-login-btn" (click)="goToLogin()">Go to Login &rarr;</button>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,4 +1,4 @@
-import { Component, NgZone } from '@angular/core';
+import { Component, NgZone, OnInit } from '@angular/core';
 import { AppTheme, ThemeService } from '../../core/theme.service';
 
 interface FaqItem {
@@ -12,7 +12,9 @@ interface FaqItem {
   templateUrl: './site-settings.component.html',
   styleUrls: ['./site-settings.component.scss']
 })
-export class SiteSettingsComponent {
+export class SiteSettingsComponent implements OnInit {
+  private readonly avatarStorageKey = 'profileAvatar';
+  private readonly profileStorageKey = 'profileDetails';
   profileForm = {
     name: 'Pratiksha M',
     email: 'pratiksha456@gmail.com',
@@ -67,9 +69,30 @@ export class SiteSettingsComponent {
     public themeService: ThemeService,
     private ngZone: NgZone
   ) {
-    const savedAvatar = localStorage.getItem('profileAvatar');
+    this.loadSavedProfile();
+  }
+
+  ngOnInit(): void {
+    this.loadSavedProfile();
+  }
+
+  private loadSavedProfile(): void {
+    const savedAvatar = localStorage.getItem(this.avatarStorageKey);
     if (savedAvatar && !savedAvatar.endsWith('profile-avatar.svg')) {
       this.profileForm.avatarUrl = savedAvatar;
+    }
+
+    const savedDetails = localStorage.getItem(this.profileStorageKey);
+    if (savedDetails) {
+      try {
+        const parsed = JSON.parse(savedDetails) as Partial<typeof this.profileForm>;
+        this.profileForm.name = parsed.name || this.profileForm.name;
+        this.profileForm.email = parsed.email || this.profileForm.email;
+        this.profileForm.phone = parsed.phone || this.profileForm.phone;
+        this.profileForm.location = parsed.location || this.profileForm.location;
+      } catch {
+        // Ignore malformed saved profile JSON
+      }
     }
   }
 
@@ -94,14 +117,10 @@ export class SiteSettingsComponent {
         return;
       }
 
-      this.resizeImage(rawDataUrl, 320, (finalUrl) => {
+      this.resizeImage(rawDataUrl, 240, 0.82, (finalUrl) => {
         this.ngZone.run(() => {
           this.profileForm.avatarUrl = finalUrl;
-          try {
-            localStorage.setItem('profileAvatar', finalUrl);
-          } catch {
-            // Ignore storage quota errors
-          }
+          this.persistAvatar(finalUrl, rawDataUrl);
           this.errorMessage = '';
           this.toastMessage = 'Profile photo updated.';
         });
@@ -111,13 +130,22 @@ export class SiteSettingsComponent {
     input.value = '';
   }
 
-  removeAvatar(): void {
-    this.profileForm.avatarUrl = '';
-    localStorage.removeItem('profileAvatar');
-    this.toastMessage = 'Profile photo removed.';
+  private persistAvatar(primaryUrl: string, rawDataUrl: string): void {
+    try {
+      localStorage.setItem(this.avatarStorageKey, primaryUrl);
+    } catch {
+      this.resizeImage(rawDataUrl, 150, 0.7, (compactUrl) => {
+        try {
+          localStorage.setItem(this.avatarStorageKey, compactUrl);
+          this.profileForm.avatarUrl = compactUrl;
+        } catch {
+          // Storage quota exceeded even for compact image
+        }
+      });
+    }
   }
 
-  private resizeImage(dataUrl: string, maxSize: number, done: (url: string) => void): void {
+  private resizeImage(dataUrl: string, maxSize: number, quality: number, done: (url: string) => void): void {
     const img = new Image();
     img.onload = () => {
       const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
@@ -130,7 +158,7 @@ export class SiteSettingsComponent {
         return;
       }
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      done(canvas.toDataURL('image/jpeg', 0.85));
+      done(canvas.toDataURL('image/jpeg', quality));
     };
     img.onerror = () => done(dataUrl);
     img.src = dataUrl;
@@ -178,6 +206,23 @@ export class SiteSettingsComponent {
       this.passwordForm.oldPassword = '';
       this.passwordForm.newPassword = '';
       this.passwordForm.confirmPassword = '';
+    }
+
+    try {
+      localStorage.setItem(
+        this.profileStorageKey,
+        JSON.stringify({
+          name: this.profileForm.name,
+          email: this.profileForm.email,
+          phone: this.profileForm.phone,
+          location: this.profileForm.location
+        })
+      );
+      if (this.profileForm.avatarUrl) {
+        localStorage.setItem(this.avatarStorageKey, this.profileForm.avatarUrl);
+      }
+    } catch {
+      // Ignore storage quota errors
     }
 
     this.toastMessage = 'Settings saved successfully.';

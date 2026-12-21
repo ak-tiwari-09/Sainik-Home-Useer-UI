@@ -169,15 +169,6 @@
           View
         </button>
 
-        <button
-          *ngIf="item.status === 'Upcoming'"
-          type="button"
-          class="cancel-action-btn"
-          (click)="cancelBooking(item)">
-          <span>&times;</span>
-          Cancel Booking
-        </button>
-
       </div>
 
     </article>
@@ -240,7 +231,16 @@
   <app-view
     *ngIf="selectedReservation"
     [reservation]="selectedReservation"
-    (close)="closeDetails()">
+    (close)="closeDetails()"
+    (cancelRequested)="cancelBooking($event)">
   </app-view>
+
+  <!-- Cancel Booking Confirmation Popup -->
+  <app-cancel-booking
+    *ngIf="bookingToCancel"
+    [reservation]="bookingToCancel"
+    (close)="closeCancelModal()"
+    (cancelled)="onBookingCancelled($event)">
+  </app-cancel-booking>
 
 </div>

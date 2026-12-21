@@ -23,6 +23,7 @@ export class SidebarComponent implements OnInit {
   @Input() collapsed = false;
   @Input() mobileOpen = false;
   @Output() navigated = new EventEmitter<void>();
+  @Output() logoutRequested = new EventEmitter<void>();
 
   logoSrc = 'assets/images/sainik logo-1.png';
 
@@ -99,5 +100,10 @@ export class SidebarComponent implements OnInit {
 
   onNavClick(): void {
     this.navigated.emit();
+  }
+
+  logout(): void {
+    this.navigated.emit();
+    this.logoutRequested.emit();
   }
 }

@@ -1,6 +1,4 @@
 import { Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -8,11 +6,17 @@ import { AuthService } from '../../core/auth.service';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+[x: string]: any;
   @Output() toggleSidebar = new EventEmitter<void>();
+  @Output() logoutRequested = new EventEmitter<void>();
 
   userName = 'Rahul';
   currentTime = '';
   private timerId: ReturnType<typeof setInterval> | null = null;
+
+  get userInitials(): string {
+    return this.userName.slice(0, 2).toUpperCase();
+  }
 
   showNotifications = false;
   showProfileMenu = false;
@@ -30,11 +34,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   ];
 
-  constructor(
-    private elementRef: ElementRef,
-    private authService: AuthService,
-    private router: Router
-  ) {}
+  constructor(private elementRef: ElementRef) {}
 
   ngOnInit(): void {
     this.updateTime();
@@ -79,8 +79,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   logout(): void {
     this.closeMenus();
-    this.authService.logout();
-    this.router.navigate(['/']);
+    this.logoutRequested.emit();
   }
 
   @HostListener('document:click', ['$event'])

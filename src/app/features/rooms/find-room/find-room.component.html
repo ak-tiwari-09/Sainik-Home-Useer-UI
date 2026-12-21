@@ -39,16 +39,34 @@
   <section class="search-bar-card">
 
     <div class="filter-item">
-      <!-- <span class="field-icon">📍</span> -->
+      <mat-icon class="location-icon">public</mat-icon>
+      <div class="field-body">
+        <span class="field-label">State</span>
+
+        <select #stateSelect
+          [value]="selectedStateId"
+          (change)="onStateChange(stateSelect.value)">
+          <option value="all">All States</option>
+          <option *ngFor="let st of states" [value]="st.stateId">
+            {{ st.stateName }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="filter-item">
       <mat-icon class="location-icon">location_on</mat-icon>
       <div class="field-body">
-        <span class="field-label">Location</span>
+        <span class="field-label">City</span>
 
-        <select #locSelect
-          [value]="selectedLocation"
-          (change)="onLocationChange(locSelect.value)">
-          <option *ngFor="let loc of locations" [value]="loc">
-            {{ loc }}
+        <select #citySelect
+          [value]="selectedCityName"
+          (change)="onCityChange(citySelect.value)">
+          <option value="All Cities">All Cities</option>
+          <option *ngFor="let city of filteredCities" [value]="city.cityName">
+            {{ city.cityName }}
           </option>
         </select>
       </div>
@@ -156,93 +174,50 @@
   </div>
 
 <!-- Room Cards -->
-<section class="rooms-grid">
-
-  <!-- Standard Room -->
-  <article class="room-card">
+<section class="rooms-grid" *ngIf="filteredRooms.length > 0; else emptyRooms">
+  <article class="room-card" *ngFor="let room of filteredRooms">
     <div class="room-image-box">
-      <img src="assets/images/Hotel-room.png" alt="Standard Room">
-      <span class="available-badge">
+      <img [src]="room.imageUrl" [alt]="room.title">
+      <span class="available-badge" *ngIf="room.available">
         <span class="badge-check">✓</span>
         Available
       </span>
     </div>
 
     <div class="room-card-body">
-      <h3>Standard Room</h3>
+      <h3>{{ room.title }}</h3>
+      <div class="room-location-sub">{{ room.branch }}, {{ room.state }}</div>
 
       <div class="amenities-row">
-        <span class="amenity">🛏 2 Guests</span>
-        <span class="amenity">📶 Free WiFi</span>
-        <span class="amenity">❄ AC</span>
+        <span class="amenity">🛏 {{ room.guests }} Guests</span>
+        <span class="amenity">📶 {{ room.wifiLabel }}</span>
+        <span class="amenity">❄ {{ room.acLabel }}</span>
       </div>
 
       <div class="card-footer">
         <div class="price-text">
-          <span class="amount">₹ 2,000</span>
+          <span class="amount">₹ {{ room.pricePerNight | number }}</span>
           <span class="unit"> / night</span>
         </div>
-        <button type="button" class="book-now-btn">Book Now →</button>
+        <button type="button" class="book-now-btn" (click)="openBookModal(room)">Book Now →</button>
       </div>
     </div>
   </article>
-
-  <!-- Deluxe Room -->
-  <article class="room-card">
-    <div class="room-image-box">
-      <img src="assets/images/room-3.png" alt="Deluxe Room">
-      <span class="available-badge">
-        <span class="badge-check">✓</span>
-        Available
-      </span>
-    </div>
-
-    <div class="room-card-body">
-      <h3>Deluxe Room</h3>
-
-      <div class="amenities-row">
-        <span class="amenity">🛏 2 Guests</span>
-        <span class="amenity">📶 Free WiFi</span>
-        <span class="amenity">❄ AC</span>
-      </div>
-
-      <div class="card-footer">
-        <div class="price-text">
-          <span class="amount">₹ 3,000</span>
-          <span class="unit"> / night</span>
-        </div>
-        <button type="button" class="book-now-btn">Book Now →</button>
-      </div>
-    </div>
-  </article>
-
-  <!-- Family Room -->
-  <article class="room-card">
-    <div class="room-image-box">
-      <img src="assets/images/room-1.png" alt="Family Room">
-      <span class="available-badge">
-        <span class="badge-check">✓</span>
-        Available
-      </span>
-    </div>
-
-    <div class="room-card-body">
-      <h3>Family Room</h3>
-
-      <div class="amenities-row">
-        <span class="amenity">🛏 4 Guests</span>
-        <span class="amenity">📶 Free WiFi</span>
-        <span class="amenity">❄ AC</span>
-      </div>
-
-      <div class="card-footer">
-        <div class="price-text">
-          <span class="amount">₹ 4,000</span>
-          <span class="unit"> / night</span>
-        </div>
-        <button type="button" class="book-now-btn">Book Now →</button>
-      </div>
-    </div>
-  </article>
-
 </section>
+
+<ng-template #emptyRooms>
+  <div class="empty-rooms-card">
+    <p>No rooms match your selected city, local area, or guest filter.</p>
+  </div>
+</ng-template>
+
+<!-- Book Room Flow Popup -->
+<app-book-room
+  *ngIf="selectedRoomForBooking"
+  [room]="selectedRoomForBooking"
+  [checkInDate]="checkInDate"
+  [checkOutDate]="checkOutDate"
+  [guests]="selectedGuests"
+  (close)="closeBookModal()"
+  (booked)="onRoomBooked($event)">
+</app-book-room>

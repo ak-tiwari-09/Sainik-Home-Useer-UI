@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { ReservationService } from '../../../core/reservation.service';
 
 export type ReservationTab = 'upcoming' | 'past' | 'cancelled';
 export type ReservationStatus = 'Upcoming' | 'Completed' | 'Cancelled';
@@ -23,12 +24,13 @@ export interface ReservationItem {
   templateUrl: './my-reservations.component.html',
   styleUrls: ['./my-reservations.component.scss']
 })
-export class MyReservationsComponent {
+export class MyReservationsComponent implements OnInit {
   activeTab: ReservationTab = 'upcoming';
   currentPage = 1;
   pageSize = 2;
   toastMessage = '';
   selectedReservation: ReservationItem | null = null;
+  bookingToCancel: ReservationItem | null = null;
 
   reservations: ReservationItem[] = [
     {
@@ -111,7 +113,21 @@ export class MyReservationsComponent {
     }
   ];
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private reservationService: ReservationService
+  ) {}
+
+  ngOnInit(): void {
+    const created = this.reservationService.getCreatedReservations();
+    if (created.length > 0) {
+      const existingIds = new Set(this.reservations.map((r) => r.bookingId));
+      const newOnes = created.filter((r) => !existingIds.has(r.bookingId));
+      if (newOnes.length > 0) {
+        this.reservations = [...newOnes, ...this.reservations];
+      }
+    }
+  }
 
   get upcomingCount(): number {
     return this.reservations.filter((r) => r.tab === 'upcoming').length;
@@ -182,9 +198,16 @@ export class MyReservationsComponent {
   }
 
   cancelBooking(item: ReservationItem): void {
-    item.status = 'Cancelled';
-    item.tab = 'cancelled';
-    this.toastMessage = `Reservation ${item.bookingId} has been cancelled.`;
+    this.selectedReservation = null;
+    this.bookingToCancel = item;
+  }
+
+  closeCancelModal(): void {
+    this.bookingToCancel = null;
+  }
+
+  onBookingCancelled(event: { reservation: ReservationItem; message: string }): void {
+    this.toastMessage = event.message;
     if (this.currentPage > this.totalPages) {
       this.currentPage = this.totalPages;
     }
