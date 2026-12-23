@@ -68,6 +68,33 @@ export interface CreateReservationResponse {
   payment: StoredPaymentTransaction;
 }
 
+export interface ApiBookingItem {
+  guestId: number;
+  bookingId: number;
+  bookingNumber: string;
+  guestName: string;
+  checkInDateTime: string;
+  checkOutDateTime: string;
+  totalAmount: number;
+  adults: number;
+  children: number;
+  bookingStatus: string;
+  isPrimary: boolean;
+}
+
+export interface BookingDetailsApiResponse {
+  bookingId: number;
+  bookingNumber: string;
+  roomType: string;
+  branch: string;
+  checkInDateTime: string;
+  checkOutDateTime: string;
+  nights: number;
+  guests: number;
+  totalAmount: number;
+  bookingStatus: string;
+}
+
 export interface StoredPaymentTransaction {
   date: string;
   bookingId: string;
@@ -100,10 +127,35 @@ export interface StoredReservation {
 export class ReservationService {
   private readonly apiUrl = '/api/reservations';
   private readonly createBookingUrl = 'https://sainikhmsapi.esdinfra.com/api/Location/CreateBooking';
+  private readonly upcomingBookingsUrl = 'https://sainikhmsapi.esdinfra.com/api/Location/bookings/GetAllupcoming';
+  private readonly completedBookingsUrl = 'https://sainikhmsapi.esdinfra.com/api/Location/bookings/GetAllcompleted';
   private createdReservations: StoredReservation[] = [];
   private createdPayments: StoredPaymentTransaction[] = [];
 
   constructor(private readonly http: HttpClient) {}
+
+
+  // Upcoming 
+  getUpcomingBookings(): Observable<ApiBookingItem[]> {
+    return this.http.get<ApiBookingItem[]>(this.upcomingBookingsUrl).pipe(
+      map((res) => (Array.isArray(res) ? res : [])),
+      catchError(() => of([]))
+    );
+  }
+
+  // Completed
+  getCompletedBookings(): Observable<ApiBookingItem[]> {
+    return this.http.get<ApiBookingItem[]>(this.completedBookingsUrl).pipe(
+      map((res) => (Array.isArray(res) ? res : [])),
+      catchError(() => of([]))
+    );
+  }
+
+  getBookingDetails(bookingId: number): Observable<BookingDetailsApiResponse | null> {
+    return this.http
+      .get<BookingDetailsApiResponse>(`https://sainikhmsapi.esdinfra.com/api/Location/bookings/${bookingId}/Bookingdetails`)
+      .pipe(catchError(() => of(null)));
+  }
 
   getCreatedReservations(): StoredReservation[] {
     return this.createdReservations;

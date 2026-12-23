@@ -132,8 +132,8 @@
         <select #guestSelect
           [value]="selectedGuests"
           (change)="onGuestsChange(guestSelect.value)">
-          <option *ngFor="let g of guestOptions" [value]="g">
-            {{ g }} {{ g === 1 ? 'Guest' : 'Guests' }}
+          <option *ngFor="let g of guestOptions" [value]="g.guestCount">
+            {{ g.displayName }}
           </option>
         </select>
       </div>
@@ -196,7 +196,7 @@
 
       <div class="amenities-row">
         <span class="amenity">🛏 {{ room.guests }} Guests</span>
-        <span class="amenity">📶 {{ room.wifiLabel }}</span>
+        <span class="amenity">  <mat-icon>wifi</mat-icon> {{ room.wifiLabel }}</span>
         <span class="amenity">❄ {{ room.acLabel }}</span>
       </div>
 

@@ -17,6 +17,11 @@ export interface CityItem {
   isActive: boolean;
 }
 
+export interface GuestCapacityOption {
+  guestCount: number;
+  displayName: string;
+}
+
 export interface RoomAvailabilityQuery {
   checkInDate?: string;
   checkOutDate?: string;
@@ -69,7 +74,22 @@ export class LocationService {
     { cityId: 5, cityName: 'Chennai', stateId: 5, stateName: 'Tamil Nadu', isActive: true }
   ];
 
+  private readonly fallbackGuestOptions: GuestCapacityOption[] = [
+    { guestCount: 1, displayName: '1 Guest' },
+    { guestCount: 2, displayName: '2 Guests' },
+    { guestCount: 3, displayName: '3 Guests' },
+    { guestCount: 4, displayName: '4 Guests' },
+    { guestCount: 5, displayName: '5 Guests' }
+  ];
+
   constructor(private readonly http: HttpClient) {}
+
+  getGuestCapacityOptions(): Observable<GuestCapacityOption[]> {
+    return this.http.get<GuestCapacityOption[]>(`${this.baseUrl}/guest-capacity-options`).pipe(
+      map((list) => (Array.isArray(list) && list.length > 0 ? list : this.fallbackGuestOptions)),
+      catchError(() => of(this.fallbackGuestOptions))
+    );
+  }
 
   getAllStates(): Observable<StateItem[]> {
     return this.http.get<StateItem[]>(`${this.baseUrl}/GetAllStates`).pipe(
@@ -100,7 +120,7 @@ export class LocationService {
       params = params.set('locationId', String(query.locationId));
     }
 
-    return this.http.get<unknown>(`${this.baseUrl}/availability`, { params }).pipe(
+    return this.http.get<unknown>(`${this.baseUrl}/availability/room-types`, { params }).pipe(
       map((res) => {
         const rawList = Array.isArray(res)
           ? res

@@ -90,9 +90,9 @@
           <span>{{ upcomingReservation.status }}</span>
         </div>
 
-        <a routerLink="/my-reservations" class="details-btn">
-          View Details &rarr;
-        </a>
+        <button type="button" class="details-btn" (click)="openBookingDetails(upcomingReservation.numericBookingId)">
+          {{ isLoadingDetails ? 'Loading...' : 'View Details →' }}
+        </button>
       </div>
     </div>
   </section>
@@ -179,4 +179,53 @@
       </div>
     </aside>
   </section>
+
+  <!-- Booking Details Popup -->
+  <div class="details-modal-backdrop" *ngIf="selectedBookingDetails">
+    <div class="details-modal-card" role="dialog" aria-modal="true" aria-labelledby="dashBookingTitle">
+      <div class="details-modal-header">
+        <h3 id="dashBookingTitle">Booking Details</h3>
+        <button type="button" class="details-close-btn" (click)="closeBookingDetails()" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="details-modal-body">
+        <div class="detail-row">
+          <span>Booking Number</span>
+          <strong>{{ selectedBookingDetails.bookingNumber }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Room Type</span>
+          <strong>{{ selectedBookingDetails.roomType }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Branch</span>
+          <strong>{{ selectedBookingDetails.branch }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Check-in</span>
+          <strong>{{ selectedBookingDetails.checkInDateTime | date:'mediumDate' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Check-out</span>
+          <strong>{{ selectedBookingDetails.checkOutDateTime | date:'mediumDate' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Nights / Guests</span>
+          <strong>{{ selectedBookingDetails.nights }} Nights &bull; {{ selectedBookingDetails.guests }} {{ selectedBookingDetails.guests === 1 ? 'Guest' : 'Guests' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Total Amount</span>
+          <strong>₹ {{ selectedBookingDetails.totalAmount | number }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Status</span>
+          <strong>{{ selectedBookingDetails.bookingStatus }}</strong>
+        </div>
+      </div>
+
+      <div class="details-modal-footer">
+        <button type="button" class="details-ok-btn" (click)="closeBookingDetails()">Close</button>
+      </div>
+    </div>
+  </div>
 </div>

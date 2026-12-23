@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AvailableRoomItem, CityItem, LocationService, StateItem } from '../../../core/location.service';
+import { AvailableRoomItem, CityItem, GuestCapacityOption, LocationService, StateItem } from '../../../core/location.service';
 
 export type RoomCard = AvailableRoomItem & { area?: string };
 
@@ -24,13 +24,23 @@ export class FindRoomComponent implements OnInit {
   allCities: CityItem[] = [];
   allRooms: RoomCard[] = [];
 
-  guestOptions = [1, 2, 3, 4];
+  guestOptions: GuestCapacityOption[] = [
+    { guestCount: 1, displayName: '1 Guest' },
+    { guestCount: 2, displayName: '2 Guests' },
+    { guestCount: 3, displayName: '3 Guests' },
+    { guestCount: 4, displayName: '4 Guests' },
+    { guestCount: 5, displayName: '5 Guests' }
+  ];
 
   constructor(private readonly locationService: LocationService) {}
 
   ngOnInit(): void {
     this.locationService.getAllStates().subscribe((states) => {
       this.states = states;
+    });
+
+    this.locationService.getGuestCapacityOptions().subscribe((options) => {
+      this.guestOptions = options;
     });
 
     this.locationService.getAllCities().subscribe((cities) => {

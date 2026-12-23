@@ -1,6 +1,6 @@
 
 import { Component, OnInit } from '@angular/core';
-import { CityItem, LocationService, StateItem } from '../../core/location.service';
+import { CityItem, GuestCapacityOption, LocationService, StateItem } from '../../core/location.service';
 
 interface Room {
   name: string;
@@ -19,6 +19,7 @@ interface Room {
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+[x: string]: any;
 
   today = new Date().toISOString().split('T')[0];
 
@@ -27,6 +28,13 @@ export class HomeComponent implements OnInit {
   searchError = '';
   states: StateItem[] = [];
   cities: CityItem[] = [];
+  guestOptions: GuestCapacityOption[] = [
+    { guestCount: 1, displayName: '1 Guest' },
+    { guestCount: 2, displayName: '2 Guests' },
+    { guestCount: 3, displayName: '3 Guests' },
+    { guestCount: 4, displayName: '4 Guests' },
+    { guestCount: 5, displayName: '5 Guests' }
+  ];
 
   search = {
     stateId: '',
@@ -44,6 +52,10 @@ export class HomeComponent implements OnInit {
 
     this.locationService.getAllCities().subscribe((cities) => {
       this.cities = cities;
+    });
+
+    this.locationService.getGuestCapacityOptions().subscribe((options) => {
+      this.guestOptions = options;
     });
   }
 

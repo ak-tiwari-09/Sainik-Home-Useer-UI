@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { forkJoin } from 'rxjs';
+import { ApiBookingItem, BookingDetailsApiResponse, ReservationService } from '../../core/reservation.service';
 
 export interface StatCard {
   value: string;
@@ -20,17 +22,18 @@ export interface ReservationRow {
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss']
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
   userName = 'Rahul';
 
   statCards: StatCard[] = [
-    { value: '12', label: 'Total Bookings', theme: 'blue' },
-    { value: '1', label: 'Upcoming', theme: 'green' },
-    { value: '10', label: 'Completed', theme: 'indigo' },
+    { value: '0', label: 'Total Bookings', theme: 'blue' },
+    { value: '0', label: 'Upcoming', theme: 'green' },
+    { value: '0', label: 'Completed', theme: 'indigo' },
     { value: '250', label: 'Reward Points', theme: 'amber' }
   ];
 
   upcomingReservation = {
+    numericBookingId: 1,
     branch: 'Bengaluru Branch',
     roomType: 'Deluxe Room',
     checkIn: 'Dec 05, 2026',
@@ -40,46 +43,119 @@ export class DashboardComponent {
     imageUrl: 'assets/images/deluxe-room.jpg'
   };
 
-  recentReservations: ReservationRow[] = [
-    {
-      bookingId: 'BW20260045',
-      location: 'Bengaluru',
-      roomType: 'Deluxe Room',
-      dateRange: 'Dec 05 - 07, 2026',
-      amount: '₹4,500',
-      status: 'Confirmed'
-    },
-    {
-      bookingId: 'BW20260044',
-      location: 'Delhi',
-      roomType: 'Standard Room',
-      dateRange: 'Nov 20 - 22, 2026',
-      amount: '₹3,000',
-      status: 'Completed'
-    },
-    {
-      bookingId: 'BW20260043',
-      location: 'Mumbai',
-      roomType: 'Premium Room',
-      dateRange: 'Nov 15 - 17, 2026',
-      amount: '₹5,500',
-      status: 'Completed'
-    },
-    {
-      bookingId: 'BW20260042',
-      location: 'Chennai',
-      roomType: 'Standard Room',
-      dateRange: 'Nov 10 - 12, 2026',
-      amount: '₹3,000',
-      status: 'Cancelled'
-    },
-    {
-      bookingId: 'BW20260041',
-      location: 'Bengaluru',
-      roomType: 'Deluxe Room',
-      dateRange: 'Nov 05 - 07, 2026',
-      amount: '₹4,500',
-      status: 'Confirmed'
+  recentReservations: ReservationRow[] = [];
+  selectedBookingDetails: BookingDetailsApiResponse | null = null;
+  isLoadingDetails = false;
+
+  constructor(private readonly reservationService: ReservationService) {}
+
+  ngOnInit(): void {
+    forkJoin({
+      upcoming: this.reservationService.getUpcomingBookings(),
+      completed: this.reservationService.getCompletedBookings()
+    }).subscribe(({ upcoming, completed }) => {
+      const total = upcoming.length + completed.length;
+
+      this.statCards = [
+        { value: String(total), label: 'Total Bookings', theme: 'blue' },
+        { value: String(upcoming.length), label: 'Upcoming', theme: 'green' },
+        { value: String(completed.length), label: 'Completed', theme: 'indigo' },
+        { value: '250', label: 'Reward Points', theme: 'amber' }
+      ];
+
+      if (upcoming.length > 0) {
+        const first = upcoming[0];
+        this.upcomingReservation = {
+          numericBookingId: first.bookingId,
+          branch: first.guestName || 'Sainik Welfare Guest House',
+          roomType: `${first.adults} Adults${first.children ? `, ${first.children} Children` : ''}`,
+          checkIn: this.formatDate(first.checkInDateTime),
+          checkOut: this.formatDate(first.checkOutDateTime),
+          bookingId: first.bookingNumber || String(first.bookingId),
+          status: first.bookingStatus || 'Confirmed',
+          imageUrl: 'assets/images/deluxe-room.jpg'
+        };
+
+        this.reservationService.getBookingDetails(first.bookingId).subscribe((details) => {
+          if (details) {
+            this.upcomingReservation = {
+              ...this.upcomingReservation,
+              branch: details.branch || this.upcomingReservation.branch,
+              roomType: details.roomType || this.upcomingReservation.roomType,
+              checkIn: this.formatDate(details.checkInDateTime),
+              checkOut: this.formatDate(details.checkOutDateTime),
+              bookingId: details.bookingNumber || this.upcomingReservation.bookingId,
+              status: details.bookingStatus || this.upcomingReservation.status
+            };
+          }
+        });
+      }
+
+      this.recentReservations = [...upcoming, ...completed].map((b) => this.mapApiBookingToRow(b));
+    });
+  }
+
+  openBookingDetails(bookingId: number): void {
+    this.isLoadingDetails = true;
+    this.reservationService.getBookingDetails(bookingId).subscribe((details) => {
+      this.isLoadingDetails = false;
+      if (details) {
+        this.selectedBookingDetails = details;
+      } else {
+        this.selectedBookingDetails = {
+          bookingId,
+          bookingNumber: this.upcomingReservation.bookingId,
+          roomType: this.upcomingReservation.roomType,
+          branch: this.upcomingReservation.branch,
+          checkInDateTime: this.upcomingReservation.checkIn,
+          checkOutDateTime: this.upcomingReservation.checkOut,
+          nights: 2,
+          guests: 1,
+          totalAmount: 4480,
+          bookingStatus: this.upcomingReservation.status
+        };
+      }
+    });
+  }
+
+  closeBookingDetails(): void {
+    this.selectedBookingDetails = null;
+  }
+
+  private mapApiBookingToRow(b: ApiBookingItem): ReservationRow {
+    return {
+      bookingId: b.bookingNumber || String(b.bookingId),
+      location: b.guestName || 'Sainik Welfare',
+      roomType: `${b.adults} Adults${b.children ? `, ${b.children} Children` : ''}`,
+      dateRange: `${this.formatDate(b.checkInDateTime)} - ${this.formatDate(b.checkOutDateTime)}`,
+      amount: `₹${(b.totalAmount || 0).toLocaleString('en-IN')}`,
+      status: this.normalizeStatus(b.bookingStatus)
+    };
+  }
+
+  private normalizeStatus(raw: string): 'Confirmed' | 'Completed' | 'Cancelled' {
+    const s = (raw || '').toLowerCase();
+    if (s.includes('cancel')) {
+      return 'Cancelled';
     }
-  ];
+    if (s.includes('check') || s.includes('complete')) {
+      return 'Completed';
+    }
+    return 'Confirmed';
+  }
+
+  private formatDate(iso: string): string {
+    if (!iso) {
+      return '';
+    }
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) {
+      return iso;
+    }
+    return d.toLocaleDateString('en-US', {
+      month: 'short',
+      day: '2-digit',
+      year: 'numeric'
+    });
+  }
 }
