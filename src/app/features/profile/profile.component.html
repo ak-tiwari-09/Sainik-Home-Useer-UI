@@ -62,6 +62,16 @@
           <input type="file" accept="image/*" (change)="onAvatarSelected($event)" hidden />
           <mat-icon>photo_camera</mat-icon>
         </label>
+
+        <button
+          *ngIf="profile.avatarUrl"
+          type="button"
+          class="remove-avatar-btn"
+          title="Remove profile photo"
+          aria-label="Remove profile photo"
+          (click)="removeAvatar()">
+          <mat-icon>delete</mat-icon>
+        </button>
       </div>
 
       <div class="profile-details">

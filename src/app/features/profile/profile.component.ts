@@ -1,4 +1,4 @@
-import { Component, NgZone } from '@angular/core';
+import { Component, NgZone, OnInit } from '@angular/core';
 import { ProfileEditPayload } from './edit/edit.component';
 
 @Component({
@@ -6,7 +6,8 @@ import { ProfileEditPayload } from './edit/edit.component';
   templateUrl: './profile.component.html',
   styleUrls: ['./profile.component.scss']
 })
-export class ProfileComponent {
+export class ProfileComponent implements OnInit {
+  private readonly avatarStorageKey = 'profileAvatar';
   profile = {
     name: 'Pratiksha M',
     role: 'Registered User',
@@ -35,13 +36,20 @@ export class ProfileComponent {
   //     this.profile.avatarUrl = savedAvatar;
   //   }
   // }
-constructor(private ngZone: NgZone) {
-  const savedAvatar = localStorage.getItem('profileAvatar');
-
-  if (savedAvatar) {
-    this.profile.avatarUrl = savedAvatar;
+  constructor(private ngZone: NgZone) {
+    this.loadSavedAvatar();
   }
-}
+
+  ngOnInit(): void {
+    this.loadSavedAvatar();
+  }
+
+  private loadSavedAvatar(): void {
+    const savedAvatar = localStorage.getItem(this.avatarStorageKey);
+    if (savedAvatar && !savedAvatar.endsWith('profile-avatar.svg')) {
+      this.profile.avatarUrl = savedAvatar;
+    }
+  }
 
   onAvatarSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
@@ -64,19 +72,10 @@ constructor(private ngZone: NgZone) {
         return;
       }
 
-      this.resizeImage(rawDataUrl, 320, (finalUrl) => {
+      this.resizeImage(rawDataUrl, 240, 0.82, (finalUrl) => {
         this.ngZone.run(() => {
           this.profile.avatarUrl = finalUrl;
-           try {
-          // Save new image first
-          localStorage.setItem('profileAvatar', finalUrl);
-       // Update displayed image only after saving
-          this.profile.avatarUrl = finalUrl;
-
-          this.toastMessage = 'Profile photo updated.';
-          } catch {
-            // Ignore storage quota errors while keeping in-memory preview
-          }
+          this.persistAvatar(finalUrl, rawDataUrl);
           this.toastMessage = 'Profile photo updated.';
         });
       });
@@ -86,7 +85,28 @@ constructor(private ngZone: NgZone) {
     input.value = '';
   }
 
-  private resizeImage(dataUrl: string, maxSize: number, done: (url: string) => void): void {
+  removeAvatar(): void {
+    this.profile.avatarUrl = '';
+    localStorage.removeItem(this.avatarStorageKey);
+    this.toastMessage = 'Profile photo removed.';
+  }
+
+  private persistAvatar(primaryUrl: string, rawDataUrl: string): void {
+    try {
+      localStorage.setItem(this.avatarStorageKey, primaryUrl);
+    } catch {
+      this.resizeImage(rawDataUrl, 150, 0.7, (compactUrl) => {
+        try {
+          localStorage.setItem(this.avatarStorageKey, compactUrl);
+          this.profile.avatarUrl = compactUrl;
+        } catch {
+          // Storage quota exceeded even for compact image
+        }
+      });
+    }
+  }
+
+  private resizeImage(dataUrl: string, maxSize: number, quality: number, done: (url: string) => void): void {
     const img = new Image();
     img.onload = () => {
       const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
@@ -99,7 +119,7 @@ constructor(private ngZone: NgZone) {
         return;
       }
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      done(canvas.toDataURL('image/jpeg', 0.85));
+      done(canvas.toDataURL('image/jpeg', quality));
     };
     img.onerror = () => done(dataUrl);
     img.src = dataUrl;
