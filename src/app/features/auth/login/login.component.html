@@ -23,36 +23,30 @@
     <div class="login-form-panel">
       <div class="form-header">
         <h2>User Login</h2>
-        <p>Enter your credentials to access your dashboard</p>
-      </div>
-
-      <div class="demo-box">
-        <div>
-          <span class="demo-title">Demo Credentials</span>
-          <div class="demo-creds">
-            Email: <strong>rahul&#64;sainikwelfare.com</strong> &bull; Password: <strong>123456</strong>
-          </div>
-        </div>
-        <button type="button" class="demo-fill-btn" (click)="fillDemoCredentials()">
-          Use Demo
-        </button>
+        <p>Enter your phone number and password to access your dashboard</p>
       </div>
 
       <form class="login-form" (ngSubmit)="onSubmit()">
         <div class="field-group">
-          <label for="loginEmail">Email or Username</label>
+          <label for="loginEmail">Phone Number / Username</label>
           <input
             id="loginEmail"
             type="text"
             name="email"
             [(ngModel)]="email"
-            placeholder="rahul@sainikwelfare.com"
+            [disabled]="isSubmitting"
+            placeholder="Enter phone number or username"
             autocomplete="username"
           />
         </div>
 
         <div class="field-group">
-          <label for="loginPassword">Password</label>
+          <div class="label-row">
+            <label for="loginPassword">Password</label>
+            <button type="button" class="forgot-link" (click)="openResetModal()">
+              Forgot Password?
+            </button>
+          </div>
           <div class="password-wrap">
             <input
               id="loginPassword"
@@ -74,13 +68,106 @@
 
         <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
 
-        <button type="submit" class="submit-btn">Login to Dashboard &rarr;</button>
+        <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Logging in...' : 'Login to Dashboard →' }}
+        </button>
 
         <div class="register-link-row">
           Don't have an account?
           <a routerLink="/register">Create Account</a>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Reset Password Popup -->
+  <div class="reset-backdrop" *ngIf="isResetOpen">
+    <div class="reset-card" role="dialog" aria-modal="true" aria-labelledby="resetPwTitle">
+      <button
+        type="button"
+        class="reset-close-btn"
+        [disabled]="isResetting"
+        (click)="closeResetModal()"
+        aria-label="Close">
+        &times;
+      </button>
+
+      <div class="reset-header">
+        <span class="reset-eyebrow">ACCOUNT RECOVERY</span>
+        <h3 id="resetPwTitle">Reset Password</h3>
+        <p>Enter your phone number or username and choose a new password.</p>
+      </div>
+
+      <form class="reset-form" (ngSubmit)="onResetPasswordSubmit()" *ngIf="!resetSuccess; else resetSuccessTpl">
+        <div class="field-group">
+          <label for="resetUsername">Phone Number / Username *</label>
+          <input
+            id="resetUsername"
+            type="text"
+            name="resetUsername"
+            [(ngModel)]="resetForm.username"
+            [disabled]="isResetting"
+            placeholder="Enter phone number or username"
+            required
+          />
+        </div>
+
+        <div class="field-group">
+          <label for="resetNewPw">New Password *</label>
+          <div class="password-wrap">
+            <input
+              id="resetNewPw"
+              [type]="showResetNewPassword ? 'text' : 'password'"
+              name="resetNewPassword"
+              [(ngModel)]="resetForm.newPassword"
+              [disabled]="isResetting"
+              placeholder="Min. 6 characters"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" (click)="showResetNewPassword = !showResetNewPassword">
+              {{ showResetNewPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="resetConfirmPw">Confirm Password *</label>
+          <div class="password-wrap">
+            <input
+              id="resetConfirmPw"
+              [type]="showResetConfirmPassword ? 'text' : 'password'"
+              name="resetConfirmPassword"
+              [(ngModel)]="resetForm.confirmPassword"
+              [disabled]="isResetting"
+              placeholder="Re-enter new password"
+              required
+            />
+            <button type="button" class="toggle-pw-btn" (click)="showResetConfirmPassword = !showResetConfirmPassword">
+              {{ showResetConfirmPassword ? 'Hide' : 'Show' }}
+            </button>
+          </div>
+        </div>
+
+        <p class="error-text" *ngIf="resetError">{{ resetError }}</p>
+
+        <div class="reset-actions">
+          <button type="button" class="reset-cancel-btn" [disabled]="isResetting" (click)="closeResetModal()">
+            Cancel
+          </button>
+          <button type="submit" class="reset-submit-btn" [disabled]="isResetting">
+            {{ isResetting ? 'Resetting...' : 'Reset Password' }}
+          </button>
+        </div>
+      </form>
+
+      <ng-template #resetSuccessTpl>
+        <div class="reset-success-box">
+          <p>{{ resetSuccess }}</p>
+          <button type="button" class="reset-submit-btn" (click)="closeResetModal()">
+            Back to Login
+          </button>
+        </div>
+      </ng-template>
     </div>
   </div>
 </div>

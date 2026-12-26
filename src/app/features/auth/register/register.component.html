@@ -27,7 +27,7 @@
     <!-- Right Registration Form -->
     <div class="register-form-panel">
       <div class="form-header">
-        <h2>User Registration</h2>
+        <h2>Create Account</h2>
         <p>Enter your personal and account details below</p>
       </div>
 
@@ -38,8 +38,8 @@
             <input
               id="regFirstName"
               type="text"
-              name="firstName"
-              [(ngModel)]="form.firstName"
+              name="firstname"
+              [(ngModel)]="form.firstname"
               [disabled]="isSubmitting"
               placeholder="Enter first name"
               required
@@ -51,23 +51,10 @@
             <input
               id="regLastName"
               type="text"
-              name="lastName"
-              [(ngModel)]="form.lastName"
+              name="lastname"
+              [(ngModel)]="form.lastname"
               [disabled]="isSubmitting"
               placeholder="Enter last name"
-              required
-            />
-          </div>
-
-          <div class="field-group">
-            <label for="regUserName">Username *</label>
-            <input
-              id="regUserName"
-              type="text"
-              name="userName"
-              [(ngModel)]="form.userName"
-              [disabled]="isSubmitting"
-              placeholder="Choose a username"
               required
             />
           </div>
@@ -90,32 +77,23 @@
             <input
               id="regPhone"
               type="text"
-              name="phoneNumber"
-              [(ngModel)]="form.phoneNumber"
+              name="phonenumber"
+              [(ngModel)]="form.phonenumber"
               [disabled]="isSubmitting"
-              placeholder="+91 98765 43210"
+              placeholder="Enter phone number"
               required
             />
           </div>
 
           <div class="field-group">
-            <label for="regGender">Gender *</label>
-            <select id="regGender" name="gender" [(ngModel)]="form.gender" [disabled]="isSubmitting">
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label for="regDob">Date of Birth *</label>
+            <label for="regUserId">User ID (Optional)</label>
             <input
-              id="regDob"
-              type="date"
-              name="dob"
-              [(ngModel)]="form.dob"
+              id="regUserId"
+              type="text"
+              name="userId"
+              [(ngModel)]="form.userId"
               [disabled]="isSubmitting"
-              required
+              placeholder="Defaults to phone number"
             />
           </div>
 
@@ -136,30 +114,23 @@
               </button>
             </div>
           </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="field-group">
-            <label for="regImage">Profile Image (Optional)</label>
-            <input
-              id="regImage"
-              type="file"
-              accept="image/*"
-              [disabled]="isSubmitting"
-              (change)="onPhotoSelected($event)"
-            />
-          </div>
 
           <div class="field-group">
-            <label for="regRemarks">Remarks (Optional)</label>
-            <input
-              id="regRemarks"
-              type="text"
-              name="remarks"
-              [(ngModel)]="form.remarks"
-              [disabled]="isSubmitting"
-              placeholder="Service / branch remarks"
-            />
+            <label for="regConfirmPassword">Confirm Password *</label>
+            <div class="password-wrap">
+              <input
+                id="regConfirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                name="confirmPassword"
+                [(ngModel)]="form.confirmPassword"
+                [disabled]="isSubmitting"
+                placeholder="Re-enter password"
+                required
+              />
+              <button type="button" class="toggle-pw-btn" (click)="showConfirmPassword = !showConfirmPassword">
+                {{ showConfirmPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs';
+import { AuthService } from '../../core/auth.service';
 import { ApiBookingItem, BookingDetailsApiResponse, ReservationService } from '../../core/reservation.service';
 
 export interface StatCard {
@@ -23,7 +24,7 @@ export interface ReservationRow {
   styleUrls: ['./dashboard.component.scss']
 })
 export class DashboardComponent implements OnInit {
-  userName = 'Rahul';
+  userName = '';
 
   statCards: StatCard[] = [
     { value: '0', label: 'Total Bookings', theme: 'blue' },
@@ -47,9 +48,13 @@ export class DashboardComponent implements OnInit {
   selectedBookingDetails: BookingDetailsApiResponse | null = null;
   isLoadingDetails = false;
 
-  constructor(private readonly reservationService: ReservationService) {}
+  constructor(
+    private readonly reservationService: ReservationService,
+    private readonly authService: AuthService
+  ) {}
 
   ngOnInit(): void {
+    this.userName = this.authService.getDisplayName();
     forkJoin({
       upcoming: this.reservationService.getUpcomingBookings(),
       completed: this.reservationService.getCompletedBookings()

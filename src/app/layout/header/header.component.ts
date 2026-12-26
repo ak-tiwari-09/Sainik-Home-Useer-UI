@@ -1,4 +1,5 @@
 import { Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, Output } from '@angular/core';
+import { AuthService } from '../../core/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -6,16 +7,21 @@ import { Component, ElementRef, EventEmitter, HostListener, OnDestroy, OnInit, O
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
-[x: string]: any;
   @Output() toggleSidebar = new EventEmitter<void>();
   @Output() logoutRequested = new EventEmitter<void>();
 
-  userName = 'Rahul';
+  userName = '';
+  userRole = '';
   currentTime = '';
   private timerId: ReturnType<typeof setInterval> | null = null;
 
   get userInitials(): string {
-    return this.userName.slice(0, 2).toUpperCase();
+    const clean = (this.userName || 'US').trim();
+    const parts = clean.split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return clean.slice(0, 2).toUpperCase();
   }
 
   showNotifications = false;
@@ -34,9 +40,14 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   ];
 
-  constructor(private elementRef: ElementRef) {}
+  constructor(
+    private elementRef: ElementRef,
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
+    this.userName = this.authService.getDisplayName();
+    this.userRole = this.authService.getUserRole();
     this.updateTime();
     this.timerId = setInterval(() => this.updateTime(), 1000);
   }

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, CreateUserRequest } from '../../../core/auth.service';
+import { AuthService, RegisterRequest } from '../../../core/auth.service';
 
 @Component({
   selector: 'app-register',
@@ -9,19 +9,17 @@ import { AuthService, CreateUserRequest } from '../../../core/auth.service';
 })
 export class RegisterComponent {
   form = {
-    firstName: '',
-    lastName: '',
-    userName: '',
+    firstname: '',
+    lastname: '',
     email: '',
-    phoneNumber: '',
-    gender: 'Male',
-    dob: '',
+    phonenumber: '',
+    userId: '',
     password: '',
-    remarks: '',
-    imageName: ''
+    confirmPassword: ''
   };
 
   showPassword = false;
+  showConfirmPassword = false;
   isSubmitting = false;
   errorMessage = '';
   successMessage = '';
@@ -30,12 +28,6 @@ export class RegisterComponent {
     private readonly authService: AuthService,
     private readonly router: Router
   ) {}
-
-  onPhotoSelected(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
-    this.form.imageName = file ? file.name : '';
-  }
 
   onSubmit(): void {
     if (this.isSubmitting) {
@@ -46,13 +38,12 @@ export class RegisterComponent {
     this.successMessage = '';
 
     if (
-      !this.form.firstName.trim() ||
-      !this.form.lastName.trim() ||
-      !this.form.userName.trim() ||
+      !this.form.firstname.trim() ||
+      !this.form.lastname.trim() ||
       !this.form.email.trim() ||
-      !this.form.phoneNumber.trim() ||
-      !this.form.dob ||
-      !this.form.password
+      !this.form.phonenumber.trim() ||
+      !this.form.password ||
+      !this.form.confirmPassword
     ) {
       this.errorMessage = 'Please fill in all required fields.';
       return;
@@ -63,26 +54,24 @@ export class RegisterComponent {
       return;
     }
 
-    const dobIso = new Date(this.form.dob + 'T00:00:00.000Z').toISOString();
+    if (this.form.password !== this.form.confirmPassword) {
+      this.errorMessage = 'Password and Confirm Password do not match.';
+      return;
+    }
 
-    const payload: CreateUserRequest = {
-      role_Id_FK: 'User',
-      firstName: this.form.firstName.trim(),
-      lastName: this.form.lastName.trim(),
-      gender: this.form.gender,
-      dob: dobIso,
-      imageName: this.form.imageName || 'default.png',
-      isEnabled: true,
-      remarks: this.form.remarks.trim(),
-      userName: this.form.userName.trim(),
+    const payload: RegisterRequest = {
+      firstname: this.form.firstname.trim(),
+      lastname: this.form.lastname.trim(),
       email: this.form.email.trim(),
-      phoneNumber: this.form.phoneNumber.trim(),
-      password: this.form.password
+      password: this.form.password,
+      userId: this.form.userId.trim() || this.form.phonenumber.trim(),
+      confirmPassword: this.form.confirmPassword,
+      phonenumber: this.form.phonenumber.trim()
     };
 
     this.isSubmitting = true;
 
-    this.authService.createUser(payload).subscribe({
+    this.authService.registerUser(payload).subscribe({
       next: () => {
         this.isSubmitting = false;
         this.successMessage = 'Account registered successfully! You can now sign in.';
