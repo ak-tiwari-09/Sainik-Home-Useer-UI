@@ -1,0 +1,189 @@
+<div class="payments-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <h2>Payments</h2>
+    <p>Manage payments and transactions</p>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card blue">
+      <div class="summary-icon">
+        <mat-icon>account_balance_wallet</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Total Payments</p>
+        <h3>₹1,25,000</h3>
+      </div>
+    </div>
+
+    <div class="summary-card green">
+      <div class="summary-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Successful</p>
+        <h3>₹1,10,000</h3>
+      </div>
+    </div>
+
+    <div class="summary-card orange">
+      <div class="summary-icon">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Pending</p>
+        <h3>₹10,000</h3>
+      </div>
+    </div>
+
+    <div class="summary-card pink">
+      <div class="summary-icon">
+        <mat-icon>history</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Refunded</p>
+        <h3>₹5,000</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH AND FILTER -->
+  <div class="toolbar">
+
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search by transaction ID or customer..." [(ngModel)]="searchText">
+    </div>
+
+    <div class="filter-actions">
+
+      <select [(ngModel)]="selectedStatus">
+        <option>All Status</option>
+        <option>Successful</option>
+        <option>Pending</option>
+        <option>Refunded</option>
+      </select>
+
+      <select [(ngModel)]="selectedMethod">
+        <option>All Methods</option>
+        <option>Card</option>
+        <option>UPI</option>
+        <option>Net Banking</option>
+        <option>Wallet</option>
+      </select>
+
+      <button class="filter-btn" (click)="applyFilter()">
+        <mat-icon>filter_alt</mat-icon>
+        Filter
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- TRANSACTIONS TABLE -->
+  <div class="payments-panel">
+
+    <div class="panel-header">
+      <h3>
+        <mat-icon>payments</mat-icon>
+        Recent Transactions
+      </h3>
+
+      <button class="view-all-btn" type="button">
+        View All
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="payments-table">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Transaction ID</th>
+            <th>Customer Name</th>
+            <th>Amount</th>
+            <th>Payment Method</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let payment of filteredPayments; let i = index">
+
+            <td>{{ i + 1 }}</td>
+
+            <td class="transaction-id">
+              {{ payment.transactionId }}
+            </td>
+
+            <td class="customer-name">
+              {{ payment.customerName }}
+            </td>
+
+            <td class="amount">
+              {{ payment.amount }}
+            </td>
+
+            <td>
+              <div class="method-cell">
+                <mat-icon>{{ getPaymentIcon(payment.method) }}</mat-icon>
+                <span>{{ payment.method }}</span>
+              </div>
+            </td>
+
+            <td>{{ payment.date }}</td>
+
+            <td>
+              <span class="status-badge" [ngClass]="payment.status.toLowerCase()">
+
+                <span class="status-dot"></span>
+                {{ payment.status }}
+
+              </span>
+            </td>
+
+            <td>
+              <button class="action-btn" type="button" title="View Payment" (click)="viewPayment(payment)">
+
+                <mat-icon>visibility</mat-icon>
+                View
+
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredPayments.length === 0">
+            <td colspan="8" class="no-data">
+              <mat-icon>search_off</mat-icon>
+              No payment transactions found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- TABLE FOOTER -->
+    <div class="table-footer">
+      <p>
+        Showing {{ filteredPayments.length }} of {{ payments.length }} transactions
+      </p>
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,231 @@
+<div class="dashboard-page">
+  <!-- Page Header -->
+  <section class="welcome-header">
+    <span class="header-eyebrow">ROOM RESERVATION</span>
+    <h1>Dashboard</h1>
+    <p>Manage your room bookings and explore available accommodation across our locations.</p>
+  </section>
+
+  <!-- Statistics Cards -->
+  <section class="stats-grid" aria-label="Booking statistics">
+    <article
+      class="stat-card"
+      *ngFor="let card of statCards"
+      [ngClass]="'theme-' + card.theme"
+    >
+      <div class="stat-icon" [ngSwitch]="card.theme">
+        <mat-icon *ngSwitchCase="'blue'">calendar_month</mat-icon>
+        <mat-icon *ngSwitchCase="'green'">event_available</mat-icon>
+        <mat-icon *ngSwitchCase="'indigo'">verified</mat-icon>
+        <mat-icon *ngSwitchCase="'amber'">star</mat-icon>
+      </div>
+
+      <div class="stat-content">
+        <div class="stat-value">{{ card.value }}</div>
+        <div class="stat-label">{{ card.label }}</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Upcoming Reservation -->
+  <section class="upcoming-card">
+    <div class="upcoming-header">
+      <div class="upcoming-title">
+        <mat-icon>calendar_today</mat-icon>
+        <span>Upcoming Reservation</span>
+      </div>
+
+      <a routerLink="/my-reservations" class="view-all-white">
+        View All &rarr;
+      </a>
+    </div>
+
+    <div class="upcoming-body">
+      <div class="room-thumb">
+        <img src="../../../assets/images/Hotel-room.png" [alt]="upcomingReservation.roomType">
+      </div>
+
+      <div class="upcoming-details">
+        <div class="branch-row">
+          <mat-icon class="pin-icon">location_on</mat-icon>
+          <span class="branch-name">{{ upcomingReservation.branch }}</span>
+        </div>
+
+        <div class="room-type-row">
+          <mat-icon>bed</mat-icon>
+          <span>{{ upcomingReservation.roomType }}</span>
+        </div>
+
+        <div class="dates-row">
+          <div class="date-block">
+            <mat-icon>calendar_month</mat-icon>
+            <div>
+              <div class="date-label">Check-in</div>
+              <div class="date-value">{{ upcomingReservation.checkIn }}</div>
+            </div>
+          </div>
+
+          <div class="date-block">
+            <mat-icon>calendar_month</mat-icon>
+            <div>
+              <div class="date-label">Check-out</div>
+              <div class="date-value">{{ upcomingReservation.checkOut }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="booking-id-row">
+          Booking ID:
+          <a routerLink="/my-reservations" class="booking-id-link">
+            {{ upcomingReservation.bookingId }}
+          </a>
+        </div>
+      </div>
+
+      <div class="upcoming-actions">
+        <div class="confirmed-pill">
+          <span class="check-circle">
+            <mat-icon>check</mat-icon>
+          </span>
+          <span>{{ upcomingReservation.status }}</span>
+        </div>
+
+        <button type="button" class="details-btn" (click)="openBookingDetails(upcomingReservation.numericBookingId)">
+          {{ isLoadingDetails ? 'Loading...' : 'View Details →' }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent Reservations and Quick Actions -->
+  <section class="bottom-grid">
+    <!-- Recent Reservations -->
+    <div class="panel recent-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <mat-icon>list_alt</mat-icon>
+          <h2>Recent Reservations</h2>
+        </div>
+
+        <a routerLink="/booking-history" class="view-all-blue">
+          View All &rarr;
+        </a>
+      </div>
+
+      <div class="table-wrap">
+        <table class="reservations-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Location</th>
+              <th>Room Type</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let row of recentReservations">
+              <td class="id-cell">{{ row.bookingId }}</td>
+              <td>{{ row.location }}</td>
+              <td>{{ row.roomType }}</td>
+              <td>{{ row.dateRange }}</td>
+              <td class="amount-cell">{{ row.amount }}</td>
+              <td>
+                <span class="status-badge" [ngClass]="'status-' + row.status.toLowerCase()">
+                  <span class="dot"></span>
+                  {{ row.status }}
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <aside class="panel quick-actions-panel">
+      <div class="panel-header">
+        <div class="panel-title">
+          <mat-icon class="bolt-icon">bolt</mat-icon>
+          <h2>Quick Actions</h2>
+        </div>
+      </div>
+
+      <div class="quick-actions-list">
+        <a routerLink="/find-room" class="quick-btn primary">
+          <span class="quick-btn-left">
+            <mat-icon>bed</mat-icon>
+            <span>Book a Room</span>
+          </span>
+          <span class="chevron">&rsaquo;</span>
+        </a>
+
+        <a routerLink="/payments-invoices" class="quick-btn secondary">
+          <span class="quick-btn-left">
+            <mat-icon>receipt_long</mat-icon>
+            <span>Download Invoice</span>
+          </span>
+          <span class="chevron">&rsaquo;</span>
+        </a>
+
+        <a routerLink="/site-settings" class="quick-btn secondary">
+          <span class="quick-btn-left">
+            <mat-icon>manage_accounts</mat-icon>
+            <span>Update Profile</span>
+          </span>
+          <span class="chevron">&rsaquo;</span>
+        </a>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Booking Details Popup -->
+  <div class="details-modal-backdrop" *ngIf="selectedBookingDetails">
+    <div class="details-modal-card" role="dialog" aria-modal="true" aria-labelledby="dashBookingTitle">
+      <div class="details-modal-header">
+        <h3 id="dashBookingTitle">Booking Details</h3>
+        <button type="button" class="details-close-btn" (click)="closeBookingDetails()" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="details-modal-body">
+        <div class="detail-row">
+          <span>Booking Number</span>
+          <strong>{{ selectedBookingDetails.bookingNumber }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Room Type</span>
+          <strong>{{ selectedBookingDetails.roomType }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Branch</span>
+          <strong>{{ selectedBookingDetails.branch }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Check-in</span>
+          <strong>{{ selectedBookingDetails.checkInDateTime | date:'mediumDate' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Check-out</span>
+          <strong>{{ selectedBookingDetails.checkOutDateTime | date:'mediumDate' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Nights / Guests</span>
+          <strong>{{ selectedBookingDetails.nights }} Nights &bull; {{ selectedBookingDetails.guests }} {{ selectedBookingDetails.guests === 1 ? 'Guest' : 'Guests' }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Total Amount</span>
+          <strong>₹ {{ selectedBookingDetails.totalAmount | number }}</strong>
+        </div>
+        <div class="detail-row">
+          <span>Status</span>
+          <strong>{{ selectedBookingDetails.bookingStatus }}</strong>
+        </div>
+      </div>
+
+      <div class="details-modal-footer">
+        <button type="button" class="details-ok-btn" (click)="closeBookingDetails()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

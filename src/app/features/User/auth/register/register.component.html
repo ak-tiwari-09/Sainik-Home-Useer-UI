@@ -1,0 +1,149 @@
+<div class="register-page">
+  <div class="register-card">
+    <!-- Left Navy Brand Panel -->
+    <div class="register-brand-panel">
+      <a routerLink="/" class="back-home-link">&larr; Back to Home</a>
+
+      <div class="brand-block">
+        <div class="brand-badge">SW</div>
+        <h1>Sainik Welfare</h1>
+        <p>Room Reservation Portal</p>
+      </div>
+
+      <div class="brand-copy">
+        <h2>Create Your Account</h2>
+        <p>
+          Register as a Sainik Welfare member to search available guest house
+          rooms, create bookings, and manage your reservations online.
+        </p>
+      </div>
+
+      <div class="brand-footer">
+        Already registered?
+        <a routerLink="/login">Sign in here &rarr;</a>
+      </div>
+    </div>
+
+    <!-- Right Registration Form -->
+    <div class="register-form-panel">
+      <div class="form-header">
+        <h2>Create Account</h2>
+        <p>Enter your personal and account details below</p>
+      </div>
+
+      <form class="register-form" (ngSubmit)="onSubmit()">
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="regFirstName">First Name *</label>
+            <input
+              id="regFirstName"
+              type="text"
+              name="firstname"
+              [(ngModel)]="form.firstname"
+              [disabled]="isSubmitting"
+              placeholder="Enter first name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regLastName">Last Name *</label>
+            <input
+              id="regLastName"
+              type="text"
+              name="lastname"
+              [(ngModel)]="form.lastname"
+              [disabled]="isSubmitting"
+              placeholder="Enter last name"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regEmail">Email Address *</label>
+            <input
+              id="regEmail"
+              type="email"
+              name="email"
+              [(ngModel)]="form.email"
+              [disabled]="isSubmitting"
+              placeholder="name@example.com"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regPhone">Phone Number *</label>
+            <input
+              id="regPhone"
+              type="text"
+              name="phonenumber"
+              [(ngModel)]="form.phonenumber"
+              [disabled]="isSubmitting"
+              placeholder="Enter phone number"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regUserId">User ID (Optional)</label>
+            <input
+              id="regUserId"
+              type="text"
+              name="userId"
+              [(ngModel)]="form.userId"
+              [disabled]="isSubmitting"
+              placeholder="Defaults to phone number"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="regPassword">Password *</label>
+            <div class="password-wrap">
+              <input
+                id="regPassword"
+                [type]="showPassword ? 'text' : 'password'"
+                name="password"
+                [(ngModel)]="form.password"
+                [disabled]="isSubmitting"
+                placeholder="Min. 6 characters"
+                required
+              />
+              <button type="button" class="toggle-pw-btn" (click)="showPassword = !showPassword">
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="regConfirmPassword">Confirm Password *</label>
+            <div class="password-wrap">
+              <input
+                id="regConfirmPassword"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                name="confirmPassword"
+                [(ngModel)]="form.confirmPassword"
+                [disabled]="isSubmitting"
+                placeholder="Re-enter password"
+                required
+              />
+              <button type="button" class="toggle-pw-btn" (click)="showConfirmPassword = !showConfirmPassword">
+                {{ showConfirmPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+        <div class="success-box" *ngIf="successMessage">
+          <span>{{ successMessage }}</span>
+          <button type="button" class="go-login-btn" (click)="goToLogin()">Go to Login &rarr;</button>
+        </div>
+
+        <button type="submit" class="submit-btn" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
+        </button>
+      </form>
+    </div>
+  </div>
+</div>

@@ -39,8 +39,9 @@ export class DashboardLayoutComponent {
 
   confirmLogout(): void {
     this.showLogoutModal = false;
-    this.authService.logout();
-    this.router.navigate(['/']);
+    this.authService.logoutApi().subscribe(() => {
+      this.router.navigate(['/']);
+    });
   }
 
   @HostListener('window:resize')

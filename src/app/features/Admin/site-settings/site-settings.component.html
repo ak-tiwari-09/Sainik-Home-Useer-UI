@@ -1,0 +1,314 @@
+
+<div class="settings-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+    <div>
+      <h2>
+        <mat-icon>settings</mat-icon>
+        Site Settings
+      </h2>
+      <p>Manage your Sainik Welfare website information and homepage content.</p>
+    </div>
+  </div>
+
+  <!-- 1. GENERAL SETTINGS -->
+  <div class="settings-card">
+
+    <div class="card-heading">
+      <div class="heading-icon">
+        <mat-icon>language</mat-icon>
+      </div>
+      <div>
+        <h3>General Settings</h3>
+        <p>Manage website name and branding information.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Website Name *</label>
+        <input type="text"
+          [(ngModel)]="settings.websiteName"
+          name="websiteName"
+          placeholder="Enter website name">
+      </div>
+
+      <div class="form-group">
+        <label>Website Title *</label>
+        <input type="text"
+          [(ngModel)]="settings.websiteTitle"
+          name="websiteTitle"
+          placeholder="Enter website title">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Website Tagline</label>
+        <input type="text"
+          [(ngModel)]="settings.tagline"
+          name="tagline"
+          placeholder="Comfort • Security • Service">
+      </div>
+
+      <div class="form-group">
+        <label>Website Logo URL</label>
+        <input type="text"
+          [(ngModel)]="settings.logo"
+          name="logo"
+          placeholder="Enter logo image path">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. CONTACT INFORMATION -->
+  <div class="settings-card">
+
+    <div class="card-heading">
+      <div class="heading-icon">
+        <mat-icon>contact_phone</mat-icon>
+      </div>
+      <div>
+        <h3>Contact Information</h3>
+        <p>Manage contact details displayed on the user website.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Contact Email</label>
+        <input type="email"
+          [(ngModel)]="settings.email"
+          name="email"
+          placeholder="Enter email address">
+      </div>
+
+      <div class="form-group">
+        <label>Contact Phone</label>
+        <input type="text"
+          [(ngModel)]="settings.phone"
+          name="phone"
+          placeholder="Enter contact number">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Office Address</label>
+        <textarea rows="3"
+          [(ngModel)]="settings.address"
+          name="address"
+          placeholder="Enter office address"></textarea>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 3. HOMEPAGE HERO SECTION -->
+  <div class="settings-card">
+
+    <div class="card-heading">
+      <div class="heading-icon">
+        <mat-icon>home</mat-icon>
+      </div>
+      <div>
+        <h3>Homepage Hero Section</h3>
+        <p>Manage the main banner content displayed on the landing page.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Welcome Label</label>
+        <input type="text"
+          [(ngModel)]="settings.heroLabel"
+          name="heroLabel"
+          placeholder="WELCOME TO SAINIK WELFARE ROOM RESERVATION MANAGEMENT SYSTEM">
+      </div>
+
+      <div class="form-group">
+        <label>Main Heading</label>
+        <input type="text"
+          [(ngModel)]="settings.heroHeading"
+          name="heroHeading"
+          placeholder="Find Your Perfect Stay">
+      </div>
+
+      <div class="form-group">
+        <label>Highlighted Heading</label>
+        <input type="text"
+          [(ngModel)]="settings.heroHighlight"
+          name="heroHighlight"
+          placeholder="Book Comfortably, Stay Happily.">
+      </div>
+
+      <div class="form-group full-width">
+        <label>Hero Description</label>
+        <textarea rows="3"
+          [(ngModel)]="settings.heroDescription"
+          name="heroDescription"
+          placeholder="Enter homepage description"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Banner Image URL</label>
+        <input type="text"
+          [(ngModel)]="settings.heroImage"
+          name="heroImage"
+          placeholder="Enter banner image path">
+      </div>
+
+      <div class="form-group">
+        <label>Primary Button Text</label>
+        <input type="text"
+          [(ngModel)]="settings.heroButton"
+          name="heroButton"
+          placeholder="Explore Rooms">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4. NAVIGATION MENU -->
+  <div class="settings-card">
+
+    <div class="card-heading">
+      <div class="heading-icon">
+        <mat-icon>menu</mat-icon>
+      </div>
+      <div>
+        <h3>Navigation Menu</h3>
+        <p>Manage the menu labels displayed in the website header.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Home Menu</label>
+        <input type="text"
+          [(ngModel)]="settings.homeMenu"
+          name="homeMenu">
+      </div>
+
+      <div class="form-group">
+        <label>Rooms Menu</label>
+        <input type="text"
+          [(ngModel)]="settings.roomsMenu"
+          name="roomsMenu">
+      </div>
+
+      <div class="form-group">
+        <label>Facilities Menu</label>
+        <input type="text"
+          [(ngModel)]="settings.facilitiesMenu"
+          name="facilitiesMenu">
+      </div>
+
+      <div class="form-group">
+        <label>About Us Menu</label>
+        <input type="text"
+          [(ngModel)]="settings.aboutMenu"
+          name="aboutMenu">
+      </div>
+
+      <div class="form-group">
+        <label>Contact Menu</label>
+        <input type="text"
+          [(ngModel)]="settings.contactMenu"
+          name="contactMenu">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5. WEBSITE ANNOUNCEMENT -->
+  <div class="settings-card">
+
+    <div class="card-heading">
+      <div class="heading-icon">
+        <mat-icon>campaign</mat-icon>
+      </div>
+      <div>
+        <h3>Website Announcement</h3>
+        <p>Manage important announcements displayed to visitors.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Announcement Message</label>
+        <textarea rows="3"
+          [(ngModel)]="settings.announcement"
+          name="announcement"
+          placeholder="Enter announcement message"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Announcement Status</label>
+        <select [(ngModel)]="settings.announcementEnabled"
+          name="announcementEnabled">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 6. FOOTER SETTINGS -->
+  <div class="settings-card">
+
+    <div class="card-heading">
+      <div class="heading-icon">
+        <mat-icon>web</mat-icon>
+      </div>
+      <div>
+        <h3>Footer Settings</h3>
+        <p>Manage the information displayed at the bottom of the website.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <div class="form-group full-width">
+        <label>Footer Description</label>
+        <textarea rows="3"
+          [(ngModel)]="settings.footerDescription"
+          name="footerDescription"
+          placeholder="Enter footer description"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Copyright Text</label>
+        <input type="text"
+          [(ngModel)]="settings.copyright"
+          name="copyright"
+          placeholder="© 2026 Sainik Welfare">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="settings-actions">
+
+    <button class="reset-btn"
+      type="button"
+      (click)="resetSettings()">
+      <mat-icon>refresh</mat-icon>
+      Reset
+    </button>
+
+    <button class="save-btn"
+      type="button"
+      (click)="saveSettings()">
+      <mat-icon>save</mat-icon>
+      Save Settings
+    </button>
+
+  </div>
+
+</div>

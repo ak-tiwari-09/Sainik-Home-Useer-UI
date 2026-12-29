@@ -1,0 +1,162 @@
+
+<div class="add-room-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+
+    <button type="button" class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div>
+      <span class="page-label">ROOM MANAGEMENT</span>
+      <h2>Add Room</h2>
+      <p>Add a new room and configure its details.</p>
+    </div>
+
+  </div>
+
+  <form #roomFormRef="ngForm" (ngSubmit)="saveRoom(roomFormRef)">
+
+    <!-- ROOM INFORMATION -->
+    <div class="form-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">ROOM DETAILS</span>
+          <h3>Room Information</h3>
+          <p>Enter the basic information about the room.</p>
+        </div>
+
+        <mat-icon>hotel</mat-icon>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- ROOM NUMBER -->
+        <div class="form-group">
+          <label>Room Number *</label>
+          <input
+            type="text"
+            name="roomNumber"
+            [(ngModel)]="roomForm.roomNumber"
+            required
+            maxlength="20"
+            placeholder="Example: R-101">
+        </div>
+
+        <!-- ROOM TYPE -->
+        <div class="form-group">
+          <label>Room Type *</label>
+          <select
+            name="roomType"
+            [(ngModel)]="roomForm.roomType"
+            required>
+
+            <option value="">Select Room Type</option>
+
+            <option *ngFor="let type of roomTypes" [value]="type">
+              {{ type }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- LOCATION -->
+        <div class="form-group">
+          <label>Location / Branch *</label>
+          <select
+            name="location"
+            [(ngModel)]="roomForm.location"
+            required>
+
+            <option value="">Select Location</option>
+
+            <option *ngFor="let location of locations" [value]="location">
+              {{ location }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- PRICE -->
+        <div class="form-group">
+          <label>Price Per Night (₹) *</label>
+          <input
+            type="number"
+            name="price"
+            [(ngModel)]="roomForm.price"
+            required
+            min="1"
+            placeholder="Enter price per night">
+        </div>
+
+        <!-- CAPACITY -->
+        <div class="form-group">
+          <label>Room Capacity *</label>
+          <select
+            name="capacity"
+            [(ngModel)]="roomForm.capacity"
+            required>
+
+            <option [ngValue]="1">1 Person</option>
+            <option [ngValue]="2">2 Persons</option>
+            <option [ngValue]="3">3 Persons</option>
+            <option [ngValue]="4">4 Persons</option>
+            <option [ngValue]="5">5 Persons</option>
+            <option [ngValue]="6">6 Persons</option>
+
+          </select>
+        </div>
+
+        <!-- STATUS -->
+        <div class="form-group">
+          <label>Room Status *</label>
+          <select
+            name="status"
+            [(ngModel)]="roomForm.status"
+            required>
+
+            <option value="Available">Available</option>
+            <option value="Booked">Booked</option>
+            <option value="Maintenance">Under Maintenance</option>
+
+          </select>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="form-group full-width">
+          <label>Room Description</label>
+          <textarea
+            name="description"
+            [(ngModel)]="roomForm.description"
+            rows="4"
+            maxlength="500"
+            placeholder="Enter room description or additional details...">
+          </textarea>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FORM ACTIONS -->
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="goBack()">
+        Cancel
+      </button>
+
+      <button type="submit" class="save-btn">
+        <mat-icon>save</mat-icon>
+        Save Room
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

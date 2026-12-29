@@ -1,0 +1,291 @@
+
+<div class="add-admin-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+
+    <button type="button" class="back-btn" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+
+    <div>
+      <span class="page-label">ADMINISTRATION</span>
+      <h2>Add Admin User</h2>
+      <p>Create a new administrator account and assign permissions.</p>
+    </div>
+
+  </div>
+
+  <form #adminForm="ngForm" (ngSubmit)="saveAdmin(adminForm)">
+
+    <!-- ACCOUNT INFORMATION -->
+    <div class="form-card">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">ACCOUNT</span>
+          <h3>Account Information</h3>
+          <p>Enter the basic information for the administrator account.</p>
+        </div>
+
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <div class="form-grid">
+
+        <!-- FULL NAME -->
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input
+            type="text"
+            name="name"
+            [(ngModel)]="formAdmin.name"
+            required
+            maxlength="100"
+            placeholder="Enter full name">
+        </div>
+
+        <!-- EMAIL -->
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="formAdmin.email"
+            required
+            email
+            placeholder="Enter email address">
+        </div>
+
+        <!-- MOBILE -->
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input
+            type="tel"
+            name="phone"
+            [(ngModel)]="formAdmin.phone"
+            required
+            pattern="[0-9]{10}"
+            maxlength="10"
+            placeholder="Enter 10-digit mobile number">
+        </div>
+
+        <!-- ROLE -->
+        <div class="form-group">
+          <label>Admin Role *</label>
+          <select
+            name="role"
+            [(ngModel)]="formAdmin.role"
+            (ngModelChange)="onRoleChange($event)"
+            required>
+
+            <option value="">Select Role</option>
+
+            <option *ngFor="let role of roles" [value]="role">
+              {{ role }}
+            </option>
+
+          </select>
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group">
+          <label>Password *</label>
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="formAdmin.password"
+            required
+            minlength="8"
+            placeholder="Enter password">
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group">
+          <label>Confirm Password *</label>
+          <input
+            type="password"
+            name="confirmPassword"
+            [(ngModel)]="formAdmin.confirmPassword"
+            required
+            minlength="8"
+            placeholder="Confirm password">
+
+          <small
+            class="error-text"
+            *ngIf="formAdmin.confirmPassword &&
+            formAdmin.password !== formAdmin.confirmPassword">
+            Passwords do not match.
+          </small>
+        </div>
+
+        <!-- STATUS -->
+        <div class="form-group">
+          <label>Status *</label>
+          <select
+            name="status"
+            [(ngModel)]="formAdmin.status"
+            required>
+
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ROLES AND PERMISSIONS -->
+    <div class="permissions-card">
+
+      <div class="permissions-container">
+
+        <div class="permissions-heading">
+          <h3>
+            <mat-icon>admin_panel_settings</mat-icon>
+            Roles &amp; Permissions
+          </h3>
+
+          <p>
+            Select the permissions you want to assign to this administrator.
+          </p>
+        </div>
+
+        <!-- SELECTED ROLE -->
+        <div class="role-info" *ngIf="formAdmin.role">
+
+          <div class="role-icon">
+            <mat-icon>security</mat-icon>
+          </div>
+
+          <div>
+            <strong>{{ formAdmin.role }}</strong>
+            <p>Manually select the required module permissions below.</p>
+          </div>
+
+        </div>
+
+        <!-- NO ROLE SELECTED -->
+        <div class="no-role" *ngIf="!formAdmin.role">
+
+          <div class="role-icon">
+            <mat-icon>security</mat-icon>
+          </div>
+
+          <div>
+            <strong>No role selected</strong>
+            <p>Please select an Admin Role to enable permissions.</p>
+          </div>
+
+        </div>
+
+        <!-- PERMISSION TABLE -->
+        <div class="permission-table-wrapper">
+
+          <table class="permission-table">
+
+            <thead>
+  <tr>
+    <th class="module-column">MODULE</th>
+    <th>VIEW</th>
+    <th>CREATE</th>
+    <th>EDIT</th>
+    <th>DELETE</th>
+  </tr>
+</thead>
+
+            <tbody>
+
+              <tr *ngFor="let permission of permissions">
+
+                <!-- MODULE NAME -->
+                <td class="module-name">
+                  {{ permission.name }}
+                </td>
+
+                <!-- VIEW -->
+                <td>
+                  <input
+                    type="checkbox"
+                    class="permission-checkbox"
+                    [(ngModel)]="permission.view"
+                    [name]="permission.name + '_view'"
+                    [disabled]="!formAdmin.role">
+                </td>
+
+                <!-- CREATE -->
+                <td>
+                  <input
+                    type="checkbox"
+                    class="permission-checkbox"
+                    [(ngModel)]="permission.create"
+                    [name]="permission.name + '_create'"
+                    [disabled]="!formAdmin.role">
+                </td>
+
+                <!-- EDIT -->
+                <td>
+                  <input
+                    type="checkbox"
+                    class="permission-checkbox"
+                    [(ngModel)]="permission.edit"
+                    [name]="permission.name + '_edit'"
+                    [disabled]="!formAdmin.role">
+                </td>
+
+                <!-- DELETE -->
+                <td>
+                  <input
+                    type="checkbox"
+                    class="permission-checkbox"
+                    [(ngModel)]="permission.delete"
+                    [name]="permission.name + '_delete'"
+                    [disabled]="!formAdmin.role">
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <!-- PERMISSION NOTE -->
+        <div class="permission-note">
+          <mat-icon>info</mat-icon>
+          <span>
+            All permissions are unchecked by default. You can manually
+            choose View, Create, Edit and Delete access for each module.
+          </span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FORM ACTIONS -->
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="goBack()">
+        Cancel
+      </button>
+
+      <button
+        type="submit"
+        class="save-btn">
+
+        <mat-icon>save</mat-icon>
+        Create Admin
+
+      </button>
+
+    </div>
+
+  </form>
+
+</div>

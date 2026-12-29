@@ -1,0 +1,337 @@
+
+<div class="dashboard-container">
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card"
+         *ngFor="let card of summaryCards"
+         [ngClass]="card.color">
+
+      <div class="card-icon">
+        <mat-icon>{{card.icon}}</mat-icon>
+      </div>
+
+      <h2>{{card.value}}</h2>
+
+      <p>{{card.title}}</p>
+
+      <div class="card-change"
+           [class.negative]="card.direction === 'down'">
+
+        <mat-icon>
+          {{card.direction === 'up' ? 'arrow_upward' : 'arrow_downward'}}
+        </mat-icon>
+
+        {{card.change}}
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ANALYTICS ROW -->
+  <div class="analytics-grid">
+
+    <!-- BOOKING OVERVIEW -->
+    <div class="dashboard-panel booking-panel">
+
+      <div class="panel-header">
+        <h3>
+          <mat-icon>bar_chart</mat-icon>
+          Booking Overview
+        </h3>
+
+        <select>
+          <option>Last 6 Months</option>
+          <option>Last 12 Months</option>
+          <option>This Year</option>
+        </select>
+      </div>
+
+      <div class="line-chart">
+
+        <div class="chart-y-labels">
+          <span>1000</span>
+          <span>750</span>
+          <span>500</span>
+          <span>250</span>
+          <span>0</span>
+        </div>
+
+        <div class="chart-area">
+
+          <svg viewBox="0 0 500 200"
+               preserveAspectRatio="none">
+
+            <defs>
+              <linearGradient id="chartFill"
+                              x1="0" y1="0"
+                              x2="0" y2="1">
+
+                <stop offset="0%"
+                      stop-color="#3785e8"
+                      stop-opacity=".25"/>
+
+                <stop offset="100%"
+                      stop-color="#3785e8"
+                      stop-opacity=".01"/>
+
+              </linearGradient>
+            </defs>
+
+            <!-- Grid Lines -->
+            <g class="chart-grid">
+              <line x1="0" y1="10" x2="500" y2="10"/>
+              <line x1="0" y1="52" x2="500" y2="52"/>
+              <line x1="0" y1="94" x2="500" y2="94"/>
+              <line x1="0" y1="136" x2="500" y2="136"/>
+              <line x1="0" y1="178" x2="500" y2="178"/>
+            </g>
+
+            <!-- Filled Area -->
+            <path
+              d="M0 132
+                 L100 108
+                 L200 91
+                 L300 70
+                 L400 54
+                 L500 73
+                 L500 178
+                 L0 178 Z"
+              fill="url(#chartFill)"/>
+
+            <!-- Line -->
+            <path
+              d="M0 132
+                 L100 108
+                 L200 91
+                 L300 70
+                 L400 54
+                 L500 73"
+              fill="none"
+              stroke="#2878dc"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"/>
+
+            <!-- Points -->
+            <g fill="#2878dc" stroke="#fff" stroke-width="2">
+              <circle cx="0" cy="132" r="5"/>
+              <circle cx="100" cy="108" r="5"/>
+              <circle cx="200" cy="91" r="5"/>
+              <circle cx="300" cy="70" r="5"/>
+              <circle cx="400" cy="54" r="5"/>
+              <circle cx="500" cy="73" r="5"/>
+            </g>
+
+          </svg>
+
+          <div class="chart-months">
+            <span>Jun</span>
+            <span>Jul</span>
+            <span>Aug</span>
+            <span>Sep</span>
+            <span>Oct</span>
+            <span>Nov</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- LOCATION PERFORMANCE -->
+    <div class="dashboard-panel location-panel">
+
+      <div class="panel-header">
+        <h3>
+          <mat-icon>location_on</mat-icon>
+          Location Performance
+        </h3>
+      </div>
+
+      <div class="location-content">
+
+        <div class="location-donut">
+          <div class="donut-center">
+            <strong>78%</strong>
+            <span>Overall</span>
+            <small>Occupancy</small>
+          </div>
+        </div>
+
+        <div class="location-legend">
+
+          <div *ngFor="let location of locations"
+               class="legend-row">
+
+            <span class="legend-dot"
+                  [ngClass]="location.color">
+            </span>
+
+            <span>{{location.name}}</span>
+
+            <strong>{{location.percentage}}%</strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- PROMOTIONAL ROOM IMAGE -->
+    <div class="room-banner">
+
+      <div class="banner-content">
+        <h2>Book Across Locations</h2>
+        <p>Comfort • Security • Service</p>
+
+        <button routerLink="/admin/reservations">
+          Book Now
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="bottom-grid">
+
+    <!-- RECENT RESERVATIONS -->
+    <div class="dashboard-panel recent-panel">
+
+      <div class="panel-header">
+
+        <h3>
+          <mat-icon>calendar_month</mat-icon>
+          Recent Reservations
+        </h3>
+
+        <a routerLink="/admin/reservations">
+          View All <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+      </div>
+
+      <div class="reservation-list">
+
+        <div class="reservation-row"
+             *ngFor="let item of reservations">
+
+          <div class="customer-avatar">
+            {{item.avatar}}
+          </div>
+
+          <strong class="customer-name">
+            {{item.name}}
+          </strong>
+
+          <span class="customer-location">
+            {{item.location}}
+          </span>
+
+          <span class="reservation-date">
+            {{item.date}}
+          </span>
+
+          <span class="status"
+                [ngClass]="item.status.toLowerCase()">
+            {{item.status}}
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RECENT PAYMENTS -->
+    <div class="dashboard-panel recent-panel">
+
+      <div class="panel-header">
+
+        <h3>
+          <mat-icon>payments</mat-icon>
+          Recent Payments
+        </h3>
+
+        <a routerLink="/admin/payments">
+          View All <mat-icon>arrow_forward</mat-icon>
+        </a>
+
+      </div>
+
+      <div class="payment-list">
+
+        <div class="payment-row"
+             *ngFor="let payment of payments">
+
+          <mat-icon class="payment-icon"
+                    [class.pending-payment]="payment.status === 'Pending'">
+            {{payment.status === 'Success' ? 'check_circle' : 'schedule'}}
+          </mat-icon>
+
+          <strong>{{payment.amount}}</strong>
+
+          <span>{{payment.method}}</span>
+
+          <small>{{payment.date}}</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- BOOKING STATUS -->
+    <div class="dashboard-panel booking-status-panel">
+
+      <div class="panel-header">
+        <h3>
+          <mat-icon>pie_chart</mat-icon>
+          Booking Status
+        </h3>
+      </div>
+
+      <div class="booking-status-content">
+
+        <div class="status-donut">
+          <div class="status-donut-center"></div>
+        </div>
+
+        <div class="booking-legend">
+
+          <div>
+            <span class="legend-dot green"></span>
+            <span>Confirmed</span>
+            <strong>65%</strong>
+          </div>
+
+          <div>
+            <span class="legend-dot blue"></span>
+            <span>Pending</span>
+            <strong>20%</strong>
+          </div>
+
+          <div>
+            <span class="legend-dot orange"></span>
+            <span>Cancelled</span>
+            <strong>15%</strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

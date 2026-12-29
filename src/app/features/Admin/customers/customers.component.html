@@ -1,0 +1,177 @@
+<div class="customers-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Customers</h2>
+      <p>Manage your customers</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card blue">
+      <div class="summary-icon">
+        <mat-icon>groups</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Total Customers</p>
+        <h3>{{ totalCustomers }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card green">
+      <div class="summary-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Active Customers</p>
+        <h3>{{ activeCustomers }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card orange">
+      <div class="summary-icon">
+        <mat-icon>person_off</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Inactive Customers</p>
+        <h3>{{ inactiveCustomers }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card purple">
+      <div class="summary-icon">
+        <mat-icon>workspace_premium</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>VIP Customers</p>
+        <h3>{{ vipCustomers }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH AND ADD CUSTOMER -->
+  <div class="toolbar">
+
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+
+      <input #customerSearch type="text" placeholder="Search customers..." (input)="onSearch(customerSearch.value)">
+    </div>
+
+    <!-- <button class="add-customer-btn" (click)="addCustomer()">
+      <mat-icon>add</mat-icon>
+      Add Customer
+    </button> -->
+
+  </div>
+
+  <!-- CUSTOMERS TABLE -->
+  <div class="customers-panel">
+
+    <div class="table-responsive">
+
+      <table class="customers-table">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Customer Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Customer Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let customer of paginatedCustomers; let i = index">
+
+            <td>
+              {{ (currentPage - 1) * pageSize + i + 1 }}
+            </td>
+
+            <td class="customer-name"> {{ customer.name }}</td>
+
+            <td>{{ customer.email }}</td>
+
+            <td>{{ customer.phone }}</td>
+
+            <td>{{ customer.customerType }}</td>
+
+            <td>
+              <span class="customer-status" [ngClass]="customer.status.toLowerCase()">
+
+                <span class="status-dot"></span>
+                {{ customer.status }}
+
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button class="action-btn view" title="View" (click)="viewCustomer(customer)">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+
+                <button class="action-btn edit" title="Edit" (click)="editCustomer(customer)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button class="action-btn delete" title="Delete" (click)="deleteCustomer(customer)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredCustomers.length === 0">
+            <td colspan="7" class="no-data">
+              <mat-icon>person_search</mat-icon>
+              <p>No customers found.</p>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- TABLE FOOTER -->
+    <div class="table-footer">
+
+      <p>
+        Showing {{ startEntry }} to {{ endEntry }}
+        of {{ filteredCustomers.length }} customers
+      </p>
+
+      <div class="pagination">
+
+        <button title="Previous" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button *ngFor="let page of pageNumbers" [class.active]="currentPage === page" (click)="changePage(page)">
+          {{ page }}
+        </button>
+
+        <button title="Next" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

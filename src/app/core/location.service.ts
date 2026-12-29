@@ -17,6 +17,11 @@ export interface CityItem {
   isActive: boolean;
 }
 
+export interface GuestCapacityOption {
+  guestCount: number;
+  displayName: string;
+}
+
 export interface RoomAvailabilityQuery {
   checkInDate?: string;
   checkOutDate?: string;
@@ -33,6 +38,9 @@ export interface AvailableRoomItem {
   locationId: number;
   roomTypeId: number;
   categoryId: number;
+  typeCode: string;
+  billingUnit: string;
+  availableRoomCount: number;
   title: string;
   description: string;
   state: string;
@@ -69,7 +77,22 @@ export class LocationService {
     { cityId: 5, cityName: 'Chennai', stateId: 5, stateName: 'Tamil Nadu', isActive: true }
   ];
 
+  private readonly fallbackGuestOptions: GuestCapacityOption[] = [
+    { guestCount: 1, displayName: '1 Guest' },
+    { guestCount: 2, displayName: '2 Guests' },
+    { guestCount: 3, displayName: '3 Guests' },
+    { guestCount: 4, displayName: '4 Guests' },
+    { guestCount: 5, displayName: '5 Guests' }
+  ];
+
   constructor(private readonly http: HttpClient) {}
+
+  getGuestCapacityOptions(): Observable<GuestCapacityOption[]> {
+    return this.http.get<GuestCapacityOption[]>(`${this.baseUrl}/guest-capacity-options`).pipe(
+      map((list) => (Array.isArray(list) && list.length > 0 ? list : this.fallbackGuestOptions)),
+      catchError(() => of(this.fallbackGuestOptions))
+    );
+  }
 
   getAllStates(): Observable<StateItem[]> {
     return this.http.get<StateItem[]>(`${this.baseUrl}/GetAllStates`).pipe(
@@ -100,7 +123,7 @@ export class LocationService {
       params = params.set('locationId', String(query.locationId));
     }
 
-    return this.http.get<unknown>(`${this.baseUrl}/availability`, { params }).pipe(
+    return this.http.get<unknown>(`${this.baseUrl}/availability/room-types`, { params }).pipe(
       map((res) => {
         const rawList = Array.isArray(res)
           ? res
@@ -116,23 +139,36 @@ export class LocationService {
 
         return rawList.map((item, idx) => {
           const r = item as Record<string, unknown>;
-          const roomId = Number(r['roomId'] ?? r['id'] ?? idx + 1);
+          const roomTypeId = Number(r['roomTypeId'] ?? idx + 1);
+          const roomId = Number(r['roomId'] ?? r['id'] ?? roomTypeId);
           const roomNumber = String(r['roomNumber'] ?? roomId);
           const floorNo = String(r['floorNo'] ?? '1');
-          const locationId = Number(r['locationId'] ?? r['cityId'] ?? 1);
-          const roomTypeId = Number(r['roomTypeId'] ?? 1);
+          const locationId = Number(r['locationId'] ?? r['cityId'] ?? query.locationId ?? 1);
           const categoryId = Number(r['categoryId'] ?? 1);
+          const typeCode = String(r['typeCode'] ?? '');
+          const billingUnit = String(r['billingUnit'] ?? 'NIGHT');
+          const availableRoomCount =
+            r['availableRoomCount'] !== undefined ? Number(r['availableRoomCount']) : 1;
           const title = String(
-            r['roomTypeName'] ?? r['roomName'] ?? r['roomTitle'] ?? r['title'] ?? r['categoryName'] ?? `Room #${roomNumber}`
+            r['typeName'] ??
+              r['roomTypeName'] ??
+              r['roomName'] ??
+              r['roomTitle'] ??
+              r['title'] ??
+              r['categoryName'] ??
+              `Room #${roomNumber}`
           );
           const description = String(r['description'] ?? 'Comfortable Sainik Welfare guest house room.');
           const branch = String(r['cityName'] ?? r['locationName'] ?? r['branch'] ?? '');
           const state = String(r['stateName'] ?? r['state'] ?? '');
-          const guests = Number(r['capacity'] ?? r['maxGuests'] ?? r['maxAdults'] ?? r['adults'] ?? 2);
+          const guests = Number(r['capacity'] ?? r['maxGuests'] ?? r['maxAdults'] ?? r['adults'] ?? query.adults ?? 2);
           const maxAdults = Number(r['maxAdults'] ?? guests);
           const maxChildren = Number(r['maxChildren'] ?? 0);
           const pricePerNight = Number(r['pricePerNight'] ?? r['tariff'] ?? r['price'] ?? r['rate'] ?? 2500);
-          const available = r['isAvailable'] !== false && r['available'] !== false;
+          const available =
+            r['isAvailable'] !== false &&
+            r['available'] !== false &&
+            availableRoomCount > 0;
           const img = r['imageUrl'] ?? r['imagePath'];
           const imageUrl =
             typeof img === 'string' && img.trim().length > 0
@@ -140,13 +176,16 @@ export class LocationService {
               : defaultImages[idx % defaultImages.length];
 
           return {
-            id: String(roomId),
+            id: String(roomTypeId || roomId),
             roomNumericId: roomId,
             roomNumber,
             floorNo,
             locationId,
             roomTypeId,
             categoryId,
+            typeCode,
+            billingUnit,
+            availableRoomCount,
             title,
             description,
             state,

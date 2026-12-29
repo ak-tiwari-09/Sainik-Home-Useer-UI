@@ -1,0 +1,191 @@
+<div class="room-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Room Management</h2>
+      <p>Manage rooms and room details</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card blue">
+      <div class="summary-icon">
+        <mat-icon>hotel</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Total Rooms</p>
+        <h3>{{ totalRooms }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card green">
+      <div class="summary-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Available Rooms</p>
+        <h3>{{ availableRooms }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card orange">
+      <div class="summary-icon">
+        <mat-icon>event_available</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Booked Rooms</p>
+        <h3>{{ bookedRooms }}</h3>
+      </div>
+    </div>
+
+    <div class="summary-card purple">
+      <div class="summary-icon">
+        <mat-icon>build</mat-icon>
+      </div>
+      <div class="summary-info">
+        <p>Under Maintenance</p>
+        <h3>{{ maintenanceRooms }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ADD ROOM -->
+  <div class="add-room-row">
+    <button class="add-room-btn" (click)="addRoom()">
+      <mat-icon>add</mat-icon>
+      Add Room
+    </button>
+  </div>
+
+  <!-- ROOMS TABLE PANEL -->
+  <div class="rooms-panel">
+
+    <div class="panel-header">
+      <h3>
+        <mat-icon>hotel</mat-icon>
+        Rooms List
+      </h3>
+
+      <div class="table-filters">
+
+        <div class="search-box">
+          <mat-icon>search</mat-icon>
+          <input #roomSearch type="text" placeholder="Search rooms..." (input)="onSearch(roomSearch.value)">
+        </div>
+
+        <select [value]="selectedBranch" (change)="onBranchChange($any($event.target).value)">
+          <option *ngFor="let branch of branches" [value]="branch">
+            {{ branch }}
+          </option>
+        </select>
+
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="rooms-table">
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Room No.</th>
+            <th>Room Type</th>
+            <th>Location</th>
+            <th>Price / Night</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let room of paginatedRooms; let i = index">
+
+            <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+
+            <td class="room-number">{{ room.roomNo }}</td>
+
+            <td>{{ room.roomType }}</td>
+
+            <td>{{ room.location }}</td>
+
+            <td class="room-price">
+              ₹{{ room.price | number:'1.0-0' }}
+            </td>
+
+            <td>
+              <span class="room-status" [ngClass]="room.status.toLowerCase()">
+                <span class="status-dot"></span>
+                {{ room.status }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button class="action-btn view" title="View" (click)="viewRoom(room)">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+
+                <button class="action-btn edit" title="Edit" (click)="editRoom(room)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button class="action-btn delete" title="Delete" (click)="deleteRoom(room)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredRooms.length === 0">
+            <td colspan="7" class="no-data">
+              <mat-icon>meeting_room</mat-icon>
+              <p>No rooms found.</p>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- TABLE FOOTER -->
+    <div class="table-footer">
+
+      <p>
+        Showing {{ startEntry }} to {{ endEntry }}
+        of {{ filteredRooms.length }} rooms
+      </p>
+
+      <div class="pagination">
+
+        <button title="Previous" [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button *ngFor="let page of [].constructor(totalPages); let i = index" [class.active]="currentPage === i + 1"
+          (click)="changePage(i + 1)">
+          {{ i + 1 }}
+        </button>
+
+        <button title="Next" [disabled]="currentPage === totalPages" (click)="changePage(currentPage + 1)">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

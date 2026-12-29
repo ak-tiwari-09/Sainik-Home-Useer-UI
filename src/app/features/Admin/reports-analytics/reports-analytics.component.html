@@ -1,0 +1,219 @@
+<div class="reports-container">
+
+  <!-- PAGE TITLE -->
+  <div class="reports-heading">
+    <div>
+      <h2>Reports & Analytics</h2>
+      <p>View insights and download reports</p>
+    </div>
+
+    <div class="heading-actions">
+      <div class="date-filter">
+        <mat-icon>calendar_month</mat-icon>
+
+        <input type="date" [(ngModel)]="startDate">
+
+        <span>–</span>
+
+        <input type="date" [(ngModel)]="endDate">
+      </div>
+
+      <button class="export-btn" (click)="exportReport()">
+        <mat-icon>download</mat-icon>
+        Export Report
+      </button>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card" *ngFor="let card of summaryCards" [ngClass]="card.color">
+
+      <div class="summary-icon">
+        <mat-icon>{{ card.icon }}</mat-icon>
+      </div>
+
+      <div class="summary-details">
+        <p>{{ card.title }}</p>
+        <h2>{{ card.value }}</h2>
+
+        <span class="growth">
+          <mat-icon>trending_up</mat-icon>
+          {{ card.change }}
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- CHARTS SECTION -->
+  <div class="charts-grid">
+
+    <!-- BOOKING TRENDS -->
+    <div class="report-panel booking-trends">
+
+      <div class="panel-heading">
+        <h3>
+          <mat-icon>bar_chart</mat-icon>
+          Booking Trends
+        </h3>
+
+        <div class="chart-legend">
+          <span>
+            <i class="blue-dot"></i>
+            Bookings
+          </span>
+
+          <span>
+            <i class="orange-dot"></i>
+            Revenue
+          </span>
+        </div>
+      </div>
+
+      <div class="chart-wrapper">
+
+        <div class="y-axis">
+          <span>400</span>
+          <span>300</span>
+          <span>200</span>
+          <span>100</span>
+          <span>0</span>
+        </div>
+
+        <div class="line-chart-area">
+
+          <svg viewBox="0 0 600 260" preserveAspectRatio="none">
+
+            <!-- Grid Lines -->
+            <g class="grid-lines">
+              <line x1="0" y1="15" x2="600" y2="15" />
+              <line x1="0" y1="70" x2="600" y2="70" />
+              <line x1="0" y1="125" x2="600" y2="125" />
+              <line x1="0" y1="180" x2="600" y2="180" />
+              <line x1="0" y1="235" x2="600" y2="235" />
+            </g>
+
+            <!-- Bookings Line -->
+            <polyline points="0,180 100,155 200,137 300,120 400,100 500,75 600,65" class="bookings-line" />
+
+            <!-- Revenue Line -->
+            <polyline points="0,220 100,205 200,190 300,180 400,155 500,145 600,135" class="revenue-line" />
+
+            <!-- Booking Points -->
+            <g class="booking-points">
+              <circle cx="0" cy="180" r="5" />
+              <circle cx="100" cy="155" r="5" />
+              <circle cx="200" cy="137" r="5" />
+              <circle cx="300" cy="120" r="5" />
+              <circle cx="400" cy="100" r="5" />
+              <circle cx="500" cy="75" r="5" />
+              <circle cx="600" cy="65" r="5" />
+            </g>
+
+            <!-- Revenue Points -->
+            <g class="revenue-points">
+              <circle cx="0" cy="220" r="5" />
+              <circle cx="100" cy="205" r="5" />
+              <circle cx="200" cy="190" r="5" />
+              <circle cx="300" cy="180" r="5" />
+              <circle cx="400" cy="155" r="5" />
+              <circle cx="500" cy="145" r="5" />
+              <circle cx="600" cy="135" r="5" />
+            </g>
+
+          </svg>
+
+          <div class="month-labels">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ROOM TYPE DISTRIBUTION -->
+    <div class="report-panel room-distribution">
+
+      <div class="panel-heading">
+        <h3>
+          <mat-icon>pie_chart</mat-icon>
+          Room Type Distribution
+        </h3>
+      </div>
+
+      <div class="distribution-content">
+
+        <div class="pie-chart">
+          <div class="pie-labels">
+            <span class="label-standard">40%</span>
+            <span class="label-deluxe">35%</span>
+            <span class="label-premium">25%</span>
+          </div>
+        </div>
+
+        <div class="distribution-legend">
+
+          <div>
+            <i class="blue-dot"></i>
+            <span>Standard</span>
+          </div>
+
+          <div>
+            <i class="green-dot"></i>
+            <span>Deluxe</span>
+          </div>
+
+          <div>
+            <i class="orange-dot"></i>
+            <span>Premium</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- QUICK REPORTS -->
+  <div class="quick-reports-section">
+
+    <h3 class="quick-title">
+      <mat-icon>description</mat-icon>
+      Quick Reports
+    </h3>
+
+    <div class="quick-reports-grid">
+
+      <a class="quick-report-card" *ngFor="let report of quickReports" [routerLink]="report.route">
+
+        <div class="quick-icon" [ngClass]="report.color">
+          <mat-icon>{{ report.icon }}</mat-icon>
+        </div>
+
+        <div class="quick-details">
+          <h4>{{ report.title }}</h4>
+          <p>{{ report.description }}</p>
+        </div>
+
+        <mat-icon class="quick-arrow">chevron_right</mat-icon>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</div>

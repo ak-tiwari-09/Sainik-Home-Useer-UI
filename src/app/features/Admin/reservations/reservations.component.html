@@ -1,0 +1,227 @@
+<div class="reservations-container">
+
+  <!-- PAGE BANNER -->
+  <div class="reservation-banner">
+
+    <div class="banner-content">
+      <h1>Reservations</h1>
+
+      <p>
+        View, manage and track all room reservations
+        <br>
+        across our locations.
+      </p>
+
+      <button class="new-booking-btn" (click)="newBooking()">
+        New Booking
+        <mat-icon>arrow_forward</mat-icon>
+      </button>
+    </div>
+
+    <div class="banner-image"></div>
+
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-icon blue">
+        <mat-icon>calendar_month</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Total Reservations</p>
+        <h2>{{ totalReservations | number }}</h2>
+        <span class="growth">↑ 12%</span>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon green">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Confirmed Bookings</p>
+        <h2>{{ confirmedCount | number }}</h2>
+        <span class="growth">↑ 8%</span>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon orange">
+        <mat-icon>hourglass_empty</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Pending Bookings</p>
+        <h2>{{ pendingCount }}</h2>
+        <span class="growth">↑ 5%</span>
+      </div>
+    </div>
+
+    <div class="summary-card">
+      <div class="summary-icon red">
+        <mat-icon>cancel</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Cancelled Bookings</p>
+        <h2>{{ cancelledCount }}</h2>
+        <span class="growth">↑ 3%</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESERVATION TABLE -->
+  <div class="reservation-table-card">
+
+    <div class="table-heading">
+      <h3>
+        <mat-icon>calendar_month</mat-icon>
+        Reservations List
+      </h3>
+    </div>
+
+    <!-- FILTER SECTION -->
+    <div class="filter-section">
+
+      <div class="search-box">
+        <mat-icon>search</mat-icon>
+
+        <input type="text" placeholder="Search by Booking ID or Customer..." #searchInput
+          (input)="onSearch(searchInput.value)">
+      </div>
+
+      <select (change)="onStatusChange($any($event.target).value)">
+
+        <option>All Status</option>
+        <option>Confirmed</option>
+        <option>Pending</option>
+        <option>Cancelled</option>
+
+      </select>
+
+      <div class="date-filter">
+        <mat-icon>calendar_today</mat-icon>
+
+        <input type="date" title="Filter by check-in date" (change)="onDateChange($any($event.target).value)">
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Booking ID</th>
+            <th>Customer Name</th>
+            <th>Location</th>
+            <th>Room Type</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+            <th>Payment</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of paginatedReservations; let i = index">
+
+            <td>{{ (currentPage - 1) * pageSize + i + 1 }}</td>
+
+            <td class="booking-id">{{ item.id }}</td>
+
+            <td class="customer-name">{{ item.customerName }}</td>
+
+            <td>{{ item.location }}</td>
+
+            <td>{{ item.roomType }}</td>
+
+            <td>{{ item.checkIn | date:'dd MMM yyyy' }}</td>
+
+            <td>{{ item.checkOut | date:'dd MMM yyyy' }}</td>
+
+            <td>
+              <span class="status" [ngClass]="item.status.toLowerCase()">
+                {{ item.status }}
+              </span>
+            </td>
+
+            <td>
+              <span class="payment" [ngClass]="item.payment.toLowerCase()">
+                {{ item.payment }}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button title="View" (click)="viewReservation(item)">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+
+                <button title="Edit" (click)="editReservation(item)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button title="Delete" class="delete-btn" (click)="deleteReservation(item)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredReservations.length === 0">
+            <td colspan="10" class="no-data">
+              No reservations found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination-section">
+
+      <p>
+        Showing {{ filteredReservations.length === 0 ? 0 : (currentPage - 1) * pageSize + 1 }}
+        to {{ (currentPage - 1) * pageSize + paginatedReservations.length }}
+        of {{ filteredReservations.length }} entries
+      </p>
+
+      <div class="pagination-buttons">
+
+        <button (click)="previousPage()" [disabled]="currentPage === 1">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button *ngFor="let page of [].constructor(totalPages); let i = index" [class.active]="currentPage === i + 1"
+          (click)="goToPage(i + 1)">
+          {{ i + 1 }}
+        </button>
+
+        <button (click)="nextPage()" [disabled]="currentPage === totalPages">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
