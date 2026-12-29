@@ -1,0 +1,73 @@
+<div class="login-page">
+
+  <!-- LEFT HERO -->
+  <div class="hero">
+    <div class="curve gold"></div>
+    <div class="curve navy"></div>
+    <div class="curve image"></div>
+
+    <div class="hero-text">
+      <h1>Welcome Back!</h1>
+      <h3>Manage Room Reservations<br>with Ease and Efficiency</h3>
+      <span class="underline"></span>
+    </div>
+  </div>
+
+  <!-- RIGHT LOGIN -->
+  <div class="login-section">
+    <div class="login-card">
+
+      <div class="brand-section">
+        <div class="logo-badge">
+          <img src="assets/images/sainik-welfare-logo.webp.png" alt="Sainik Welfare Logo">
+        </div>
+        <h1>Sainik Welfare</h1>
+        <p>Room Reservation Management System</p>
+      </div>
+
+      <h2>Admin Login</h2>
+
+      <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+        <div class="input-box">
+          <mat-icon>person</mat-icon>
+          <input type="text" formControlName="username" placeholder="Username">
+        </div>
+
+        <div class="input-box">
+          <mat-icon>lock</mat-icon>
+          <input [type]="hidePassword ? 'password' : 'text'"
+                 formControlName="password" placeholder="Password">
+          <mat-icon class="eye-icon" (click)="hidePassword = !hidePassword">
+            {{ hidePassword ? 'visibility_off' : 'visibility' }}
+          </mat-icon>
+        </div>
+
+        <div class="form-options">
+          <label class="remember-me">
+            <input type="checkbox" formControlName="rememberMe">
+            <span>Remember me</span>
+          </label>
+
+          <button type="button" class="forgot-link" (click)="forgotPassword()">
+            Forgot Password?
+          </button>
+        </div>
+
+        <p class="info-message" *ngIf="infoMessage">{{ infoMessage }}</p>
+
+        <button type="submit" class="login-btn" [disabled]="loginForm.invalid">
+          Login
+          <mat-icon>login</mat-icon>
+        </button>
+
+      </form>
+
+      <div class="copyright-text">
+        © 2026 Sainik Welfare. All Rights Reserved.
+      </div>
+
+    </div>
+  </div>
+
+</div>

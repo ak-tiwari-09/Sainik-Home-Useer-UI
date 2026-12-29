@@ -1,0 +1,234 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.settings-container {
+  width: 100%;
+  padding: 22px;
+  box-sizing: border-box;
+  background: #f4f6fb;
+  min-height: calc(100vh - 75px);
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.page-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #102d5a;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 7px;
+}
+
+.page-heading h2 mat-icon {
+  color: #2878dc;
+  font-size: 27px;
+  width: 27px;
+  height: 27px;
+}
+
+.page-heading p {
+  color: #778398;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Settings Card */
+
+.settings-card {
+  background: #fff;
+  border-radius: 13px;
+  padding: 23px;
+  margin-bottom: 20px;
+  border: 1px solid #e8edf5;
+  box-shadow: 0 3px 12px rgba(20, 45, 85, 0.05);
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.heading-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: #eaf2ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.heading-icon mat-icon {
+  color: #2878dc;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.card-heading h3 {
+  color: #18365f;
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.card-heading p {
+  color: #8792a4;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Form */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  color: #354966;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.form-group label span {
+  color: #e05252;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #dce3ed;
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #263b58;
+  background: #fff;
+  outline: none;
+  transition: .2s;
+}
+
+.form-group input,
+.form-group select {
+  height: 43px;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: #2878dc;
+  box-shadow: 0 0 0 3px rgba(40, 120, 220, .10);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #a0aabb;
+}
+
+/* Buttons */
+
+.settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-bottom: 20px;
+}
+
+.settings-actions button {
+  min-width: 125px;
+  height: 43px;
+  border: none;
+  border-radius: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.settings-actions button mat-icon {
+  font-size: 19px;
+  width: 19px;
+  height: 19px;
+}
+
+.reset-btn {
+  color: #53647c;
+  background: #e9edf4;
+}
+
+.reset-btn:hover {
+  background: #dce3ed;
+}
+
+.save-btn {
+  color: #fff;
+  background: linear-gradient(90deg, #1764c5, #2878dc);
+}
+
+.save-btn:hover {
+  background: #104d9e;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .settings-container {
+    padding: 14px;
+  }
+
+  .settings-card {
+    padding: 17px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .full-width {
+    grid-column: auto;
+  }
+
+  .settings-actions {
+    flex-wrap: wrap;
+  }
+}

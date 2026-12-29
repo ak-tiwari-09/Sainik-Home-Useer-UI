@@ -1,0 +1,202 @@
+<div class="invoice-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+    <div>
+      <h2>Invoice & Billing</h2>
+      <p>Manage invoices and billing details</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card blue">
+      <div class="summary-icon">
+        <mat-icon>description</mat-icon>
+      </div>
+      <div>
+        <p>Total Invoices</p>
+        <h2>150</h2>
+      </div>
+    </div>
+
+    <div class="summary-card green">
+      <div class="summary-icon">
+        <mat-icon>currency_rupee</mat-icon>
+      </div>
+      <div>
+        <p>Total Revenue</p>
+        <h2>₹ 3,75,000</h2>
+      </div>
+    </div>
+
+    <div class="summary-card orange">
+      <div class="summary-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div>
+        <p>Paid Invoices</p>
+        <h2>120</h2>
+      </div>
+    </div>
+
+    <div class="summary-card purple">
+      <div class="summary-icon">
+        <mat-icon>schedule</mat-icon>
+      </div>
+      <div>
+        <p>Pending Invoices</p>
+        <h2>30</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar">
+
+    <button class="generate-btn" (click)="generateInvoice()">
+      <mat-icon>add</mat-icon>
+      Generate Invoice
+    </button>
+
+  </div>
+
+  <!-- INVOICE TABLE PANEL -->
+  <div class="invoice-panel">
+
+    <div class="panel-header">
+
+      <h3>
+        <mat-icon>description</mat-icon>
+        Recent Invoices
+      </h3>
+
+      <div class="table-filters">
+
+        <div class="search-box">
+          <mat-icon>search</mat-icon>
+
+          <input type="text" placeholder="Search by Invoice No. or Customer..." [(ngModel)]="searchText"
+            (ngModelChange)="onSearchChange()">
+        </div>
+
+        <select [(ngModel)]="selectedStatus" (ngModelChange)="onStatusChange()">
+
+          <option value="All Status">All Status</option>
+          <option value="Paid">Paid</option>
+          <option value="Pending">Pending</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="invoice-table">
+
+        <thead>
+          <tr>
+            <th>Invoice No.</th>
+            <th>Customer Name</th>
+            <th>Amount</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let invoice of paginatedInvoices">
+
+            <td class="invoice-number">
+              {{invoice.invoiceNo}}
+            </td>
+
+            <td>{{invoice.customerName}}</td>
+
+            <td class="amount">
+              ₹ {{invoice.amount | number:'1.0-0'}}
+            </td>
+
+            <td>{{invoice.issueDate}}</td>
+
+            <td>{{invoice.dueDate}}</td>
+
+            <td>
+              <span class="status-badge" [ngClass]="invoice.status.toLowerCase()">
+                <span class="status-dot"></span>
+                {{invoice.status}}
+              </span>
+            </td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button class="view-btn" title="View Invoice" (click)="viewInvoice(invoice)">
+
+                  <mat-icon>visibility</mat-icon>
+                  View
+                </button>
+
+                <button class="download-btn" title="Download Invoice" (click)="downloadInvoice(invoice)">
+
+                  <mat-icon>download</mat-icon>
+
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="paginatedInvoices.length === 0">
+            <td colspan="7" class="no-data">
+              No invoices found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination-section">
+
+      <span>
+        Showing
+        {{filteredInvoices.length === 0 ? 0 : (currentPage - 1) * pageSize + 1}}
+        to
+        {{Math.min(currentPage * pageSize, filteredInvoices.length)}}
+        of {{filteredInvoices.length}} invoices
+      </span>
+
+      <div class="pagination">
+
+        <button (click)="changePage(currentPage - 1)" [disabled]="currentPage === 1">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button *ngFor="let page of pageNumbers" [class.active]="currentPage === page" (click)="changePage(page)">
+          {{page}}
+        </button>
+
+        <button (click)="changePage(currentPage + 1)" [disabled]="currentPage === totalPages">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

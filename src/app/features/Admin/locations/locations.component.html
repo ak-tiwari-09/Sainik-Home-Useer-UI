@@ -1,0 +1,148 @@
+<div class="locations-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div>
+      <h2>Locations / Branches</h2>
+      <p>Manage your branches and locations</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <!-- TOTAL LOCATIONS -->
+    <div class="summary-card">
+      <div class="summary-icon blue">
+        <mat-icon>location_on</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Total Locations</p>
+        <h3>{{ totalLocations }}</h3>
+      </div>
+    </div>
+
+    <!-- ACTIVE BRANCHES -->
+    <div class="summary-card">
+      <div class="summary-icon green">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Active Branches</p>
+        <h3>{{ activeBranches }}</h3>
+      </div>
+    </div>
+
+    <!-- INACTIVE BRANCHES -->
+    <div class="summary-card">
+      <div class="summary-icon orange">
+        <mat-icon>pause_circle</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Inactive Branches</p>
+        <h3>{{ inactiveBranches }}</h3>
+      </div>
+    </div>
+
+    <!-- TOTAL ROOMS -->
+    <div class="summary-card">
+      <div class="summary-icon purple">
+        <mat-icon>apartment</mat-icon>
+      </div>
+
+      <div class="summary-info">
+        <p>Total Rooms</p>
+        <h3>{{ totalRooms }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SEARCH AND ADD LOCATION -->
+  <div class="toolbar">
+
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+
+      <input type="text" placeholder="Search locations..." (input)="onSearch($event)">
+    </div>
+
+    <!-- <button class="add-location-btn" (click)="addLocation()">
+      <mat-icon>add</mat-icon>
+      Add Location
+    </button> -->
+
+    <button type="button" class="add-location-btn" (click)="addLocation()">
+  <mat-icon>add</mat-icon>
+  Add Location
+</button>
+
+  </div>
+
+  <!-- LOCATION CARDS -->
+  <div class="location-grid">
+
+    <div class="location-card" *ngFor="let location of filteredLocations">
+
+      <!-- LOCATION IMAGE -->
+      <div class="location-image">
+        <img [src]="location.image" [alt]="location.name + ' location'"
+          (error)="$any($event.target).style.display='none'">
+      </div>
+
+      <!-- LOCATION DETAILS -->
+      <div class="location-details">
+
+        <h3>
+          <mat-icon>location_on</mat-icon>
+          {{ location.name }}
+        </h3>
+
+        <div class="location-info">
+          <div>
+            <mat-icon>hotel</mat-icon>
+            <span>{{ location.rooms }} Rooms</span>
+          </div>
+
+          <span class="location-status" [ngClass]="location.status.toLowerCase()">
+            <span class="status-dot"></span>
+            {{ location.status }}
+          </span>
+        </div>
+
+        <div class="location-address">
+          <mat-icon>place</mat-icon>
+          <span>{{ location.address }}</span>
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="location-actions">
+
+          <button class="view-btn" (click)="viewLocation(location)">
+            <mat-icon>visibility</mat-icon>
+            View Details
+          </button>
+
+          <button class="edit-btn" (click)="editLocation(location)">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- NO DATA -->
+    <div class="no-data" *ngIf="filteredLocations.length === 0">
+      <mat-icon>location_off</mat-icon>
+      <p>No locations found.</p>
+    </div>
+
+  </div>
+
+</div>

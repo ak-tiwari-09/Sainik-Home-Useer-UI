@@ -1,0 +1,276 @@
+<div class="support-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+    <div>
+      <h2>Support / Enquiry</h2>
+      <p>Manage customer enquiries and support requests</p>
+    </div>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card blue">
+      <div class="summary-icon">
+        <mat-icon>support_agent</mat-icon>
+      </div>
+      <div>
+        <span>Total Enquiries</span>
+        <h2>{{ totalEnquiries }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card orange">
+      <div class="summary-icon">
+        <mat-icon>mark_email_unread</mat-icon>
+      </div>
+      <div>
+        <span>Open Enquiries</span>
+        <h2>{{ openEnquiries }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card purple">
+      <div class="summary-icon">
+        <mat-icon>pending_actions</mat-icon>
+      </div>
+      <div>
+        <span>In Progress</span>
+        <h2>{{ inProgressEnquiries }}</h2>
+      </div>
+    </div>
+
+    <div class="summary-card green">
+      <div class="summary-icon">
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <div>
+        <span>Resolved</span>
+        <h2>{{ resolvedEnquiries }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ENQUIRY TABLE -->
+  <div class="enquiry-panel">
+
+    <div class="panel-header">
+      <h3>
+        <mat-icon>contact_support</mat-icon>
+        Customer Enquiries
+      </h3>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-section">
+
+      <div class="search-box">
+        <mat-icon>search</mat-icon>
+        <input type="text" placeholder="Search by enquiry ID, customer..." [value]="searchText"
+          (input)="onSearchChange($event)">
+      </div>
+
+      <select [value]="selectedStatus" (change)="onStatusChange($event)">
+        <option>All Status</option>
+        <option>Open</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+      </select>
+
+      <select [value]="selectedPriority" (change)="onPriorityChange($event)">
+        <option>All Priorities</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+      </select>
+
+      <button class="reset-btn" (click)="resetFilters()">
+        <mat-icon>refresh</mat-icon>
+        Reset
+      </button>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+      <table class="enquiry-table">
+
+        <thead>
+          <tr>
+            <th>Enquiry ID</th>
+            <th>Customer Name</th>
+            <th>Subject</th>
+            <th>Category</th>
+            <th>Date</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let item of paginatedEnquiries">
+
+            <td class="enquiry-id">{{ item.id }}</td>
+
+            <td>
+              <div class="customer-info">
+                <strong>{{ item.name }}</strong>
+                <small>{{ item.email }}</small>
+              </div>
+            </td>
+
+            <td>{{ item.subject }}</td>
+
+            <td>{{ item.category }}</td>
+
+            <td>{{ item.date }}</td>
+
+            <td>
+              <span class="priority" [ngClass]="item.priority.toLowerCase()">
+                {{ item.priority }}
+              </span>
+            </td>
+
+            <td>
+              <span class="status" [ngClass]="item.status.toLowerCase().replace(' ', '-')">
+                {{ item.status }}
+              </span>
+            </td>
+
+            <td>
+              <button class="view-btn" title="View Enquiry" (click)="viewEnquiry(item)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredEnquiries.length === 0">
+            <td colspan="8" class="no-data">
+              No enquiries found.
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="pagination-section">
+
+      <span>
+        Showing {{ startRecord }} to {{ endRecord }}
+        of {{ filteredEnquiries.length }} enquiries
+      </span>
+
+      <div class="pagination-buttons">
+
+        <button [disabled]="currentPage === 1" (click)="changePage(currentPage - 1)">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+
+        <button *ngFor="let page of [].constructor(totalPages); let i = index" [class.active]="currentPage === i + 1"
+          (click)="changePage(i + 1)">
+          {{ i + 1 }}
+        </button>
+
+        <button [disabled]="currentPage === totalPages || totalPages === 0" (click)="changePage(currentPage + 1)">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ENQUIRY DETAILS -->
+  <div class="details-overlay" *ngIf="selectedEnquiry">
+
+    <div class="details-modal">
+
+      <div class="modal-header">
+        <div>
+          <h3>Enquiry Details</h3>
+          <small>{{ selectedEnquiry.id }}</small>
+        </div>
+
+        <button class="close-btn" (click)="closeDetails()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="details-body">
+
+        <div class="detail-row">
+          <label>Customer Name</label>
+          <strong>{{ selectedEnquiry.name }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <label>Email Address</label>
+          <strong>{{ selectedEnquiry.email }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <label>Phone Number</label>
+          <strong>{{ selectedEnquiry.phone }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <label>Subject</label>
+          <strong>{{ selectedEnquiry.subject }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <label>Category</label>
+          <strong>{{ selectedEnquiry.category }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <label>Message</label>
+          <p>{{ selectedEnquiry.message }}</p>
+        </div>
+
+        <div class="detail-row">
+          <label>Priority</label>
+          <strong>{{ selectedEnquiry.priority }}</strong>
+        </div>
+
+        <div class="detail-row">
+          <label>Update Status</label>
+
+          <select [value]="selectedEnquiry.status" (change)="updateStatus($any($event.target).value)">
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
+        </div>
+
+        <div class="reply-section">
+          <label>Reply to Customer</label>
+
+          <textarea rows="4" placeholder="Enter your reply..." [value]="replyText"
+            (input)="replyText = $any($event.target).value">
+          </textarea>
+
+          <button class="send-btn" [disabled]="!replyText.trim()" (click)="sendReply()">
+            <mat-icon>send</mat-icon>
+            Send Reply
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

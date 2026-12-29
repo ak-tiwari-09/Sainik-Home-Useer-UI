@@ -8,7 +8,7 @@ import { AppComponent } from './app.component';
 import { SidebarComponent } from './layout/sidebar/sidebar.component';
 import { HeaderComponent } from './layout/header/header.component';
 import { DashboardLayoutComponent } from './layout/dashboard-layout/dashboard-layout.component';
-import { SectionPlaceholderComponent } from './features/section-placeholder/section-placeholder.component';
+import { SectionPlaceholderComponent } from './features/User/section-placeholder/section-placeholder.component';
 import { MatIconModule } from './shared/mat-icon/mat-icon.module';
 
 @NgModule({

@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, delay, map, tap } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
 
 export interface CancelReservationRequest {
   bookingId: string;
@@ -144,17 +145,33 @@ export class ReservationService {
   }
 
   // Completed
-  getCompletedBookings(): Observable<ApiBookingItem[]> {
-    return this.http.get<ApiBookingItem[]>(this.completedBookingsUrl).pipe(
-      map((res) => (Array.isArray(res) ? res : [])),
-      catchError(() => of([]))
+  // getCompletedBookings(): Observable<ApiBookingItem[]> {
+  //   return this.http.get<ApiBookingItem[]>(this.completedBookingsUrl).pipe(
+  //     map((res) => (Array.isArray(res) ? res : [])),
+  //     catchError(() => of([]))
+  //   );
+  // }
+    // Completed Bookings
+  getCompletedBookings() {
+    return this.http.get<ApiBookingItem[]>(
+      `${environment.apiUrl}api/Location/bookings/GetAllcompleted`
     );
   }
+  
 
   getBookingDetails(bookingId: number): Observable<BookingDetailsApiResponse | null> {
     return this.http
       .get<BookingDetailsApiResponse>(`https://sainikhmsapi.esdinfra.com/api/Location/bookings/${bookingId}/Bookingdetails`)
       .pipe(catchError(() => of(null)));
+  }
+
+  getGuestBookings(guestId: number = 1): Observable<ApiBookingItem[]> {
+    return this.http
+      .get<ApiBookingItem[]>(`https://sainikhmsapi.esdinfra.com/api/Location/guests/${guestId}/bookings`)
+      .pipe(
+        map((res) => (Array.isArray(res) ? res : [])),
+        catchError(() => of([]))
+      );
   }
 
   getCreatedReservations(): StoredReservation[] {

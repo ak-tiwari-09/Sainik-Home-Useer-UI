@@ -1,0 +1,254 @@
+
+<div class="admin-users-container">
+
+  <!-- PAGE HEADER -->
+  <div class="page-heading">
+    <div>
+      <h2>
+        <mat-icon>manage_accounts</mat-icon>
+        Admin Users
+      </h2>
+      <p>Manage administrator accounts, roles and access permissions.</p>
+    </div>
+
+    <button class="add-btn" (click)="openAddForm()">
+      <mat-icon>person_add</mat-icon>
+      Add Admin
+    </button>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <div class="summary-grid">
+
+    <div class="summary-card">
+      <div class="summary-top">
+        <span>Total Admins</span>
+        <mat-icon>groups</mat-icon>
+      </div>
+      <h2>{{totalAdmins}}</h2>
+    </div>
+
+    <div class="summary-card active-card">
+      <div class="summary-top">
+        <span>Active</span>
+        <mat-icon>check_circle</mat-icon>
+      </div>
+      <h2>{{activeAdmins}}</h2>
+    </div>
+
+    <div class="summary-card inactive-card">
+      <div class="summary-top">
+        <span>Inactive</span>
+        <mat-icon>block</mat-icon>
+      </div>
+      <h2>{{inactiveAdmins}}</h2>
+    </div>
+
+    <div class="summary-card super-card">
+      <div class="summary-top">
+        <span>Super Admins</span>
+        <mat-icon>admin_panel_settings</mat-icon>
+      </div>
+      <h2>{{superAdmins}}</h2>
+    </div>
+
+  </div>
+
+  <!-- ADMIN TABLE -->
+  <div class="table-card">
+
+    <!-- FILTERS -->
+    <div class="filter-section">
+
+      <div class="search-box">
+        <mat-icon>search</mat-icon>
+        <input
+          type="text"
+          placeholder="Search admins by name, email or phone..."
+          [(ngModel)]="searchText">
+      </div>
+
+      <select [(ngModel)]="selectedRole">
+        <option value="All">All Roles</option>
+        <option *ngFor="let role of roles" [value]="role">
+          {{role}}
+        </option>
+      </select>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="All">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+      <table class="admin-table">
+
+        <thead>
+          <tr>
+            <th>ADMIN</th>
+            <th>ROLE</th>
+            <th>STATUS</th>
+            <th>LAST LOGIN</th>
+            <th>CREATED</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr *ngFor="let admin of filteredAdmins">
+
+            <td>
+              <div class="admin-info">
+                <div class="admin-avatar">
+                  {{getInitials(admin.name)}}
+                </div>
+
+                <div>
+                  <strong>{{admin.name}}</strong>
+                  <span>{{admin.email}}</span>
+                  <small>{{admin.phone}}</small>
+                </div>
+              </div>
+            </td>
+
+            <td>
+              <span class="role-badge" [ngClass]="getRoleClass(admin.role)">
+                {{admin.role}}
+              </span>
+            </td>
+
+            <td>
+              <span
+                class="status-badge"
+                [class.active]="admin.status === 'Active'"
+                [class.inactive]="admin.status === 'Inactive'">
+                {{admin.status}}
+              </span>
+            </td>
+
+            <td>{{admin.lastLogin}}</td>
+            <td>{{admin.createdDate}}</td>
+
+            <td>
+              <div class="action-buttons">
+
+                <button
+                  title="View"
+                  class="view-action"
+                  (click)="viewAdmin(admin)">
+                  <mat-icon>visibility</mat-icon>
+                </button>
+
+                <button
+                  title="Edit"
+                  class="edit-action"
+                  (click)="editAdmin(admin)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button
+                  [title]="admin.status === 'Active' ? 'Deactivate' : 'Activate'"
+                  class="status-action"
+                  (click)="toggleStatus(admin)">
+                  <mat-icon>
+                    {{admin.status === 'Active' ? 'block' : 'check_circle'}}
+                  </mat-icon>
+                </button>
+
+                <button
+                  title="Delete"
+                  class="delete-action"
+                  (click)="deleteAdmin(admin)">
+                  <mat-icon>delete_outline</mat-icon>
+                </button>
+
+              </div>
+            </td>
+
+          </tr>
+
+          <tr *ngIf="filteredAdmins.length === 0">
+            <td colspan="6" class="no-data">
+              <mat-icon>search_off</mat-icon>
+              <p>No admin users found.</p>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-footer">
+      Showing {{filteredAdmins.length}} of {{totalAdmins}} administrators
+    </div>
+
+  </div>
+
+</div>
+
+<!-- VIEW ADMIN MODAL ONLY -->
+<div class="modal-overlay" *ngIf="selectedAdmin">
+
+  <div class="admin-modal view-modal">
+
+    <div class="modal-header">
+      <div>
+        <h2>Admin Details</h2>
+        <p>Administrator account information.</p>
+      </div>
+
+      <button class="close-btn" (click)="closeView()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="view-profile">
+      <div class="large-avatar">
+        {{getInitials(selectedAdmin.name)}}
+      </div>
+
+      <h3>{{selectedAdmin.name}}</h3>
+      <span>{{selectedAdmin.role}}</span>
+    </div>
+
+    <div class="details-grid">
+
+      <div>
+        <label>Email Address</label>
+        <strong>{{selectedAdmin.email}}</strong>
+      </div>
+
+      <div>
+        <label>Phone Number</label>
+        <strong>{{selectedAdmin.phone}}</strong>
+      </div>
+
+      <div>
+        <label>Status</label>
+        <strong>{{selectedAdmin.status}}</strong>
+      </div>
+
+      <div>
+        <label>Last Login</label>
+        <strong>{{selectedAdmin.lastLogin}}</strong>
+      </div>
+
+      <div>
+        <label>Created Date</label>
+        <strong>{{selectedAdmin.createdDate}}</strong>
+      </div>
+
+    </div>
+
+    <div class="modal-actions">
+      <button class="cancel-btn" (click)="closeView()">Close</button>
+    </div>
+
+  </div>
+
+</div>
