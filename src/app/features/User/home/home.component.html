@@ -56,44 +56,66 @@
   <section class="home-booking-section">
     <div class="home-booking-box">
 
-      <div class="home-booking-heading">
-        <h2>Find Your Room</h2>
-        <p>Search and book your comfortable stay</p>
-      </div>
-
       <form class="home-booking-form" (ngSubmit)="searchRooms()">
 
         <div class="home-form-field">
-          <label>State</label>
-          <select name="stateId" [(ngModel)]="search.stateId">
-            <option value="">All States</option>
-            <option *ngFor="let st of states" [value]="st.stateId">
-              {{ st.stateName }}
-            </option>
-          </select>
+          <div class="field-icon-wrap">
+            <mat-icon>location_on</mat-icon>
+          </div>
+          <div class="field-input-wrap">
+            <label>Location</label>
+            <select name="stateId" [(ngModel)]="search.stateId">
+              <option value="">All States</option>
+              <option *ngFor="let st of states" [value]="st.stateId">
+                {{ st.stateName }}
+              </option>
+            </select>
+          </div>
         </div>
 
-        <div class="home-form-field">
-          <label>Check In</label>
-          <input type="date" name="checkIn" [(ngModel)]="search.checkIn" [min]="today" required>
-        </div>
+        <div class="home-form-divider"></div>
 
         <div class="home-form-field">
-          <label>Check Out</label>
-          <input type="date" name="checkOut" [(ngModel)]="search.checkOut" [min]="search.checkIn || today" required>
+          <div class="field-icon-wrap">
+            <mat-icon>calendar_month</mat-icon>
+          </div>
+          <div class="field-input-wrap">
+            <label>Check In</label>
+            <input type="date" name="checkIn" [(ngModel)]="search.checkIn" [min]="today" required>
+          </div>
         </div>
 
+        <div class="home-form-divider"></div>
+
         <div class="home-form-field">
-          <label>Guests</label>
-          <select name="guests" [(ngModel)]="search.guests">
-            <option *ngFor="let g of guestOptions" [value]="g.guestCount">
-              {{ g.displayName }}
-            </option>
-          </select>
+          <div class="field-icon-wrap">
+            <mat-icon>calendar_month</mat-icon>
+          </div>
+          <div class="field-input-wrap">
+            <label>Check Out</label>
+            <input type="date" name="checkOut" [(ngModel)]="search.checkOut" [min]="search.checkIn || today" required>
+          </div>
+        </div>
+
+        <div class="home-form-divider"></div>
+
+        <div class="home-form-field">
+          <div class="field-icon-wrap">
+            <mat-icon>groups</mat-icon>
+          </div>
+          <div class="field-input-wrap">
+            <label>Guests</label>
+            <select name="guests" [(ngModel)]="search.guests">
+              <option *ngFor="let g of guestOptions" [value]="g.guestCount">
+                {{ g.displayName }}
+              </option>
+            </select>
+          </div>
         </div>
 
         <button type="submit" class="home-search-btn">
-          Search Rooms
+          <mat-icon>search</mat-icon>
+          <span>Search Rooms</span>
         </button>
 
       </form>
@@ -101,6 +123,52 @@
       <p class="home-search-error" *ngIf="searchError">
         {{ searchError }}
       </p>
+
+    </div>
+  </section>
+
+  <!-- Facilities -->
+  <section class="home-facilities-section" id="facilities">
+
+    <div class="home-section-heading">
+      <span class="home-section-tag">OUR FACILITIES</span>
+      <h2>Everything You Need for a Comfortable Stay</h2>
+      <p>Enjoy convenient facilities throughout your stay.</p>
+    </div>
+
+    <div class="home-facilities-grid">
+
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>hotel</mat-icon>
+        </div>
+        <h3>Comfortable Rooms</h3>
+        <p>Clean, spacious and well-maintained rooms.</p>
+      </div>
+
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>wifi</mat-icon>
+        </div>
+        <h3>Free Wi-Fi</h3>
+        <p>Stay connected with internet access.</p>
+      </div>
+
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>room_service</mat-icon>
+        </div>
+        <h3>Food Services</h3>
+        <p>Convenient dining facilities for guests.</p>
+      </div>
+
+      <div class="home-facility-card">
+        <div class="home-facility-icon">
+          <mat-icon>verified_user</mat-icon>
+        </div>
+        <h3>Safe Environment</h3>
+        <p>Enjoy a secure and peaceful environment.</p>
+      </div>
 
     </div>
   </section>
@@ -142,12 +210,12 @@
           <div class="home-room-amenities">
             <span>
               <mat-icon>hotel</mat-icon>
-              {{ room.beds }} Bed
+              {{ room.beds }} {{ room.beds === 1 ? 'Bed' : 'Beds' }}
             </span>
 
             <span>
-              <mat-icon>group</mat-icon>
-              {{ room.guests }} Guests
+              <mat-icon>person</mat-icon>
+              {{ room.guests }} {{ room.guests === 1 ? 'Guest' : 'Guests' }}
             </span>
 
             <span>
@@ -159,7 +227,7 @@
           <div class="home-room-footer">
 
             <div class="home-room-price">
-              <h3>₹{{ room.price }}</h3>
+              <h3>₹ {{ room.price | number }}</h3>
               <span>/ night</span>
             </div>
 
@@ -180,52 +248,6 @@
       </button>
     </div>
 
-  </section>
-
-  <!-- Facilities -->
-  <section class="home-facilities-section" id="facilities">
-
-    <div class="home-section-heading">
-      <span class="home-section-tag">OUR FACILITIES</span>
-      <h2>Everything You Need for a Comfortable Stay</h2>
-      <p>Enjoy convenient facilities throughout your stay.</p>
-    </div>
-
-    <div class="home-facilities-grid">
-
-      <div class="home-facility-card">
-        <div class="home-facility-icon">
-          <mat-icon>hotel</mat-icon>
-        </div>
-        <h3>Comfortable Rooms</h3>
-        <p>Clean, spacious and well-maintained rooms.</p>
-      </div>
-
-      <div class="home-facility-card">
-        <div class="home-facility-icon">
-          <mat-icon>wifi</mat-icon>
-        </div>
-        <h3>Free Wi-Fi</h3>
-        <p>Stay connected with internet access.</p>
-      </div>
-
-      <div class="home-facility-card">
-        <div class="home-facility-icon">
-          <mat-icon>restaurant</mat-icon>
-        </div>
-        <h3>Food Services</h3>
-        <p>Convenient dining facilities for guests.</p>
-      </div>
-
-      <div class="home-facility-card">
-        <div class="home-facility-icon">
-          <mat-icon>security</mat-icon>
-        </div>
-        <h3>Safe Environment</h3>
-        <p>Enjoy a secure and peaceful environment.</p>
-      </div>
-
-    </div>
   </section>
 
   <!-- About Section -->

@@ -92,39 +92,6 @@ export class HomeComponent implements OnInit {
       beds: 1,
       guests: 1,
       price: 1500
-    },
-
-    {
-      name: 'Executive Room',
-      location: 'Bangalore',
-      type: 'Premium',
-      description: 'Enjoy a comfortable stay in an elegant and peaceful room.',
-      image: 'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=800',
-      beds: 2,
-      guests: 2,
-      price: 3000
-    },
-
-    {
-      name: 'Comfort Double Room',
-      location: 'Delhi',
-      type: 'Comfort Stay',
-      description: 'Well-maintained room suitable for a comfortable stay.',
-      image: 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=800',
-      beds: 2,
-      guests: 2,
-      price: 2200
-    },
-
-    {
-      name: 'Family Suite',
-      location: 'Pune',
-      type: 'Family Stay',
-      description: 'Spacious suite designed for families and group stays.',
-      image: 'https://images.unsplash.com/photo-1591088398332-8a7791972843?w=800',
-      beds: 3,
-      guests: 5,
-      price: 4500
     }
 
   ];
