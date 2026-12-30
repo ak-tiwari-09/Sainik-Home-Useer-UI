@@ -618,3 +618,67 @@
     opacity: 1;
   }
 }
+
+.inquiries-section {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.inquiries-loading {
+  font-size: 13px;
+  color: #64748b;
+  margin: 8px 0 0;
+}
+
+.inquiries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.inquiry-item {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.inquiry-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  strong {
+    font-size: 13.5px;
+    color: #0f172a;
+  }
+}
+
+.inquiry-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #b45309;
+
+  &.resolved {
+    background: #dcfce7;
+    color: #15803d;
+  }
+}
+
+.inquiry-message {
+  margin: 6px 0 4px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.45;
+}
+
+.inquiry-date {
+  font-size: 11.5px;
+  color: #94a3b8;
+}

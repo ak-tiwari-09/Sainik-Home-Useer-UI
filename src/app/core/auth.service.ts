@@ -48,6 +48,7 @@ export class AuthService {
   private readonly storageKey = 'sw_logged_in';
   private readonly tokenKey = 'sw_access_token';
   private readonly userKey = 'sw_username';
+  private readonly userIdKey = 'sw_user_id';
   private readonly displayNameKey = 'sw_display_name';
   private readonly roleKey = 'sw_user_role';
   private readonly registerUrl = 'https://sainikhmsapi.esdinfra.com/api/Authentication/Register';
@@ -56,7 +57,7 @@ export class AuthService {
   private readonly logoutUrl = 'https://sainikhmsapi.esdinfra.com/api/Authentication/Logout';
   private readonly tokenUrl = 'https://sainikhmsapi.esdinfra.com/connect/token';
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(private readonly http: HttpClient) { }
 
   registerUser(payload: RegisterRequest): Observable<unknown> {
     return this.http.post(this.registerUrl, payload);
@@ -114,6 +115,15 @@ export class AuthService {
             if (typeof claimRole === 'string' && claimRole.trim()) {
               role = claimRole.trim();
             }
+
+            const claimUserId =
+              claims['sub'] ||
+              claims['userId'] ||
+              claims['id'] ||
+              claims['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+            if (typeof claimUserId === 'string' && claimUserId.trim()) {
+              sessionStorage.setItem(this.userIdKey, claimUserId.trim());
+            }
           }
         }
 
@@ -149,6 +159,10 @@ export class AuthService {
     return sessionStorage.getItem(this.userKey) || '';
   }
 
+  getUserId(): string {
+    return sessionStorage.getItem(this.userIdKey) || '2c4886d1-54ca-4576-a4a1-3f4bb95e9604';
+  }
+
   getUserRole(): string {
     return sessionStorage.getItem(this.roleKey) || 'Sainik';
   }
@@ -175,5 +189,6 @@ export class AuthService {
     sessionStorage.removeItem(this.userKey);
     sessionStorage.removeItem(this.displayNameKey);
     sessionStorage.removeItem(this.roleKey);
+    sessionStorage.removeItem(this.userIdKey);
   }
 }

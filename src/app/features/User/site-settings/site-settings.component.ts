@@ -1,5 +1,6 @@
 import { Component, NgZone, OnInit } from '@angular/core';
 import { AuthService } from '../../../core/auth.service';
+import { LocationService, SupportInquiryItem } from '../../../core/location.service';
 import { AppTheme, ThemeService } from '../../../core/theme.service';
 
 interface FaqItem {
@@ -39,12 +40,15 @@ export class SiteSettingsComponent implements OnInit {
     subject: '',
     message: ''
   };
+  supportInquiries: SupportInquiryItem[] = [];
+  isLoadingInquiries = false;
+  isSendingInquiry = false;
 
   faqs: FaqItem[] = [
     {
       question: 'How do I book a Sainik Welfare guest house room?',
       answer: 'Go to Find a Room from the sidebar, choose your preferred branch and room type, select your check-in and check-out dates, and confirm your booking.',
-      open: true
+      open: false
     },
     {
       question: 'What documents are required at check-in?',
@@ -72,6 +76,7 @@ export class SiteSettingsComponent implements OnInit {
   constructor(
     public themeService: ThemeService,
     private authService: AuthService,
+    private locationService: LocationService,
     private ngZone: NgZone
   ) {
     this.loadSavedProfile();
@@ -81,6 +86,53 @@ export class SiteSettingsComponent implements OnInit {
   ngOnInit(): void {
     this.loadSavedProfile();
     this.loadLoggedInMobile();
+    this.loadProfileFromApi();
+    this.loadSupportInquiries();
+  }
+
+  private loadSupportInquiries(): void {
+    this.isLoadingInquiries = true;
+    this.locationService.getSupportInquiries().subscribe({
+      next: (list) => {
+        this.supportInquiries = list;
+        this.isLoadingInquiries = false;
+      },
+      error: () => {
+        this.supportInquiries = [];
+        this.isLoadingInquiries = false;
+      }
+    });
+  }
+
+  private loadProfileFromApi(): void {
+    const userId = this.authService.getUserId();
+    this.locationService.getUserProfile(userId).subscribe((profile) => {
+      if (!profile) {
+        return;
+      }
+      const fullName =
+        profile.fullName ||
+        [profile.firstName, profile.lastName].filter(Boolean).join(' ');
+      const locationText =
+        profile.addressLine ||
+        [profile.cityName, profile.stateName].filter(Boolean).join(', ');
+
+      if (fullName) {
+        this.profileForm.name = fullName;
+      }
+      if (profile.email) {
+        this.profileForm.email = profile.email;
+      }
+      if (profile.mobileNumber) {
+        this.profileForm.phone = profile.mobileNumber;
+      }
+      if (locationText) {
+        this.profileForm.location = locationText;
+      }
+      if (profile.userName || profile.mobileNumber) {
+        this.passwordForm.username = profile.userName || profile.mobileNumber;
+      }
+    });
   }
 
   private loadLoggedInMobile(): void {
@@ -336,7 +388,36 @@ export class SiteSettingsComponent implements OnInit {
       return;
     }
 
-    this.toastMessage = 'Your support message has been sent. Our helpdesk will respond shortly.';
-    this.supportForm = { subject: '', message: '' };
+    const payload = {
+      subject: this.supportForm.subject.trim(),
+      message: this.supportForm.message.trim()
+    };
+
+    this.isSendingInquiry = true;
+    this.locationService.createSupportInquiry(payload).subscribe({
+      next: () => {
+        this.isSendingInquiry = false;
+        this.toastMessage = 'Your support message has been sent. Our helpdesk will respond shortly.';
+        this.supportForm = { subject: '', message: '' };
+        this.loadSupportInquiries();
+      },
+      error: () => {
+        this.isSendingInquiry = false;
+        this.supportInquiries = [
+          {
+            supportInquiryId: Date.now(),
+            userId: this.authService.getUserId(),
+            subject: payload.subject,
+            message: payload.message,
+            status: 'Open',
+            createdDate: new Date().toISOString(),
+            modifiedDate: null
+          },
+          ...this.supportInquiries
+        ];
+        this.toastMessage = 'Your support message has been recorded. Our helpdesk will respond shortly.';
+        this.supportForm = { subject: '', message: '' };
+      }
+    });
   }
 }

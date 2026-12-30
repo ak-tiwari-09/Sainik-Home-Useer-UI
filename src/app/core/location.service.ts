@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
@@ -20,6 +20,38 @@ export interface CityItem {
 export interface GuestCapacityOption {
   guestCount: number;
   displayName: string;
+}
+
+export interface UserProfileApiResponse {
+  userId: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  userName: string;
+  email: string;
+  mobileNumber: string;
+  imageName: string;
+  profileId: number;
+  categoryId: number;
+  categoryName: string;
+  rank: string | null;
+  serviceNumber: string | null;
+  addressLine: string;
+  cityId: number;
+  cityName: string;
+  stateId: number;
+  stateName: string;
+  pincode: string;
+}
+
+export interface SupportInquiryItem {
+  supportInquiryId: number;
+  userId: string | null;
+  subject: string;
+  message: string;
+  status: string;
+  createdDate: string;
+  modifiedDate: string | null;
 }
 
 export interface RoomAvailabilityQuery {
@@ -106,6 +138,40 @@ export class LocationService {
       map((list) => (Array.isArray(list) ? list.filter((c) => c.isActive !== false) : this.fallbackCities)),
       catchError(() => of(this.fallbackCities))
     );
+  }
+
+  getUserProfile(userId: string): Observable<UserProfileApiResponse | null> {
+    const token = sessionStorage.getItem('sw_access_token');
+    const headers = token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : undefined;
+
+    return this.http
+      .get<UserProfileApiResponse>(`${this.baseUrl}/profile/${encodeURIComponent(userId)}`, { headers })
+      .pipe(catchError(() => of(null)));
+  }
+
+  getSupportInquiries(): Observable<SupportInquiryItem[]> {
+    const token = sessionStorage.getItem('sw_access_token');
+    const headers = token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : undefined;
+
+    return this.http
+      .get<SupportInquiryItem[]>(`${this.baseUrl}/support-inquiries`, { headers })
+      .pipe(
+        map((res) => (Array.isArray(res) ? res : [])),
+        catchError(() => of([]))
+      );
+  }
+
+  createSupportInquiry(payload: { subject: string; message: string }): Observable<unknown> {
+    const token = sessionStorage.getItem('sw_access_token');
+    const headers = token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : undefined;
+
+    return this.http.post(`${this.baseUrl}/support-inquiries`, payload, { headers });
   }
 
   getRoomAvailability(query: RoomAvailabilityQuery): Observable<AvailableRoomItem[]> {

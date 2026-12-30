@@ -239,10 +239,32 @@
     </div>
 
     <div class="card-footer-actions">
-      <button type="button" class="send-btn" (click)="sendSupportMessage()">
+      <button type="button" class="send-btn" [disabled]="isSendingInquiry" (click)="sendSupportMessage()">
         <mat-icon>send</mat-icon>
-        <span>Send Message</span>
+        <span>{{ isSendingInquiry ? 'Sending...' : 'Send Message' }}</span>
       </button>
+    </div>
+
+    <!-- Support Inquiries History -->
+    <div class="inquiries-section" *ngIf="isLoadingInquiries || supportInquiries.length > 0">
+      <h3 class="faq-heading">Your Support Inquiries</h3>
+
+      <p class="inquiries-loading" *ngIf="isLoadingInquiries">Loading support inquiries...</p>
+
+      <div class="inquiries-list" *ngIf="!isLoadingInquiries">
+        <div class="inquiry-item" *ngFor="let item of supportInquiries">
+          <div class="inquiry-top">
+            <strong>{{ item.subject }}</strong>
+            <span
+              class="inquiry-status"
+              [class.resolved]="(item.status || '').toLowerCase() === 'resolved'">
+              {{ item.status || 'Open' }}
+            </span>
+          </div>
+          <p class="inquiry-message">{{ item.message }}</p>
+          <span class="inquiry-date">{{ item.createdDate | date: 'dd MMM yyyy, hh:mm a' }}</span>
+        </div>
+      </div>
     </div>
 
     <!-- Frequently Asked Questions -->
