@@ -31,19 +31,44 @@ export class HeaderComponent implements OnInit, OnDestroy {
     {
       title: 'Reservation Confirmed',
       detail: 'Booking ID BW20260045 at Bengaluru Branch is confirmed.',
-      time: '2h ago'
+      time: '2h ago',
+      icon: 'hotel',
+      unread: true
     },
     {
       title: 'Reward Points Credited',
       detail: 'You now have 250 Reward Points available.',
-      time: '1d ago'
+      time: '1d ago',
+      icon: 'stars',
+      unread: true
+    },
+    {
+      title: 'Payment Receipt Ready',
+      detail: 'Invoice for your recent stay is available to download.',
+      time: '2d ago',
+      icon: 'receipt_long',
+      unread: false
     }
   ];
+
+  get unreadCount(): number {
+    return this.notifications.filter((n) => n.unread).length;
+  }
+
+  markAllRead(event: MouseEvent): void {
+    event.stopPropagation();
+    this.notifications = this.notifications.map((n) => ({ ...n, unread: false }));
+  }
+
+  markAsRead(item: { unread: boolean }, event: MouseEvent): void {
+    event.stopPropagation();
+    item.unread = false;
+  }
 
   constructor(
     private elementRef: ElementRef,
     private authService: AuthService
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     this.userName = this.authService.getDisplayName();

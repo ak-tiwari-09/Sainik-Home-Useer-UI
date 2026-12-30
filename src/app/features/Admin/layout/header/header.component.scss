@@ -1,0 +1,165 @@
+
+.top-header {
+  height: 58px;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  border-bottom: 1px solid #e9edf4;
+  box-shadow: 0 2px 7px rgba(0,0,0,.03);
+  position: relative;
+  z-index: 10;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu-toggle {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: #f5f7fb;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #24344d;
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: #eaf0fa;
+}
+
+.welcome-text h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #17243b;
+  margin: 0 0 2px;
+}
+
+.welcome-text p {
+  font-size: 12px;
+  color: #7c8798;
+  margin: 0;
+}
+
+.notification-btn {
+  width: 35px;
+  height: 35px;
+  border: 0;
+  background: transparent;
+  color: #29364b;
+  position: relative;
+  cursor: pointer;
+}
+
+.notification-count {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #e63950;
+  color: white;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  font-size: 9px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #26344b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.profile-avatar {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: #e5f0ff;
+  color: #2473d2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: 43px;
+  right: 0;
+  width: 175px;
+  padding: 7px;
+  background: #fff;
+  border: 1px solid #e9edf4;
+  border-radius: 9px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.12);
+}
+
+.profile-dropdown a {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  text-decoration: none;
+  color: #344157;
+  font-size: 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.profile-dropdown a:hover {
+  background: #f1f5fc;
+}
+
+.profile-dropdown mat-icon {
+  font-size: 17px;
+  width: 18px;
+  height: 18px;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #edf0f5;
+  margin: 5px 0;
+}
+
+.profile-dropdown .dropdown-logout {
+  color: #e14a53;
+}
+
+@media(max-width: 600px) {
+  .top-header {
+    padding: 0 10px;
+  }
+
+  .welcome-text p {
+    display: none;
+  }
+
+  .header-left {
+    gap: 8px;
+  }
+
+  .profile-name,
+  .dropdown-icon {
+    display: none;
+  }
+}

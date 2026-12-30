@@ -1,0 +1,206 @@
+:host {
+  display: block;
+}
+
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 230px;
+  height: 100vh;
+  background: linear-gradient(180deg, #102d5a, #102b55);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  z-index: 1000;
+  transition: width 0.3s ease, transform 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar.collapsed {
+  width: 72px;
+}
+
+/* Logo section */
+.brand-section {
+  position: relative;
+  width: 100%;
+  min-height: 135px;
+  padding: 12px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.brand-logo {
+  display: block;
+  width: 150px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.collapse-btn {
+  position: absolute;
+  top: 8px;
+  right: 5px;
+  z-index: 2;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+}
+
+.collapse-btn mat-icon {
+  font-size: 23px;
+}
+
+/* Sidebar menu */
+.sidebar-content {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 13px 9px;
+}
+
+.sidebar-content::-webkit-scrollbar {
+  width: 3px;
+}
+
+.sidebar-content::-webkit-scrollbar-thumb {
+  background: #6c86a9;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-item {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 11px;
+  color: #e0e8f4;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.nav-icon {
+  font-size: 21px;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.nav-item.active {
+  background: linear-gradient(90deg, #1762c6, #347fe2);
+  color: #fff;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.15);
+}
+
+/* Collapsed sidebar */
+.sidebar.collapsed .brand-section {
+  min-height: 90px;
+  padding: 8px 5px;
+}
+
+.sidebar.collapsed .brand-logo {
+  width: 55px;
+  height: 55px;
+}
+
+.sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding: 0;
+}
+
+/* Logout */
+.sidebar-bottom {
+  padding: 12px 9px;
+}
+
+.sidebar-line {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+  margin-bottom: 10px;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: transparent;
+  color: #ff656c;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.logout-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+}
+
+.sidebar.collapsed .logout-btn {
+  justify-content: center;
+}
+
+/* Mobile overlay */
+.sidebar-overlay {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .sidebar,
+  .sidebar.collapsed {
+    width: 255px;
+    transform: translateX(-100%);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 999;
+  }
+
+  .collapse-btn {
+    display: none;
+  }
+
+  .sidebar.collapsed .nav-item {
+    justify-content: flex-start;
+    padding: 0 11px;
+  }
+
+  .sidebar.collapsed .brand-logo {
+    width: 150px;
+    height: 100px;
+  }
+}

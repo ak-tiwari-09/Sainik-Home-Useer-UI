@@ -180,3 +180,8 @@ body .app-container .page-content table thead tr {
 body .app-container .page-content table th {
   color: var(--theme-heading);
 }
+
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}

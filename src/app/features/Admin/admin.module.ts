@@ -4,7 +4,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { MatIconModule } from '../../shared/mat-icon/mat-icon.module';
 import { AdminRoutingModule } from './admin-routing.module';
-import { AdminLayoutComponent } from './layout/admin-layout.component';
+import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
+import { HeaderComponent as AdminHeaderComponent } from './layout/header/header.component';
+import { SidebarComponent as AdminSidebarComponent } from './layout/sidebar/sidebar.component';
 import { LoginComponent } from './login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AdminUsersComponent } from './admin-users/admin-users.component';
@@ -24,6 +26,8 @@ import { SiteSettingsComponent } from './site-settings/site-settings.component';
 @NgModule({
   declarations: [
     AdminLayoutComponent,
+    AdminHeaderComponent,
+    AdminSidebarComponent,
     LoginComponent,
     DashboardComponent,
     AdminUsersComponent,

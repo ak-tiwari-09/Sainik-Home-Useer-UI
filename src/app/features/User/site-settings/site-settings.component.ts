@@ -1,4 +1,5 @@
 import { Component, NgZone, OnInit } from '@angular/core';
+import { AuthService } from '../../../core/auth.service';
 import { AppTheme, ThemeService } from '../../../core/theme.service';
 
 interface FaqItem {
@@ -24,7 +25,7 @@ export class SiteSettingsComponent implements OnInit {
   };
 
   passwordForm = {
-    username: '9876543234',
+    username: '',
     oldPassword: '',
     newPassword: '',
     confirmPassword: ''
@@ -64,16 +65,29 @@ export class SiteSettingsComponent implements OnInit {
 
   toastMessage = '';
   errorMessage = '';
+  isSaving = false;
+  isUpdatingPassword = false;
+  isThemeExpanded = false;
 
   constructor(
     public themeService: ThemeService,
+    private authService: AuthService,
     private ngZone: NgZone
   ) {
     this.loadSavedProfile();
+    this.loadLoggedInMobile();
   }
 
   ngOnInit(): void {
     this.loadSavedProfile();
+    this.loadLoggedInMobile();
+  }
+
+  private loadLoggedInMobile(): void {
+    const loggedInMobile = this.authService.getUsername() || this.authService.getDisplayName();
+    if (loggedInMobile && loggedInMobile !== 'User') {
+      this.passwordForm.username = loggedInMobile;
+    }
   }
 
   private loadSavedProfile(): void {
@@ -170,6 +184,54 @@ export class SiteSettingsComponent implements OnInit {
     this.toastMessage = `Theme changed to ${theme.name}.`;
   }
 
+  updatePassword(): void {
+    this.errorMessage = '';
+    this.toastMessage = '';
+
+    if (!this.passwordForm.oldPassword || !this.passwordForm.newPassword || !this.passwordForm.confirmPassword) {
+      this.errorMessage = 'Please fill Old Password, New Password, and Confirm Password.';
+      return;
+    }
+    if (this.passwordForm.newPassword.length < 6) {
+      this.errorMessage = 'New Password must be at least 6 characters long.';
+      return;
+    }
+    if (this.passwordForm.newPassword !== this.passwordForm.confirmPassword) {
+      this.errorMessage = 'New Password and Confirm Password do not match.';
+      return;
+    }
+
+    this.isUpdatingPassword = true;
+    this.authService
+      .changePassword({
+        currentPassword: this.passwordForm.oldPassword,
+        newPassword: this.passwordForm.newPassword
+      })
+      .subscribe({
+        next: (res) => {
+          this.isUpdatingPassword = false;
+          if (res?.success === false || res?.data?.isSuccess === false) {
+            this.errorMessage =
+              res?.message || res?.data?.message || 'Failed to change password.';
+            return;
+          }
+          this.passwordForm.oldPassword = '';
+          this.passwordForm.newPassword = '';
+          this.passwordForm.confirmPassword = '';
+          this.toastMessage = res?.message || 'Password changed successfully.';
+        },
+        error: (err) => {
+          this.isUpdatingPassword = false;
+          const apiMsg =
+            err?.error?.message ||
+            err?.error?.title ||
+            (typeof err?.error === 'string' ? err.error : '') ||
+            '';
+          this.errorMessage = apiMsg || 'Failed to change password. Please check your current password.';
+        }
+      });
+  }
+
   saveAllSettings(): void {
     this.errorMessage = '';
     this.toastMessage = '';
@@ -203,11 +265,46 @@ export class SiteSettingsComponent implements OnInit {
         return;
       }
 
-      this.passwordForm.oldPassword = '';
-      this.passwordForm.newPassword = '';
-      this.passwordForm.confirmPassword = '';
+      this.isSaving = true;
+      this.authService
+        .changePassword({
+          currentPassword: this.passwordForm.oldPassword,
+          newPassword: this.passwordForm.newPassword
+        })
+        .subscribe({
+          next: (res) => {
+            if (res?.success === false || res?.data?.isSuccess === false) {
+              this.isSaving = false;
+              this.errorMessage =
+                res?.message || res?.data?.message || 'Failed to change password.';
+              return;
+            }
+            this.passwordForm.oldPassword = '';
+            this.passwordForm.newPassword = '';
+            this.passwordForm.confirmPassword = '';
+            this.persistProfileToStorage();
+            this.isSaving = false;
+            this.toastMessage =
+              res?.message || 'Password changed and settings saved successfully.';
+          },
+          error: (err) => {
+            this.isSaving = false;
+            const apiMsg =
+              err?.error?.message ||
+              err?.error?.title ||
+              (typeof err?.error === 'string' ? err.error : '') ||
+              '';
+            this.errorMessage = apiMsg || 'Failed to change password. Please check your current password.';
+          }
+        });
+      return;
     }
 
+    this.persistProfileToStorage();
+    this.toastMessage = 'Settings saved successfully.';
+  }
+
+  private persistProfileToStorage(): void {
     try {
       localStorage.setItem(
         this.profileStorageKey,
@@ -224,8 +321,6 @@ export class SiteSettingsComponent implements OnInit {
     } catch {
       // Ignore storage quota errors
     }
-
-    this.toastMessage = 'Settings saved successfully.';
   }
 
   toggleFaq(index: number): void {

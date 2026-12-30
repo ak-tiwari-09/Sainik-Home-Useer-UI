@@ -1,0 +1,64 @@
+<header class="top-header">
+
+  <div class="header-left">
+
+    <button class="menu-toggle" (click)="toggleMenu()">
+      <mat-icon>menu</mat-icon>
+    </button>
+
+    <div class="welcome-text">
+      <h3>Welcome Admin</h3>
+      <p>Here's what's happening with your room reservation system today.</p>
+    </div>
+
+  </div>
+
+  <div class="header-right">
+
+    <button class="notification-btn" title="Notifications">
+      <mat-icon>notifications_none</mat-icon>
+      <span class="notification-count">2</span>
+    </button>
+
+    <div class="profile-wrapper">
+
+      <button class="profile-btn" (click)="toggleProfile()">
+
+        <span class="profile-avatar">
+          <mat-icon>person</mat-icon>
+        </span>
+
+        <span class="profile-name">Admin</span>
+
+        <mat-icon class="dropdown-icon">
+          keyboard_arrow_down
+        </mat-icon>
+
+      </button>
+
+      <div class="profile-dropdown" *ngIf="showProfile">
+
+        <a href="javascript:void(0)">
+          <mat-icon>person_outline</mat-icon>
+          My Profile
+        </a>
+
+        <a href="javascript:void(0)">
+          <mat-icon>lock_outline</mat-icon>
+          Change Password
+        </a>
+
+        <div class="dropdown-divider"></div>
+
+        <a href="javascript:void(0)" class="dropdown-logout">
+          <mat-icon>logout</mat-icon>
+          Logout
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</header>

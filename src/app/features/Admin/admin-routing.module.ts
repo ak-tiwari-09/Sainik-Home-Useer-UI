@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 
-import { AdminLayoutComponent } from './layout/admin-layout.component';
+import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
 import { LoginComponent } from './login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AdminUsersComponent } from './admin-users/admin-users.component';
@@ -42,6 +42,7 @@ const routes: Routes = [
       { path: 'reservations', component: ReservationsComponent },
       { path: 'payments', component: PaymentsComponent },
       { path: 'invoice-billing', component: InvoiceBillingComponent },
+      { path: 'invoices', component: InvoiceBillingComponent },
       { path: 'customers', component: CustomersComponent },
       { path: 'reports-analytics', component: ReportsAnalyticsComponent },
       { path: 'support-enquiry', component: SupportEnquiryComponent },

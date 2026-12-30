@@ -14,16 +14,13 @@
     <!-- Notifications -->
     <div class="action-wrapper">
 
-      <button
-        type="button"
-        class="icon-btn notification-btn"
-        aria-label="Notifications"
+      <button type="button" class="icon-btn notification-btn" aria-label="Notifications"
         (click)="toggleNotifications($event)">
 
         <mat-icon>notifications_none</mat-icon>
 
-        <span class="badge" *ngIf="notifications.length > 0">
-          {{ notifications.length }}
+        <span class="badge" *ngIf="unreadCount > 0">
+          {{ unreadCount }}
         </span>
 
       </button>
@@ -32,13 +29,30 @@
       <!-- Notification Dropdown -->
       <div class="dropdown-menu notifications-dropdown" *ngIf="showNotifications">
 
-        <div class="dropdown-header">Notifications</div>
+        <div class="dropdown-header notifications-header">
+          <div>
+            <div class="header-title">Notifications</div>
+            <div class="header-subtitle">{{ unreadCount }} unread</div>
+          </div>
+          <button type="button" class="mark-read-btn" *ngIf="unreadCount > 0" (click)="markAllRead($event)">
+            Mark all read
+          </button>
+        </div>
 
-        <div class="notification-item" *ngFor="let item of notifications">
+        <div class="notification-item" *ngFor="let item of notifications" [class.unread]="item.unread"
+          (click)="markAsRead(item, $event)">
 
-          <div class="notification-title">{{ item.title }}</div>
-          <div class="notification-detail">{{ item.detail }}</div>
-          <div class="notification-time">{{ item.time }}</div>
+          <span class="notif-icon-circle">
+            <mat-icon>{{ item.icon }}</mat-icon>
+          </span>
+
+          <div class="notif-body">
+            <div class="notification-title">{{ item.title }}</div>
+            <div class="notification-detail">{{ item.detail }}</div>
+            <div class="notification-time">{{ item.time }}</div>
+          </div>
+
+          <span class="unread-dot" *ngIf="item.unread"></span>
 
         </div>
 
@@ -50,13 +64,11 @@
     <!-- Profile Menu -->
     <div class="action-wrapper">
 
-      <button
-        type="button"
-        class="profile-btn"
-        aria-label="User menu"
-        (click)="toggleProfileMenu($event)">
+      <button type="button" class="profile-btn" aria-label="User menu" (click)="toggleProfileMenu($event)">
 
-        <span class="avatar-circle">{{ userInitials }}</span>
+        <span class="avatar-circle">
+          <mat-icon class="avatar-person-icon">person</mat-icon>
+        </span>
 
         <span class="profile-meta">
           <span class="profile-name">{{ userName }}</span>
@@ -72,7 +84,9 @@
       <div class="dropdown-menu profile-dropdown" *ngIf="showProfileMenu">
 
         <div class="dropdown-user-card">
-          <span class="avatar-circle">{{ userInitials }}</span>
+          <span class="avatar-circle">
+          <mat-icon class="avatar-person-icon">person</mat-icon>
+        </span>
           <div class="dropdown-user-info">
             <div class="user-name">{{ userName }}</div>
             <div class="user-role">{{ userRole }}</div>
@@ -90,5 +104,4 @@
 
   </div>
 
-</header>  
- 
+</header>

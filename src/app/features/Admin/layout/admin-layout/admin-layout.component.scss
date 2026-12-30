@@ -1,0 +1,49 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.admin-layout {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.main-content {
+  margin-left: 230px;
+  width: calc(100% - 230px);
+  min-height: 100vh;
+  padding: 16px;
+  box-sizing: border-box;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+  background: #f5f7fb;
+}
+
+.main-content.sidebar-collapsed {
+  margin-left: 72px;
+  width: calc(100% - 72px);
+}
+
+.page-content {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Tablet and mobile */
+@media (max-width: 991px) {
+  .main-content,
+  .main-content.sidebar-collapsed {
+    margin-left: 0;
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .main-content,
+  .main-content.sidebar-collapsed {
+    padding: 9px;
+  }
+}

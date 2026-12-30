@@ -26,6 +26,21 @@ export interface ResetPasswordRequest {
   confirmPassword: string;
 }
 
+export interface ChangePasswordRequest {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export interface ChangePasswordResponse {
+  success?: boolean;
+  message?: string;
+  data?: {
+    message?: string;
+    isSuccess?: boolean;
+    errors?: unknown;
+  };
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -37,6 +52,7 @@ export class AuthService {
   private readonly roleKey = 'sw_user_role';
   private readonly registerUrl = 'https://sainikhmsapi.esdinfra.com/api/Authentication/Register';
   private readonly resetPasswordUrl = 'https://sainikhmsapi.esdinfra.com/api/Authentication/ResetPassword';
+  private readonly changePasswordUrl = 'https://sainikhmsapi.esdinfra.com/api/Authentication/ChangePassword';
   private readonly logoutUrl = 'https://sainikhmsapi.esdinfra.com/api/Authentication/Logout';
   private readonly tokenUrl = 'https://sainikhmsapi.esdinfra.com/connect/token';
 
@@ -48,6 +64,14 @@ export class AuthService {
 
   resetPassword(payload: ResetPasswordRequest): Observable<unknown> {
     return this.http.post(this.resetPasswordUrl, payload);
+  }
+
+  changePassword(payload: ChangePasswordRequest): Observable<ChangePasswordResponse> {
+    const token = this.getToken();
+    const headers = token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : undefined;
+    return this.http.put<ChangePasswordResponse>(this.changePasswordUrl, payload, { headers });
   }
 
   loginWithApi(username: string, password: string): Observable<TokenResponse> {
@@ -119,6 +143,10 @@ export class AuthService {
 
   getDisplayName(): string {
     return sessionStorage.getItem(this.displayNameKey) || sessionStorage.getItem(this.userKey) || 'User';
+  }
+
+  getUsername(): string {
+    return sessionStorage.getItem(this.userKey) || '';
   }
 
   getUserRole(): string {

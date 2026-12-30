@@ -96,7 +96,24 @@ export class DashboardComponent implements OnInit {
         });
       }
 
-      this.recentReservations = [...upcoming, ...completed].map((b) => this.mapApiBookingToRow(b));
+      const combined = [...upcoming, ...completed];
+      this.recentReservations = combined.map((b) => this.mapApiBookingToRow(b));
+
+      if (combined.length > 0) {
+        forkJoin(
+          combined.map((b) => this.reservationService.getBookingDetails(b.bookingId))
+        ).subscribe((detailsList) => {
+          this.recentReservations = combined.map((b, idx) => {
+            const d = detailsList[idx];
+            const row = this.mapApiBookingToRow(b);
+            if (d) {
+              row.location = d.branch || row.location;
+              row.roomType = d.roomType || row.roomType;
+            }
+            return row;
+          });
+        });
+      }
     });
   }
 
@@ -130,7 +147,7 @@ export class DashboardComponent implements OnInit {
   private mapApiBookingToRow(b: ApiBookingItem): ReservationRow {
     return {
       bookingId: b.bookingNumber || String(b.bookingId),
-      location: b.guestName || 'Sainik Welfare',
+      location: 'Sainik Welfare Guest House',
       roomType: `${b.adults} Adults${b.children ? `, ${b.children} Children` : ''}`,
       dateRange: `${this.formatDate(b.checkInDateTime)} - ${this.formatDate(b.checkOutDateTime)}`,
       amount: `₹${(b.totalAmount || 0).toLocaleString('en-IN')}`,

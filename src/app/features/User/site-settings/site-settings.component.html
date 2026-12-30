@@ -6,11 +6,6 @@
       <h1>Site Settings</h1>
       <p>Manage your profile details, theme color, password, and help &amp; support in one place.</p>
     </div>
-
-    <button type="button" class="save-all-btn" (click)="saveAllSettings()">
-      <mat-icon>save</mat-icon>
-      <span>Save Changes</span>
-    </button>
   </header>
 
   <!-- Status Banners -->
@@ -91,26 +86,38 @@
 
   <!-- 3. Theme Color Card -->
   <section class="settings-card">
-    <div class="card-head">
+    <div
+      class="card-head theme-toggle-head"
+      [class.collapsed]="!isThemeExpanded"
+      (click)="isThemeExpanded = !isThemeExpanded"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="isThemeExpanded = !isThemeExpanded"
+      [attr.aria-expanded]="isThemeExpanded">
       <div>
         <span class="card-eyebrow">APPEARANCE</span>
         <h2>Theme Color</h2>
-        <p>Select your preferred color theme for the sidebar, cards, and buttons.</p>
+        <p>Click to choose your preferred color theme ({{ themeService.activeTheme.name }}).</p>
       </div>
-      <mat-icon class="card-icon">palette</mat-icon>
+      <div class="theme-head-actions">
+        <mat-icon class="card-icon">palette</mat-icon>
+        <mat-icon class="expand-chevron">{{ isThemeExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+      </div>
     </div>
 
-    <div class="theme-grid">
-      <button
-        type="button"
-        class="theme-chip"
-        *ngFor="let theme of themeService.themes"
-        [class.active]="theme.id === themeService.activeTheme.id"
-        (click)="selectTheme(theme)">
-        <span class="theme-swatch" [style.background]="themeService.getSwatchBackground(theme)"></span>
-        <span class="theme-label">{{ theme.name }}</span>
-        <mat-icon class="check-icon" *ngIf="theme.id === themeService.activeTheme.id">check_circle</mat-icon>
-      </button>
+    <div class="theme-collapse-body" [class.open]="isThemeExpanded">
+      <div class="theme-grid">
+        <button
+          type="button"
+          class="theme-chip"
+          *ngFor="let theme of themeService.themes"
+          [class.active]="theme.id === themeService.activeTheme.id"
+          (click)="selectTheme(theme)">
+          <span class="theme-swatch" [style.background]="themeService.getSwatchBackground(theme)"></span>
+          <span class="theme-label">{{ theme.name }}</span>
+          <mat-icon class="check-icon" *ngIf="theme.id === themeService.activeTheme.id">check_circle</mat-icon>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -138,6 +145,7 @@
           id="oldPass"
           [type]="showOldPassword ? 'text' : 'password'"
           [(ngModel)]="passwordForm.oldPassword"
+          autocomplete="new-password"
           placeholder="Enter old password"
         />
         <button type="button" class="eye-btn" (click)="showOldPassword = !showOldPassword" aria-label="Toggle old password">
@@ -151,6 +159,7 @@
           id="newPass"
           [type]="showNewPassword ? 'text' : 'password'"
           [(ngModel)]="passwordForm.newPassword"
+          autocomplete="new-password"
           placeholder="Min. 6 characters"
         />
         <button type="button" class="eye-btn" (click)="showNewPassword = !showNewPassword" aria-label="Toggle new password">
@@ -164,12 +173,20 @@
           id="confirmPass"
           [type]="showConfirmPassword ? 'text' : 'password'"
           [(ngModel)]="passwordForm.confirmPassword"
+          autocomplete="new-password"
           placeholder="Re-enter new password"
         />
         <button type="button" class="eye-btn" (click)="showConfirmPassword = !showConfirmPassword" aria-label="Toggle confirm password">
           <mat-icon>{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
         </button>
       </div>
+    </div>
+
+    <div class="card-action-row">
+      <button type="button" class="update-pw-btn" [disabled]="isUpdatingPassword" (click)="updatePassword()">
+        <mat-icon>lock_reset</mat-icon>
+        <span>{{ isUpdatingPassword ? 'Updating...' : 'Update Password' }}</span>
+      </button>
     </div>
   </section>
 
@@ -242,4 +259,12 @@
       </div>
     </div>
   </section>
+
+  <!-- Bottom Save Action -->
+  <div class="bottom-save-row">
+    <button type="button" class="save-all-btn" [disabled]="isSaving" (click)="saveAllSettings()">
+      <mat-icon>save</mat-icon>
+      <span>{{ isSaving ? 'Saving...' : 'Save Changes' }}</span>
+    </button>
+  </div>
 </div>
