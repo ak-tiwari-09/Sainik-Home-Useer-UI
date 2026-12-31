@@ -12,8 +12,9 @@ export class FindRoomComponent implements OnInit {
   searchQuery = '';
   selectedStateId: number | 'all' = 'all';
   selectedCityName = 'All Cities';
-  checkInDate = '2026-11-15';
-  checkOutDate = '2026-11-17';
+  readonly today = this.getTodayIso();
+  checkInDate = this.today;
+  checkOutDate = this.today;
   selectedGuests = 1;
   sortBy: 'price-asc' | 'price-desc' | 'guests-desc' = 'price-asc';
   bookingConfirmation = '';
@@ -174,9 +175,17 @@ export class FindRoomComponent implements OnInit {
     this.loadAvailableRooms();
   }
 
+  private getTodayIso(): string {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    const day = String(now.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  }
+
   formatDisplayDate(iso: string): string {
     if (!iso) {
-      return '';
+      return 'Select Date';
     }
     const parsed = new Date(iso + 'T00:00:00');
     if (isNaN(parsed.getTime())) {

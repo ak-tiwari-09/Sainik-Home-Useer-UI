@@ -13,7 +13,8 @@ export interface ReservationRow {
   bookingId: string;
   location: string;
   roomType: string;
-  dateRange: string;
+  checkIn: string;
+  checkOut: string;
   amount: string;
   status: 'Confirmed' | 'Completed' | 'Cancelled';
 }
@@ -149,7 +150,8 @@ export class DashboardComponent implements OnInit {
       bookingId: b.bookingNumber || String(b.bookingId),
       location: 'Sainik Welfare Guest House',
       roomType: `${b.adults} Adults${b.children ? `, ${b.children} Children` : ''}`,
-      dateRange: `${this.formatDate(b.checkInDateTime)} - ${this.formatDate(b.checkOutDateTime)}`,
+      checkIn: this.formatDate(b.checkInDateTime),
+      checkOut: this.formatDate(b.checkOutDateTime),
       amount: `₹${(b.totalAmount || 0).toLocaleString('en-IN')}`,
       status: this.normalizeStatus(b.bookingStatus)
     };

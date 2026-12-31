@@ -8,100 +8,89 @@ import { Component } from '@angular/core';
 })
 export class DashboardComponent {
 
+  // SUMMARY CARDS
   summaryCards = [
     {
       title: 'Total Reservations',
       value: '1,250',
       icon: 'calendar_month',
-      change: '12%',
-      direction: 'up',
       color: 'blue'
     },
     {
-      title: 'Total Locations',
-      value: '12',
-      icon: 'location_on',
-      change: '0%',
-      direction: 'up',
-      color: 'green'
-    },
-    {
-      title: 'Total Rooms',
-      value: '350',
-      icon: 'hotel',
-      change: '5%',
-      direction: 'up',
-      color: 'purple'
-    },
-    {
-      title: 'Occupancy Rate',
-      value: '78%',
-      icon: 'pie_chart',
-      change: '8%',
-      direction: 'up',
+      title: 'Pending Reservations',
+      value: '120',
+      icon: 'schedule',
       color: 'orange'
     },
     {
-      title: 'Total Revenue',
-      value: '₹8.5L',
-      icon: 'currency_rupee',
-      change: '15%',
-      direction: 'up',
-      color: 'teal'
+      title: 'Confirmed Reservations',
+      value: '980',
+      icon: 'check_circle',
+      color: 'green'
     },
     {
-      title: 'Pending Payments',
-      value: '24',
-      icon: 'account_balance_wallet',
-      change: '3%',
-      direction: 'down',
-      color: 'pink'
+      title: 'Available Rooms',
+      value: '85',
+      icon: 'hotel',
+      color: 'purple'
     }
   ];
 
+  // RECENT RESERVATIONS
   reservations = [
     {
       name: 'Rohit Sharma',
       location: 'Delhi',
-      date: 'Nov 20, 2025',
+      roomType: 'Deluxe Room',
+      date: '20 Dec 2026',
       status: 'Confirmed',
       avatar: 'RS'
     },
     {
       name: 'Priya Singh',
       location: 'Jaipur',
-      date: 'Nov 19, 2025',
+      roomType: 'Standard Room',
+      date: '21 Dec 2026',
       status: 'Pending',
       avatar: 'PS'
     },
     {
       name: 'Amit Kumar',
       location: 'Bangalore',
-      date: 'Nov 18, 2025',
+      roomType: 'Deluxe Room',
+      date: '22 Dec 2026',
       status: 'Confirmed',
       avatar: 'AK'
     },
     {
       name: 'Neha Verma',
       location: 'Mumbai',
-      date: 'Nov 17, 2025',
+      roomType: 'Standard Room',
+      date: '23 Dec 2026',
       status: 'Cancelled',
       avatar: 'NV'
     }
   ];
 
-  payments = [
-    { amount: '₹5,000', method: 'UPI', date: 'Nov 20, 2025', status: 'Success' },
-    { amount: '₹7,500', method: 'Card', date: 'Nov 19, 2025', status: 'Success' },
-    { amount: '₹3,200', method: 'Net Banking', date: 'Nov 18, 2025', status: 'Success' },
-    { amount: '₹6,000', method: 'UPI', date: 'Nov 17, 2025', status: 'Pending' }
-  ];
+  // BOOKING STATUS
+  totalBookings = 1250;
 
-  locations = [
-    { name: 'Delhi', percentage: 85, color: 'blue' },
-    { name: 'Jaipur', percentage: 78, color: 'orange' },
-    { name: 'Bangalore', percentage: 72, color: 'green' },
-    { name: 'Mumbai', percentage: 80, color: 'purple' }
+  bookingStatuses = [
+    {
+      name: 'Confirmed',
+      percentage: 65,
+      color: 'green'
+    },
+    {
+      name: 'Pending',
+      percentage: 20,
+      color: 'blue'
+    },
+    {
+      name: 'Cancelled',
+      percentage: 15,
+      color: 'orange'
+    }
   ];
 
 }

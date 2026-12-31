@@ -119,7 +119,8 @@
               <th>Booking ID</th>
               <th>Location</th>
               <th>Room Type</th>
-              <th>Date</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
               <th>Amount</th>
               <th>Status</th>
             </tr>
@@ -129,7 +130,8 @@
               <td class="id-cell">{{ row.bookingId }}</td>
               <td>{{ row.location }}</td>
               <td>{{ row.roomType }}</td>
-              <td>{{ row.dateRange }}</td>
+              <td>{{ row.checkIn }}</td>
+              <td>{{ row.checkOut }}</td>
               <td class="amount-cell">{{ row.amount }}</td>
               <td>
                 <span class="status-badge" [ngClass]="'status-' + row.status.toLowerCase()">

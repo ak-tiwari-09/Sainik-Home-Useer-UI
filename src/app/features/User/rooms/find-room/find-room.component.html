@@ -91,6 +91,7 @@
           class="hidden-date-input"
           #inInput
           [value]="checkInDate"
+          [min]="today"
           (change)="onDateChange('checkIn', inInput.value)"
           aria-label="Check-in date">
       </div>
@@ -115,6 +116,7 @@
           class="hidden-date-input"
           #outInput
           [value]="checkOutDate"
+          [min]="checkInDate || today"
           (change)="onDateChange('checkOut', outInput.value)"
           aria-label="Check-out date">
       </div>

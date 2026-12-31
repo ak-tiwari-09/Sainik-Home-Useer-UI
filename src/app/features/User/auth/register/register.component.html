@@ -16,76 +16,91 @@
           Register as a Sainik Welfare member to search available guest house
           rooms, create bookings, and manage your reservations online.
         </p>
-      </div>
-
-      <div class="brand-footer">
-        Already registered?
-        <a routerLink="/login">Sign in here &rarr;</a>
+        <div class="brand-highlights">
+          <span><mat-icon>verified</mat-icon> Verified Guest Houses</span>
+          <span><mat-icon>bolt</mat-icon> Instant Booking</span>
+          <span><mat-icon>receipt_long</mat-icon> Digital Invoices</span>
+        </div>
       </div>
     </div>
 
     <!-- Right Registration Form -->
     <div class="register-form-panel">
-      <div class="form-header">
-        <h2>Create Account</h2>
-        <p>Enter your personal and account details below</p>
-      </div>
+      <div class="form-card">
+        <div class="form-header">
+          <span class="form-eyebrow">MEMBER REGISTRATION</span>
+          <h2>Create Account</h2>
+          <p>Enter your personal and account details below</p>
+        </div>
 
-      <form class="register-form" (ngSubmit)="onSubmit()">
+        <form class="register-form" (ngSubmit)="onSubmit()" novalidate>
         <div class="form-grid">
-          <div class="field-group">
+          <div class="field-group" [class.has-error]="getFieldError('firstname')">
             <label for="regFirstName">First Name *</label>
             <input
               id="regFirstName"
               type="text"
               name="firstname"
               [(ngModel)]="form.firstname"
+              (input)="onAlphabetInput('firstname', $event)"
+              (blur)="markTouched('firstname')"
               [disabled]="isSubmitting"
               placeholder="Enter first name"
               required
             />
+            <span class="field-error" *ngIf="getFieldError('firstname')">{{ getFieldError('firstname') }}</span>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" [class.has-error]="getFieldError('lastname')">
             <label for="regLastName">Last Name *</label>
             <input
               id="regLastName"
               type="text"
               name="lastname"
               [(ngModel)]="form.lastname"
+              (input)="onAlphabetInput('lastname', $event)"
+              (blur)="markTouched('lastname')"
               [disabled]="isSubmitting"
               placeholder="Enter last name"
               required
             />
+            <span class="field-error" *ngIf="getFieldError('lastname')">{{ getFieldError('lastname') }}</span>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" [class.has-error]="getFieldError('email')">
             <label for="regEmail">Email Address *</label>
             <input
               id="regEmail"
               type="email"
               name="email"
               [(ngModel)]="form.email"
+              (blur)="markTouched('email')"
               [disabled]="isSubmitting"
               placeholder="name@example.com"
               required
             />
+            <span class="field-error" *ngIf="getFieldError('email')">{{ getFieldError('email') }}</span>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" [class.has-error]="getFieldError('phonenumber')">
             <label for="regPhone">Phone Number *</label>
             <input
               id="regPhone"
-              type="text"
+              type="tel"
+              inputmode="numeric"
               name="phonenumber"
+              maxlength="10"
               [(ngModel)]="form.phonenumber"
+              (input)="onPhoneInput($event)"
+              (blur)="markTouched('phonenumber')"
               [disabled]="isSubmitting"
-              placeholder="Enter phone number"
+              placeholder="10-digit mobile number"
               required
             />
+            <span class="field-error" *ngIf="getFieldError('phonenumber')">{{ getFieldError('phonenumber') }}</span>
           </div>
 
-          <div class="field-group">
+          <!-- <div class="field-group">
             <label for="regUserId">User ID (Optional)</label>
             <input
               id="regUserId"
@@ -95,9 +110,9 @@
               [disabled]="isSubmitting"
               placeholder="Defaults to phone number"
             />
-          </div>
+          </div> -->
 
-          <div class="field-group">
+          <div class="field-group" [class.has-error]="getFieldError('password')">
             <label for="regPassword">Password *</label>
             <div class="password-wrap">
               <input
@@ -105,17 +120,23 @@
                 [type]="showPassword ? 'text' : 'password'"
                 name="password"
                 [(ngModel)]="form.password"
+                (blur)="markTouched('password')"
                 [disabled]="isSubmitting"
                 placeholder="Min. 6 characters"
                 required
               />
-              <button type="button" class="toggle-pw-btn" (click)="showPassword = !showPassword">
-                {{ showPassword ? 'Hide' : 'Show' }}
+              <button
+                type="button"
+                class="toggle-pw-btn"
+                (click)="showPassword = !showPassword"
+                [attr.aria-label]="showPassword ? 'Hide password' : 'Show password'">
+                <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
             </div>
+            <span class="field-error" *ngIf="getFieldError('password')">{{ getFieldError('password') }}</span>
           </div>
 
-          <div class="field-group">
+          <div class="field-group" [class.has-error]="getFieldError('confirmPassword')">
             <label for="regConfirmPassword">Confirm Password *</label>
             <div class="password-wrap">
               <input
@@ -123,14 +144,20 @@
                 [type]="showConfirmPassword ? 'text' : 'password'"
                 name="confirmPassword"
                 [(ngModel)]="form.confirmPassword"
+                (blur)="markTouched('confirmPassword')"
                 [disabled]="isSubmitting"
                 placeholder="Re-enter password"
                 required
               />
-              <button type="button" class="toggle-pw-btn" (click)="showConfirmPassword = !showConfirmPassword">
-                {{ showConfirmPassword ? 'Hide' : 'Show' }}
+              <button
+                type="button"
+                class="toggle-pw-btn"
+                (click)="showConfirmPassword = !showConfirmPassword"
+                [attr.aria-label]="showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'">
+                <mat-icon>{{ showConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
               </button>
             </div>
+            <span class="field-error" *ngIf="getFieldError('confirmPassword')">{{ getFieldError('confirmPassword') }}</span>
           </div>
         </div>
 
@@ -143,7 +170,13 @@
         <button type="submit" class="submit-btn" [disabled]="isSubmitting">
           {{ isSubmitting ? 'Creating Account...' : 'Create Account' }}
         </button>
+
+        <div class="login-link-row">
+          Already registered?
+          <a routerLink="/login">Sign in here</a>
+        </div>
       </form>
+      </div>
     </div>
   </div>
 </div>

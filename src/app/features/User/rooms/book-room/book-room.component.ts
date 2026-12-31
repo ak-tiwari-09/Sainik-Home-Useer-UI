@@ -1,5 +1,7 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { Router } from '@angular/router';
+import { AuthService } from '../../../../core/auth.service';
+import { LocationService } from '../../../../core/location.service';
 import { ReservationService } from '../../../../core/reservation.service';
 import { RoomCard } from '../find-room/find-room.component';
 
@@ -10,7 +12,7 @@ export type BookingStep = 'details' | 'payment' | 'success';
   templateUrl: './book-room.component.html',
   styleUrls: ['./book-room.component.scss']
 })
-export class BookRoomComponent implements OnChanges {
+export class BookRoomComponent implements OnInit, OnChanges {
   @Input() room: RoomCard | null = null;
   @Input() checkInDate = '';
   @Input() checkOutDate = '';
@@ -61,8 +63,38 @@ export class BookRoomComponent implements OnChanges {
 
   constructor(
     private readonly reservationService: ReservationService,
+    private readonly authService: AuthService,
+    private readonly locationService: LocationService,
     private readonly router: Router
   ) {}
+
+  ngOnInit(): void {
+    const userId = this.authService.getUserId();
+    this.locationService.getUserProfile(userId).subscribe((profile) => {
+      if (!profile) {
+        return;
+      }
+      if (profile.profileId) {
+        this.guestForm.guestProfileId = profile.profileId;
+      }
+      const fullName =
+        profile.fullName ||
+        [profile.firstName, profile.lastName].filter(Boolean).join(' ');
+      if (fullName) {
+        this.guestForm.guestName = fullName;
+        this.paymentDetails.cardHolder = fullName;
+      }
+      if (profile.mobileNumber) {
+        this.guestForm.phone = profile.mobileNumber;
+      }
+      if (profile.email) {
+        this.guestForm.email = profile.email;
+      }
+      if (profile.serviceNumber) {
+        this.guestForm.serviceId = profile.serviceNumber;
+      }
+    });
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['room'] || changes['guests']) {
@@ -163,7 +195,8 @@ export class BookRoomComponent implements OnChanges {
         children: Number(this.guestForm.children) || 0,
         pricePerNight: this.room.pricePerNight,
         totalAmount: this.totalAmount,
-        guestProfileId: Number(this.guestForm.guestProfileId) || 0,
+        guestProfileId: Number(this.guestForm.guestProfileId) || 1,
+        userId: this.authService.getUserId(),
         guestName: this.guestForm.guestName.trim(),
         serviceId: this.guestForm.serviceId.trim(),
         phone: this.guestForm.phone.trim(),

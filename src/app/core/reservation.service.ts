@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, delay, map, tap } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
@@ -49,6 +49,7 @@ export interface CreateReservationRequest {
   pricePerNight: number;
   totalAmount: number;
   guestProfileId: number;
+  userId?: string;
   guestName: string;
   serviceId: string;
   phone: string;
@@ -246,19 +247,28 @@ export class ReservationService {
       roomId: payload.roomNumericId,
       roomTypeId: payload.roomTypeId,
       categoryId: payload.categoryId,
-      checkInDateTime: this.toIsoDateTime(payload.checkIn),
-      checkOutDateTime: this.toIsoDateTime(payload.checkOut),
+      checkInDateTime: this.toIsoDateTime(payload.checkIn, '14:00:00'),
+      checkOutDateTime: this.toIsoDateTime(
+        payload.checkOut && payload.checkOut > payload.checkIn ? payload.checkOut : payload.checkIn,
+        payload.checkOut && payload.checkOut > payload.checkIn ? '11:00:00' : '23:00:00'
+      ),
       adults: payload.adults,
       children: payload.children,
       specialRequest: payload.specialRequests || '',
-      userId: payload.serviceId
+      userId: payload.userId || payload.serviceId
     };
 
-    return this.http.post<Record<string, unknown>>(this.createBookingUrl, apiPayload).pipe(
+    const token = sessionStorage.getItem('sw_access_token');
+    const headers = token
+      ? new HttpHeaders({ Authorization: `Bearer ${token}` })
+      : undefined;
+
+    return this.http.post<Record<string, unknown>>(this.createBookingUrl, apiPayload, { headers }).pipe(
       map((apiRes) => {
         const apiBookingId =
+          (apiRes && typeof apiRes['bookingNumber'] === 'string' && apiRes['bookingNumber']) ||
           (apiRes && typeof apiRes['bookingId'] === 'string' && apiRes['bookingId']) ||
-          (apiRes && typeof apiRes['bookingId'] === 'number' && `SNW-${apiRes['bookingId']}`) ||
+          (apiRes && typeof apiRes['bookingId'] === 'number' && `BK${String(apiRes['bookingId']).padStart(8, '0')}`) ||
           generatedId;
         const reservationCopy: StoredReservation = { ...newItem, bookingId: apiBookingId };
         const paymentCopy: StoredPaymentTransaction = { ...newPayment, bookingId: apiBookingId };
@@ -290,11 +300,11 @@ export class ReservationService {
     );
   }
 
-  private toIsoDateTime(dateStr: string): string {
+  private toIsoDateTime(dateStr: string, timePart: string = '14:00:00'): string {
     if (!dateStr) {
       return new Date().toISOString();
     }
-    const parsed = new Date(dateStr + 'T09:00:00.000Z');
+    const parsed = new Date(`${dateStr}T${timePart}.000Z`);
     return isNaN(parsed.getTime()) ? new Date().toISOString() : parsed.toISOString();
   }
 

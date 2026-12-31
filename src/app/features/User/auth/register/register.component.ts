@@ -8,6 +8,7 @@ import { AuthService, RegisterRequest } from '../../../../core/auth.service';
   styleUrls: ['./register.component.scss']
 })
 export class RegisterComponent {
+[x: string]: any;
   form = {
     firstname: '',
     lastname: '',
@@ -21,6 +22,8 @@ export class RegisterComponent {
   showPassword = false;
   showConfirmPassword = false;
   isSubmitting = false;
+  submitted = false;
+  touched: Record<string, boolean> = {};
   errorMessage = '';
   successMessage = '';
 
@@ -29,33 +32,92 @@ export class RegisterComponent {
     private readonly router: Router
   ) {}
 
+  markTouched(field: string): void {
+    this.touched[field] = true;
+  }
+
+  onAlphabetInput(field: 'firstname' | 'lastname', event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const alphaOnly = input.value.replace(/[^A-Za-z\s]/g, '');
+    if (input.value !== alphaOnly) {
+      input.value = alphaOnly;
+    }
+    this.form[field] = alphaOnly;
+  }
+
+  onPhoneInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const digitsOnly = input.value.replace(/\D/g, '').slice(0, 10);
+    if (input.value !== digitsOnly) {
+      input.value = digitsOnly;
+    }
+    this.form.phonenumber = digitsOnly;
+  }
+
+  getFieldError(field: string): string {
+    const show = this.submitted || this.touched[field];
+    if (!show) {
+      return '';
+    }
+
+    switch (field) {
+      case 'firstname': {
+        const v = this.form.firstname.trim();
+        if (!v) return 'First name is required.';
+        if (!/^[A-Za-z\s]{2,}$/.test(v)) return 'Enter at least 2 letters.';
+        return '';
+      }
+      case 'lastname': {
+        const v = this.form.lastname.trim();
+        if (!v) return 'Last name is required.';
+        if (!/^[A-Za-z\s]+$/.test(v)) return 'Letters only.';
+        return '';
+      }
+      case 'email': {
+        const v = this.form.email.trim();
+        if (!v) return 'Email address is required.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return 'Enter a valid email address.';
+        return '';
+      }
+      case 'phonenumber': {
+        const v = this.form.phonenumber.trim();
+        if (!v) return 'Phone number is required.';
+        if (!/^[6-9]\d{9}$/.test(v)) return 'Enter a valid 10-digit mobile number.';
+        return '';
+      }
+      case 'password': {
+        const v = this.form.password;
+        if (!v) return 'Password is required.';
+        if (v.length < 6) return 'Minimum 6 characters required.';
+        if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])/.test(v)) {
+          return 'Include upper, lower, number & special char.';
+        }
+        return '';
+      }
+      case 'confirmPassword': {
+        const v = this.form.confirmPassword;
+        if (!v) return 'Please confirm your password.';
+        if (v !== this.form.password) return 'Passwords do not match.';
+        return '';
+      }
+      default:
+        return '';
+    }
+  }
+
   onSubmit(): void {
     if (this.isSubmitting) {
       return;
     }
 
+    this.submitted = true;
     this.errorMessage = '';
     this.successMessage = '';
 
-    if (
-      !this.form.firstname.trim() ||
-      !this.form.lastname.trim() ||
-      !this.form.email.trim() ||
-      !this.form.phonenumber.trim() ||
-      !this.form.password ||
-      !this.form.confirmPassword
-    ) {
-      this.errorMessage = 'Please fill in all required fields.';
-      return;
-    }
-
-    if (this.form.password.length < 6) {
-      this.errorMessage = 'Password must be at least 6 characters long.';
-      return;
-    }
-
-    if (this.form.password !== this.form.confirmPassword) {
-      this.errorMessage = 'Password and Confirm Password do not match.';
+    const fields = ['firstname', 'lastname', 'email', 'phonenumber', 'password', 'confirmPassword'];
+    const hasFieldErrors = fields.some((f) => !!this.getFieldError(f));
+    if (hasFieldErrors) {
+      this.errorMessage = 'Please fix the highlighted errors before creating your account.';
       return;
     }
 
