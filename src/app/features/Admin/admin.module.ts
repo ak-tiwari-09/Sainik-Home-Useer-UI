@@ -5,8 +5,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatIconModule } from '../../shared/mat-icon/mat-icon.module';
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminLayoutComponent } from './layout/admin-layout/admin-layout.component';
-import { HeaderComponent as AdminHeaderComponent } from './layout/header/header.component';
-import { SidebarComponent as AdminSidebarComponent } from './layout/sidebar/sidebar.component';
+import { HeaderComponent } from './layout/header/header.component';
+import { SidebarComponent } from './layout/sidebar/sidebar.component';
 import { LoginComponent } from './login/login.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { AdminUsersComponent } from './admin-users/admin-users.component';
@@ -22,12 +22,13 @@ import { CustomersComponent } from './customers/customers.component';
 import { ReportsAnalyticsComponent } from './reports-analytics/reports-analytics.component';
 import { SupportEnquiryComponent } from './support-enquiry/support-enquiry.component';
 import { SiteSettingsComponent } from './site-settings/site-settings.component';
+import { MyProfileComponent } from './profile/my-profile/my-profile.component';
 
 @NgModule({
   declarations: [
     AdminLayoutComponent,
-    AdminHeaderComponent,
-    AdminSidebarComponent,
+    HeaderComponent,
+    SidebarComponent,
     LoginComponent,
     DashboardComponent,
     AdminUsersComponent,
@@ -42,7 +43,8 @@ import { SiteSettingsComponent } from './site-settings/site-settings.component';
     CustomersComponent,
     ReportsAnalyticsComponent,
     SupportEnquiryComponent,
-    SiteSettingsComponent
+    SiteSettingsComponent,
+    MyProfileComponent
   ],
   imports: [
     CommonModule,

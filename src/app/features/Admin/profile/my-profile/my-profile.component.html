@@ -1,0 +1,92 @@
+
+<div class="profile-container">
+
+  <div class="page-heading">
+    <h2>My Profile</h2>
+    <p>View your administrator account information.</p>
+  </div>
+
+  <div class="profile-card">
+
+    <div class="profile-header">
+
+      <div class="profile-avatar">
+        <mat-icon>person</mat-icon>
+      </div>
+
+      <div>
+        <h2>{{ adminProfile.name }}</h2>
+        <p>{{ adminProfile.role }}</p>
+        <span class="status-badge">
+          {{ adminProfile.status }}
+        </span>
+      </div>
+
+    </div>
+
+    <div class="profile-section">
+
+      <h3>
+        <mat-icon>person_outline</mat-icon>
+        Personal Information
+      </h3>
+
+      <div class="profile-grid">
+
+        <div class="profile-field">
+          <label>Full Name</label>
+          <strong>{{ adminProfile.name }}</strong>
+        </div>
+
+        <div class="profile-field">
+          <label>Username</label>
+          <strong>{{ adminProfile.username }}</strong>
+        </div>
+
+        <div class="profile-field">
+          <label>Email Address</label>
+          <strong>{{ adminProfile.email }}</strong>
+        </div>
+
+        <div class="profile-field">
+          <label>Mobile Number</label>
+          <strong>{{ adminProfile.phone }}</strong>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="profile-section">
+
+      <h3>
+        <mat-icon>admin_panel_settings</mat-icon>
+        Account Information
+      </h3>
+
+      <div class="profile-grid">
+
+        <div class="profile-field">
+          <label>Admin Role</label>
+          <strong>{{ adminProfile.role }}</strong>
+        </div>
+
+        <div class="profile-field">
+          <label>Account Status</label>
+          <strong class="active-text">
+            {{ adminProfile.status }}
+          </strong>
+        </div>
+
+        <!-- <div class="profile-field">
+          <label>Last Login</label>
+          <strong>{{ adminProfile.lastLogin }}</strong>
+        </div> -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

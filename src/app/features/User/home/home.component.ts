@@ -66,7 +66,8 @@ export class HomeComponent implements OnInit {
       location: 'Delhi',
       type: 'Popular',
       description: 'Spacious room with comfortable beds and modern facilities.',
-      image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800',
+      // image: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800',
+       image: 'assets/images/img-8.png',
       beds: 2,
       guests: 2,
       price: 2500
@@ -77,7 +78,8 @@ export class HomeComponent implements OnInit {
       location: 'Pune',
       type: 'Family Stay',
       description: 'A relaxing family room with spacious interiors and comfort.',
-      image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800',
+      // image: 'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800',
+       image: 'assets/images/img-9.png',
       beds: 2,
       guests: 4,
       price: 3500
@@ -88,7 +90,8 @@ export class HomeComponent implements OnInit {
       location: 'Mumbai',
       type: 'Budget Friendly',
       description: 'Affordable accommodation with essential amenities.',
-      image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800',
+      // image: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800',
+       image: 'assets/images/img-10.png',
       beds: 1,
       guests: 1,
       price: 1500

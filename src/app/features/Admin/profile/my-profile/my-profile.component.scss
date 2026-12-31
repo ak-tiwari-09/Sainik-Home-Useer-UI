@@ -1,0 +1,132 @@
+
+.profile-container {
+  padding: 15px 0;
+  width: 100%;
+  color: #1d2b44;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.page-heading {
+  margin-bottom: 20px;
+}
+
+.page-heading h2 {
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.page-heading p {
+  font-size: 14px;
+  color: #748094;
+  margin: 0;
+}
+
+.profile-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 3px 12px rgba(31,55,90,.05);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: #eaf2ff;
+  color: #2876d7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-avatar mat-icon {
+  font-size: 42px;
+  width: 42px;
+  height: 42px;
+}
+
+.profile-header h2 {
+  font-size: 21px;
+  margin: 0 0 5px;
+}
+
+.profile-header p {
+  color: #748094;
+  margin: 0 0 10px;
+  font-size: 14px;
+}
+
+.status-badge {
+  background: #e5f7ed;
+  color: #169655;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-section {
+  padding-top: 25px;
+}
+
+.profile-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.profile-section h3 mat-icon {
+  color: #2876d7;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 15px;
+  background: #f8faff;
+  border: 1px solid #edf0f5;
+  border-radius: 9px;
+}
+
+.profile-field label {
+  font-size: 12px;
+  color: #78859a;
+}
+
+.profile-field strong {
+  font-size: 14px;
+  color: #26344b;
+}
+
+.active-text {
+  color: #169655 !important;
+}
+
+@media (max-width: 650px) {
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    padding: 16px;
+  }
+}

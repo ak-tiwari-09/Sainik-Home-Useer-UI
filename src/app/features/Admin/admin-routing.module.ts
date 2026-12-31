@@ -17,6 +17,7 @@ import { CustomersComponent } from './customers/customers.component';
 import { ReportsAnalyticsComponent } from './reports-analytics/reports-analytics.component';
 import { SupportEnquiryComponent } from './support-enquiry/support-enquiry.component';
 import { SiteSettingsComponent } from './site-settings/site-settings.component';
+import { MyProfileComponent } from './profile/my-profile/my-profile.component';
 
 const routes: Routes = [
   {
@@ -41,12 +42,12 @@ const routes: Routes = [
       { path: 'room-management/add-room', component: AddRoomComponent },
       { path: 'reservations', component: ReservationsComponent },
       { path: 'payments', component: PaymentsComponent },
-      { path: 'invoice-billing', component: InvoiceBillingComponent },
       { path: 'invoices', component: InvoiceBillingComponent },
       { path: 'customers', component: CustomersComponent },
       { path: 'reports-analytics', component: ReportsAnalyticsComponent },
       { path: 'support-enquiry', component: SupportEnquiryComponent },
-      { path: 'site-settings', component: SiteSettingsComponent }
+      { path: 'site-settings', component: SiteSettingsComponent },
+      { path: 'my-profile', component: MyProfileComponent }
     ]
   }
 ];
@@ -55,4 +56,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class AdminRoutingModule {}
+export class AdminRoutingModule { }

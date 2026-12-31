@@ -64,6 +64,6 @@ export class SidebarComponent {
 
   logout(): void {
     // Connect your authentication logout API here.
-    window.location.href = '/';
+    window.location.href = 'admin/login';
   }
 }

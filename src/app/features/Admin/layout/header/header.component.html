@@ -1,3 +1,4 @@
+
 <header class="top-header">
 
   <div class="header-left">
@@ -15,11 +16,13 @@
 
   <div class="header-right">
 
+    <!-- NOTIFICATIONS -->
     <button class="notification-btn" title="Notifications">
       <mat-icon>notifications_none</mat-icon>
       <span class="notification-count">2</span>
     </button>
 
+    <!-- ADMIN PROFILE -->
     <div class="profile-wrapper">
 
       <button class="profile-btn" (click)="toggleProfile()">
@@ -36,23 +39,28 @@
 
       </button>
 
+      <!-- PROFILE DROPDOWN -->
       <div class="profile-dropdown" *ngIf="showProfile">
 
-        <a href="javascript:void(0)">
+        <!-- MY PROFILE -->
+        <a routerLink="/admin/my-profile"
+           (click)="showProfile = false">
+
           <mat-icon>person_outline</mat-icon>
           My Profile
-        </a>
 
-        <a href="javascript:void(0)">
-          <mat-icon>lock_outline</mat-icon>
-          Change Password
         </a>
 
         <div class="dropdown-divider"></div>
 
-        <a href="javascript:void(0)" class="dropdown-logout">
+        <!-- LOGOUT -->
+        <a href="javascript:void(0)"
+           class="dropdown-logout"
+           (click)="logout()">
+
           <mat-icon>logout</mat-icon>
           Logout
+
         </a>
 
       </div>

@@ -192,14 +192,14 @@
   </div>
 
   <!-- ENQUIRY DETAILS -->
-  <div class="details-overlay" *ngIf="selectedEnquiry">
+  <div class="details-overlay" *ngIf="selectedEnquiry as enquiry">
 
     <div class="details-modal">
 
       <div class="modal-header">
         <div>
           <h3>Enquiry Details</h3>
-          <small>{{ selectedEnquiry.id }}</small>
+          <small>{{ enquiry.id }}</small>
         </div>
 
         <button class="close-btn" (click)="closeDetails()">
@@ -211,43 +211,43 @@
 
         <div class="detail-row">
           <label>Customer Name</label>
-          <strong>{{ selectedEnquiry.name }}</strong>
+          <strong>{{ enquiry.name }}</strong>
         </div>
 
         <div class="detail-row">
           <label>Email Address</label>
-          <strong>{{ selectedEnquiry.email }}</strong>
+          <strong>{{ enquiry.email }}</strong>
         </div>
 
         <div class="detail-row">
           <label>Phone Number</label>
-          <strong>{{ selectedEnquiry.phone }}</strong>
+          <strong>{{ enquiry.phone }}</strong>
         </div>
 
         <div class="detail-row">
           <label>Subject</label>
-          <strong>{{ selectedEnquiry.subject }}</strong>
+          <strong>{{ enquiry.subject }}</strong>
         </div>
 
         <div class="detail-row">
           <label>Category</label>
-          <strong>{{ selectedEnquiry.category }}</strong>
+          <strong>{{ enquiry.category }}</strong>
         </div>
 
         <div class="detail-row">
           <label>Message</label>
-          <p>{{ selectedEnquiry.message }}</p>
+          <p>{{ enquiry.message }}</p>
         </div>
 
         <div class="detail-row">
           <label>Priority</label>
-          <strong>{{ selectedEnquiry.priority }}</strong>
+          <strong>{{ enquiry.priority }}</strong>
         </div>
 
         <div class="detail-row">
           <label>Update Status</label>
 
-          <select [value]="selectedEnquiry.status" (change)="updateStatus($any($event.target).value)">
+          <select [value]="enquiry.status" (change)="updateStatus($any($event.target).value)">
             <option>Open</option>
             <option>In Progress</option>
             <option>Resolved</option>

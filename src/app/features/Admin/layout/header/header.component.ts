@@ -1,5 +1,6 @@
 
 import { Component, EventEmitter, Output } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -12,11 +13,28 @@ export class HeaderComponent {
 
   showProfile = false;
 
+  constructor(private router: Router) {}
+
+  // Toggle sidebar
+  toggleMenu(): void {
+    this.menuToggle.emit();
+  }
+
+  // Toggle profile dropdown
   toggleProfile(): void {
     this.showProfile = !this.showProfile;
   }
 
-  toggleMenu(): void {
-    this.menuToggle.emit();
+  // Logout
+  logout(): void {
+    this.showProfile = false;
+
+    // Clear login session
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Navigate to login page
+    this.router.navigate(['admin/login']);
   }
+
 }
